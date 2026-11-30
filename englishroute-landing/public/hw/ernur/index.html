@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Word Quest · Ернур</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: playful but calm game for a school kid, short Russian hints, «ты»
+   IDEA: an exercise book turned into a quest — three levels, stars drawn with a red pen
+   PICTURE: big game board per level (memory cards / sentence / letter tiles), score badge on top
+   COLOUR and TYPE: paper white, ink blue, red pen, green check, sticky-note yellow; Caveat + Inter
+   LAYOUT: one column ≤640px; top: level + stars + progress; board; feedback slip */
+:root{color-scheme:light dark;
+ --bg:light-dark(#FBFBFD,#0F1626);--grid:light-dark(#E3E8F2,#1B2540);--ink:light-dark(#1B2230,#E8ECF6);
+ --blue:light-dark(#1E3A9E,#8FA8FF);--red:light-dark(#C8262F,#FF6B73);--green:light-dark(#1E9E5A,#4CD68A);
+ --muted:light-dark(#5B6577,#9AA6BE);--card:light-dark(#FFFFFF,#16203A);--line:light-dark(#C9D3E6,#2A3658);
+ --note:light-dark(#FFF2B8,#3A3415);--okbg:light-dark(#E6F6EC,#11301F);--badbg:light-dark(#FDECEC,#3A1518)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background-color:var(--bg);color:var(--ink);font:17px/1.5 Inter,system-ui,sans-serif;overflow-x:clip;min-height:100vh;
+ background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:26px 26px}
+.sheet{max-width:640px;margin:0 auto;padding:22px 18px 40px 52px;position:relative;min-height:100vh}
+.sheet::before{content:'';position:absolute;left:30px;top:0;bottom:0;width:2px;background:var(--red);opacity:.55}
+h1{font:700 clamp(46px,11vw,66px)/1 Caveat,cursive;color:var(--blue);margin:6px 0 0}
+h2{font:700 30px/1.1 Caveat,cursive;color:var(--red);margin:0}
+.under{height:6px;width:min(300px,78%);background:var(--red);border-radius:4px 10px 6px 3px;transform:skewX(-12deg);margin:6px 0 12px}
+.sub{color:var(--muted);margin:0 0 14px}
+.box{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:14px 16px;margin:12px 0}
+.wb{width:100%;border-collapse:collapse;table-layout:fixed}
+.wb col.c1{width:28px}.wb col.c2{width:48%}
+.wb td{padding:7px 3px;border-bottom:1.5px solid var(--line);vertical-align:middle}
+.wb .n{font:700 22px Caveat,cursive;color:var(--red);width:26px}
+.wb .w{font-weight:800;color:var(--blue);font-size:18px;overflow-wrap:anywhere}
+.wb .t{display:block;color:var(--muted);font-size:13px;font-weight:400}
+.wb .r{font-weight:700;font-size:16px;line-height:1.25}
+.levels{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:12px 0}
+.lv{background:var(--note);border-radius:6px 14px 8px 12px;padding:10px;text-align:center;font-size:14px;line-height:1.3}
+.lv b{display:block;font:700 24px Caveat,cursive;color:var(--blue)}
+.btn{display:block;width:100%;min-height:56px;border:0;border-radius:14px;background:var(--blue);color:#fff;font:700 19px Inter,sans-serif;cursor:pointer;margin-top:14px}
+.btn.ghost{background:transparent;color:var(--blue);border:2px solid var(--blue)}
+button:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.hud{display:flex;align-items:center;gap:10px;margin:4px 0 12px}
+.bar{flex:1;height:12px;background:var(--line);border-radius:8px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--green);transition:width .35s}
+.stars{font:700 24px Caveat,cursive;color:var(--red);white-space:nowrap}
+.streak{font-size:14px;color:var(--green);font-weight:700;min-height:21px}
+.hint{color:var(--muted);font-size:15px;margin:2px 0 12px}
+/* memory */
+.mem{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+.mc{min-height:74px;border:2px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink);font:700 17px Inter,sans-serif;cursor:pointer;padding:6px;line-height:1.2;transition:transform .15s}
+.mc.en{color:var(--blue)}
+.mc.sel{border-color:var(--blue);background:light-dark(#E8EDFF,#202C52);transform:scale(1.03)}
+.mc.done{border-color:var(--green);background:var(--okbg);color:var(--green);cursor:default}
+.mc.no{border-color:var(--red);background:var(--badbg)}
+/* gaps */
+.q{font-size:clamp(21px,5.2vw,26px);font-weight:800;line-height:1.3;margin:4px 0 12px}
+.q u{color:var(--red);text-decoration:none}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.opt{min-height:56px;border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:14px;font:700 18px Inter,sans-serif;cursor:pointer}
+.opt.ok{background:var(--okbg);border-color:var(--green);color:var(--green)}
+.opt.bad{background:var(--badbg);border-color:var(--red);color:var(--red)}
+/* letters */
+.ru{font-size:24px;font-weight:800;margin:4px 0 10px}
+.slots{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px;min-height:52px}
+.slot{width:42px;height:50px;border-bottom:3px solid var(--blue);display:grid;place-items:center;font:800 24px Inter,sans-serif;color:var(--blue)}
+.tiles{display:flex;flex-wrap:wrap;gap:8px}
+.tile{width:48px;height:52px;border:2px solid var(--blue);border-radius:12px;background:var(--card);color:var(--blue);font:800 22px Inter,sans-serif;cursor:pointer}
+.tile:disabled{opacity:.25;cursor:default}
+.row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.fb{margin-top:12px;border-radius:14px;padding:11px 15px;font-size:16px}
+.fb.ok{background:var(--okbg);border-left:6px solid var(--green)}
+.fb.bad{background:var(--badbg);border-left:6px solid var(--red)}
+.big{font:700 clamp(66px,18vw,96px)/1 Caveat,cursive;color:var(--red);text-align:center;margin:6px 0 0}
+.list{margin:6px 0 0;padding-left:20px}
+.small{font-size:14px;color:var(--muted)}
+.credit{margin-top:28px;font-size:14px;color:var(--muted);display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.credit b{color:var(--blue)}
+.hidden{display:none}
+@keyframes pop{0%{transform:scale(1)}50%{transform:scale(1.08)}100%{transform:scale(1)}}
+.pop{animation:pop .3s}
+@media (prefers-reduced-motion:reduce){.pop{animation:none}.bar i,.mc{transition:none}}
+@media (max-width:420px){.sheet{padding-left:40px}.sheet::before{left:22px}.mc{font-size:15px;min-height:66px}.tile{width:42px;height:48px}}
+</style>
+</head>
+<body>
+<main class="sheet">
+
+<section id="start">
+  <h1>Word Quest</h1>
+  <div class="under"></div>
+  <p class="sub">Ернур · 12 новых слов · уровень A2 · около 5 минут</p>
+  <div class="box">
+    <h2>Word Bank</h2>
+    <p class="small" style="margin:2px 0 4px">Прочитай слова вслух и повтори перевод. Потом начинай игру.</p>
+    <table class="wb"><colgroup><col class="c1"><col class="c2"><col></colgroup><tbody id="wb"></tbody></table>
+  </div>
+  <div class="levels">
+    <div class="lv"><b>Level 1</b>Найди пары</div>
+    <div class="lv"><b>Level 2</b>Вставь слово</div>
+    <div class="lv"><b>Level 3</b>Собери слово</div>
+  </div>
+  <button class="btn" id="go">Начать игру</button>
+</section>
+
+<section id="game" class="hidden">
+  <div class="hud"><h2 id="lvTitle"></h2><div class="bar"><i id="barFill"></i></div><span class="stars" id="stars">★ 0</span></div>
+  <div class="streak" id="streak"></div>
+  <div id="board"></div>
+  <div id="fb"></div>
+  <button class="btn hidden" id="next">Дальше</button>
+</section>
+
+<section id="end" class="hidden">
+  <h1>Quest complete!</h1>
+  <div class="under"></div>
+  <p class="sub">Ернур, ты прошёл все три уровня.</p>
+  <div class="big" id="final"></div>
+  <p style="text-align:center;margin:0">звёзд из <span id="maxStars"></span></p>
+  <div class="box" id="repeatBox"><b>Повтори эти слова:</b><ul class="list" id="repeat"></ul></div>
+  <button class="btn" id="copy">Скопировать результат</button>
+  <p class="small" id="copyMsg" style="text-align:center"></p>
+  <textarea id="copyArea" class="hidden" readonly style="width:100%;height:110px;font:15px Inter,sans-serif"></textarea>
+  <p class="small" style="text-align:center">Отправь результат учителю в WhatsApp.</p>
+  <button class="btn ghost" id="again">Сыграть ещё раз</button>
+</section>
+
+<div class="credit"><span>Создатель: <b>Батырхан</b></span><b>EnglishRoute</b></div>
+</main>
+
+<script>
+{
+const W = [
+  ['borrow','бороу','брать взаймы','Can I borrow your pen?'],
+  ['lend','лэнд','давать взаймы','Can you lend me 100 tenge?'],
+  ['forget','фэгэт','забывать','Don\'t forget your keys!'],
+  ['invite','инвайт','приглашать','I invite you to my party.'],
+  ['choose','чуз','выбирать','Choose a book.'],
+  ['explain','иксплэйн','объяснять','Please explain the rule.'],
+  ['crowded','краудид','людный, тесный','The bus is crowded.'],
+  ['expensive','икспэнсив','дорогой','This phone is expensive.'],
+  ['cheap','чип','дешёвый','The ice cream is cheap.'],
+  ['tired','тайэд','уставший','I am tired after school.'],
+  ['neighbour','нэйбэр','сосед','My neighbour has a dog.'],
+  ['weather','уэзэр','погода','The weather is cold today.']
+];
+const RU = Object.fromEntries(W.map(w => [w[0], w[2]]));
+
+const GAPS = [
+  {q:'Can I ___ your pencil? I will give it back.', a:'borrow', o:['borrow','lend','choose','invite'], why:'borrow — взять у кого-то на время. Я беру твой карандаш.'},
+  {q:'My friend can ___ me his bike for a day.', a:'lend', o:['borrow','lend','forget','explain'], why:'lend — дать кому-то на время. Друг даёт мне велосипед.'},
+  {q:'Don\'t ___ your homework at home!', a:'forget', o:['invite','choose','forget','lend'], why:'forget — забыть.'},
+  {q:'The shop is full of people. It is very ___.', a:'crowded', o:['cheap','tired','crowded','expensive'], why:'crowded — много людей.'},
+  {q:'This bag costs 50 000 tenge. It is ___.', a:'expensive', o:['cheap','expensive','crowded','tired'], why:'Много денег — expensive (дорогой). Мало денег — cheap.'},
+  {q:'I played football for two hours. Now I am ___.', a:'tired', o:['tired','cheap','crowded','expensive'], why:'tired — уставший.'},
+  {q:'The teacher will ___ the new rule to us.', a:'explain', o:['borrow','explain','invite','forget'], why:'explain — объяснить.'},
+  {q:'What is the ___ like today? — It is sunny.', a:'weather', o:['neighbour','weather','party','rule'], why:'What is the weather like? — Какая сегодня погода?'}
+];
+
+const SPELL = ['cheap','choose','invite'];
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+
+$('wb').innerHTML = W.map((w, i) => `<tr><td class="n">${i + 1}</td><td class="w">${w[0]}<span class="t">[${w[1]}]</span></td><td class="r">${w[2]}</td></tr>`).join('');
+
+// 12 pairs in 2 boards of 6, 8 gaps, 3 spell → 23 steps; stars: pair 1, gap 2 (1 if second try), spell 2
+const MAX = 12 + 8 * 2 + 3 * 2;
+let stars = 0, streak = 0, missed = new Set(), step = 0, steps = 0, plan = [];
+
+function addStars(n) {
+  stars += n; $('stars').textContent = '★ ' + stars;
+  $('stars').classList.remove('pop'); void $('stars').offsetWidth; $('stars').classList.add('pop');
+}
+function setStreak(ok) {
+  streak = ok ? streak + 1 : 0;
+  $('streak').textContent = streak >= 3 ? 'Серия: ' + streak + ' подряд! 🔥' : '';
+}
+function progress() { $('barFill').style.width = (step / steps * 100) + '%'; }
+function nextBtn(label) { $('next').textContent = label || 'Дальше'; $('next').classList.remove('hidden'); $('next').focus(); }
+
+function start() {
+  stars = 0; streak = 0; missed = new Set(); step = 0;
+  const words = shuffle(W.map(w => w[0]));
+  plan = [
+    {lv:'Level 1', type:'mem', words: words.slice(0, 6)},
+    {lv:'Level 1', type:'mem', words: words.slice(6)},
+    ...shuffle(GAPS).map(g => ({lv:'Level 2', type:'gap', g})),
+    ...SPELL.map(w => ({lv:'Level 3', type:'spell', w}))
+  ];
+  steps = plan.length;
+  $('stars').textContent = '★ 0'; $('streak').textContent = '';
+  $('start').classList.add('hidden'); $('end').classList.add('hidden'); $('game').classList.remove('hidden');
+  run();
+}
+
+function run() {
+  progress();
+  $('fb').innerHTML = ''; $('next').classList.add('hidden');
+  if (step >= plan.length) return finish();
+  const p = plan[step];
+  $('lvTitle').textContent = p.lv;
+  if (p.type === 'mem') memory(p.words);
+  if (p.type === 'gap') gap(p.g);
+  if (p.type === 'spell') spell(p.w);
+}
+
+function memory(words) {
+  const cards = shuffle([...words.map(w => ({k:w, t:w, en:true})), ...words.map(w => ({k:w, t:RU[w], en:false}))]);
+  $('board').innerHTML = `<p class="hint">Нажми на английское слово, потом на его перевод.</p>
+    <div class="mem">${cards.map((c, i) => `<button class="mc${c.en ? ' en' : ''}" data-i="${i}">${esc(c.t)}</button>`).join('')}</div>`;
+  let sel = null, left = words.length, wrongOn = new Set();
+  $('board').querySelector('.mem').addEventListener('click', e => {
+    const b = e.target.closest('.mc'); if (!b || b.classList.contains('done')) return;
+    const c = cards[+b.dataset.i];
+    if (!sel) { sel = {b, c}; b.classList.add('sel'); return; }
+    if (sel.b === b) { b.classList.remove('sel'); sel = null; return; }
+    if (sel.c.en === c.en) { sel.b.classList.remove('sel'); sel = {b, c}; b.classList.add('sel'); return; }
+    if (sel.c.k === c.k) {
+      [sel.b, b].forEach(x => { x.classList.remove('sel'); x.classList.add('done'); x.disabled = true; });
+      if (!wrongOn.has(c.k)) addStars(1);
+      setStreak(true); left--; sel = null;
+      if (!left) {
+        step++; progress();
+        $('fb').innerHTML = '<div class="fb ok"><b>Все пары найдены!</b></div>';
+        nextBtn(step === 1 ? 'Ещё 6 пар' : 'К уровню 2');
+      }
+    } else {
+      const a = sel.b; [a, b].forEach(x => x.classList.add('no'));
+      [sel.c.k, c.k].forEach(k => { wrongOn.add(k); missed.add(k); });
+      setStreak(false); sel = null;
+      setTimeout(() => [a, b].forEach(x => x.classList.remove('no', 'sel')), 550);
+    }
+  });
+}
+
+function gap(g) {
+  $('board').innerHTML = `<p class="hint">Выбери слово, которое подходит.</p>
+    <p class="q">${esc(g.q).replace('___', '<u>_____</u>')}</p>
+    <div class="opts">${shuffle(g.o).map(o => `<button class="opt" data-o="${esc(o)}">${esc(o)}</button>`).join('')}</div>`;
+  let tries = 0;
+  $('board').querySelector('.opts').addEventListener('click', e => {
+    const b = e.target.closest('.opt'); if (!b || b.disabled) return;
+    tries++;
+    if (b.dataset.o === g.a) {
+      b.classList.add('ok');
+      document.querySelectorAll('.opt').forEach(x => x.disabled = true);
+      addStars(tries === 1 ? 2 : 1); setStreak(tries === 1);
+      $('fb').innerHTML = `<div class="fb ok"><b>${tries === 1 ? 'Верно! +2 ★' : 'Теперь верно! +1 ★'}</b> ${esc(g.why)}</div>`;
+      step++; progress(); nextBtn(step === steps - SPELL.length ? 'К уровню 3' : 'Дальше');
+    } else {
+      b.classList.add('bad'); b.disabled = true; missed.add(g.a); setStreak(false);
+      if (tries >= 2) {
+        document.querySelectorAll('.opt').forEach(x => { x.disabled = true; if (x.dataset.o === g.a) x.classList.add('ok'); });
+        $('fb').innerHTML = `<div class="fb bad"><b>Правильно: ${esc(g.a)}</b><br>${esc(g.why)}</div>`;
+        step++; progress(); nextBtn(step === steps - SPELL.length ? 'К уровню 3' : 'Дальше');
+      } else {
+        $('fb').innerHTML = `<div class="fb bad">Не то слово. Попробуй ещё раз!</div>`;
+      }
+    }
+  });
+}
+
+function spell(w) {
+  const letters = shuffle(w.split('').map((ch, i) => ({ch, i})));
+  let typed = [];
+  $('board').innerHTML = `<p class="hint">Собери английское слово из букв.</p>
+    <p class="ru">${esc(RU[w])}</p>
+    <div class="slots" id="slots">${w.split('').map(() => '<div class="slot"></div>').join('')}</div>
+    <div class="tiles" id="tiles">${letters.map((l, k) => `<button class="tile" data-k="${k}">${esc(l.ch)}</button>`).join('')}</div>
+    <div class="row2" style="margin-top:12px"><button class="btn ghost" id="undo" style="margin:0">Стереть</button><button class="btn" id="chk" style="margin:0">Проверить</button></div>`;
+  let attempt = 0;
+  const draw = () => document.querySelectorAll('.slot').forEach((s, i) => s.textContent = typed[i] ? typed[i].ch : '');
+  $('tiles').addEventListener('click', e => {
+    const b = e.target.closest('.tile'); if (!b || b.disabled || typed.length >= w.length) return;
+    typed.push({ch: letters[+b.dataset.k].ch, b}); b.disabled = true; draw();
+  });
+  $('undo').addEventListener('click', () => { const t = typed.pop(); if (t) t.b.disabled = false; draw(); });
+  $('chk').addEventListener('click', () => {
+    if (typed.length < w.length) { $('fb').innerHTML = '<div class="fb bad">Используй все буквы.</div>'; return; }
+    attempt++;
+    const word = typed.map(t => t.ch).join('');
+    if (word === w) {
+      addStars(attempt === 1 ? 2 : 1); setStreak(attempt === 1);
+      $('fb').innerHTML = `<div class="fb ok"><b>${esc(w)} — ${esc(RU[w])}</b> ${attempt === 1 ? '+2 ★' : '+1 ★'}</div>`;
+      done();
+    } else if (attempt < 2) {
+      missed.add(w); setStreak(false);
+      $('fb').innerHTML = '<div class="fb bad">Почти! Нажми «Стереть» и попробуй ещё раз.</div>';
+    } else {
+      missed.add(w); setStreak(false);
+      $('fb').innerHTML = `<div class="fb bad"><b>Правильно: ${esc(w)}</b> — ${esc(RU[w])}</div>`;
+      done();
+    }
+  });
+  function done() {
+    $('chk').disabled = true; $('undo').disabled = true;
+    document.querySelectorAll('.tile').forEach(t => t.disabled = true);
+    step++; progress(); nextBtn(step === steps ? 'Посмотреть результат' : 'Дальше');
+  }
+}
+
+function finish() {
+  $('game').classList.add('hidden'); $('end').classList.remove('hidden');
+  $('final').textContent = '★ ' + stars; $('maxStars').textContent = MAX;
+  $('repeatBox').classList.toggle('hidden', !missed.size);
+  $('repeat').innerHTML = [...missed].map(k => `<li><b>${esc(k)}</b> — ${esc(RU[k])}</li>`).join('');
+  $('copyMsg').textContent = ''; $('copyArea').classList.add('hidden');
+  window.scrollTo(0, 0);
+}
+
+function resultText() {
+  const d = new Date().toLocaleDateString('ru-RU');
+  return `EnglishRoute · Word Quest (A2)\nЕрнур, ${d}\nЗвёзды: ${stars} из ${MAX}` +
+    (missed.size ? `\nПовторить: ${[...missed].join(', ')}` : '\nБез ошибок!');
+}
+
+$('go').addEventListener('click', start);
+$('again').addEventListener('click', start);
+$('next').addEventListener('click', () => { window.scrollTo(0, 0); run(); });
+$('copy').addEventListener('click', async () => {
+  const txt = resultText();
+  try { await navigator.clipboard.writeText(txt); $('copyMsg').textContent = 'Скопировано! Вставь в WhatsApp.'; }
+  catch (e) { const a = $('copyArea'); a.value = txt; a.classList.remove('hidden'); a.select(); $('copyMsg').textContent = 'Выдели текст и скопируй его.'; }
+});
+}
+</script>
+</body>
+</html>
