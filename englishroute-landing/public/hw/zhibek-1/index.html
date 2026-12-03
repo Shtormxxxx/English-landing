@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>TOEFL Trainer · Жибек</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm, adult, «Вы»; no pressure, every rule short and friendly
+   IDEA: exercise book page with the teacher's red pen, same family as other EnglishRoute homework
+   PICTURE: the current task card, large; Part 2 shows the whole text filling in as she answers
+   COLOUR and TYPE: paper white, ink blue, red pen, green check; Caveat for titles, Inter for text
+   LAYOUT: one column up to 680px; intro → Part 1 → Part 2 → result */
+:root{color-scheme:light dark;
+ --bg:light-dark(#FBFBFD,#12161F);--grid:light-dark(#E3E8F2,#1D2433);--ink:light-dark(#1B2230,#E8ECF6);
+ --blue:light-dark(#1E3A9E,#9DB2FF);--red:light-dark(#C8262F,#FF7A80);--green:light-dark(#1E8A4F,#5FD493);
+ --muted:light-dark(#5B6577,#9AA6BE);--card:light-dark(#FFFFFF,#1A2130);--line:light-dark(#D3DBEA,#2C3650);
+ --okbg:light-dark(#E8F6EE,#12301F);--badbg:light-dark(#FDEEEE,#3A1A1D);--hl:light-dark(#FFF4C7,#3A3518)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background-color:var(--bg);color:var(--ink);font:17px/1.55 Inter,system-ui,sans-serif;overflow-x:clip;min-height:100vh;
+ background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:26px 26px}
+.sheet{max-width:680px;margin:0 auto;padding:22px 18px 48px 52px;position:relative;min-height:100vh}
+.sheet::before{content:'';position:absolute;left:30px;top:0;bottom:0;width:2px;background:var(--red);opacity:.55}
+.name{position:absolute;right:18px;top:18px;font:700 28px/1 Caveat,cursive;color:var(--red)}
+h1{font:700 clamp(44px,10vw,62px)/1 Caveat,cursive;color:var(--blue);margin:8px 0 0}
+h2{font:700 34px/1.05 Caveat,cursive;color:var(--red);margin:0 0 6px}
+.under{height:6px;width:min(300px,78%);background:var(--red);border-radius:4px 10px 6px 3px;transform:skewX(-12deg);margin:6px 0 14px}
+.sub{color:var(--muted);margin:0 0 14px}
+.box{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:16px 18px;margin:12px 0}
+.rule{border-color:var(--red);border-style:dashed}
+.rule b{color:var(--blue)}
+.ex{display:block;margin:4px 0;font-weight:600}
+.ex s{color:var(--red);text-decoration-thickness:2px}
+.ex i{font-style:normal;color:var(--green)}
+.why p{margin:6px 0}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 24px;border-radius:14px;border:0;background:var(--blue);color:#fff;font:700 17px Inter,sans-serif;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--blue);border:2px solid var(--line)}
+.btn:focus-visible,.opt:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:4px 0 8px;color:var(--muted);font-size:15px;font-weight:600}
+.bar{height:8px;background:var(--line);border-radius:8px;overflow:hidden;margin-bottom:14px}
+.bar i{display:block;height:100%;background:var(--blue);width:0;transition:width .3s}
+.q{font-size:20px;font-weight:600;line-height:1.45;white-space:pre-line;margin:0 0 4px}
+.hint{color:var(--muted);font-size:15px;margin:0 0 12px}
+.opts{display:grid;gap:10px}
+.opt{text-align:left;min-height:54px;padding:12px 16px;border-radius:14px;border:2px solid var(--line);background:var(--card);color:var(--ink);font:500 18px/1.4 Inter,sans-serif;cursor:pointer}
+.opt:hover:not(:disabled){border-color:var(--blue)}
+.opt.ok{border-color:var(--green);background:var(--okbg);font-weight:700}
+.opt.no{border-color:var(--red);background:var(--badbg)}
+.opt:disabled{cursor:default}
+.fb{margin-top:12px;padding:12px 14px;border-radius:12px;font-size:16px;display:none}
+.fb.show{display:block}.fb.good{background:var(--okbg)}.fb.bad{background:var(--badbg)}
+.fb b{display:block;margin-bottom:2px}
+.nav{display:flex;justify-content:flex-end;margin-top:14px}
+.text{font-size:18px;line-height:1.9}
+.gap{display:inline-block;min-width:3.2em;padding:0 6px;border-bottom:2px solid var(--blue);text-align:center;font-weight:700;color:var(--blue)}
+.gap.cur{background:var(--hl);border-radius:6px 6px 0 0}
+.gap.ok{color:var(--green);border-color:var(--green)}.gap.no{color:var(--red);border-color:var(--red)}
+.big{font:700 clamp(54px,14vw,80px)/1 Caveat,cursive;color:var(--blue)}
+.res{width:100%;border-collapse:collapse;margin-top:6px}
+.res td{padding:8px 4px;border-bottom:1.5px solid var(--line)}.res td:last-child{text-align:right;font-weight:700;white-space:nowrap}
+.rev li{margin:4px 0}
+.foot{margin-top:28px;display:flex;justify-content:space-between;color:var(--muted);font-size:14px;font-weight:600}
+.foot span:last-child{color:var(--red)}
+.hidden{display:none}
+@media(max-width:520px){.sheet{padding-left:40px;padding-right:12px}.sheet::before{left:22px}.q{font-size:18px}.opt{font-size:17px}}
+@media(prefers-reduced-motion:reduce){.bar i{transition:none}}
+</style>
+</head>
+<body>
+<div class="sheet">
+ <div class="name">Zhibek</div>
+ <h1>TOEFL Trainer</h1>
+ <div class="under"></div>
+
+ <!-- INTRO -->
+ <section id="intro">
+  <p class="sub">Word order · Verb endings · около 25 минут</p>
+  <div class="box why">
+   <p>Жибек, здравствуйте! 🙂</p>
+   <p>Сегодня всего две вещи: <b>порядок слов в косвенных вопросах</b> и <b>окончания глаголов</b> (-s, -ed, V3).</p>
+   <p>Почему именно они: в TOEFL это задания <b>Build a Sentence</b> и <b>Complete the Words</b>. Они проверяются автоматически: правило применено, значит балл засчитан. Поэтому для Вашей ситуации это самый быстрый способ поднять балл, и для этого нужно всего пару понятных правил.</p>
+   <p>Спешить не нужно. После каждого ответа Вы сразу увидите короткое пояснение, и это самая полезная часть.</p>
+  </div>
+  <button class="btn" id="start">Начать</button>
+ </section>
+
+ <!-- QUIZ -->
+ <section id="quiz" class="hidden">
+  <div class="top"><span id="partName"></span><span id="count"></span></div>
+  <div class="bar"><i id="prog"></i></div>
+  <div id="ruleBox"></div>
+  <div class="box" id="textBox" hidden><div class="text" id="text"></div></div>
+  <div class="box">
+   <p class="q" id="q"></p>
+   <p class="hint" id="hint"></p>
+   <div class="opts" id="opts"></div>
+   <div class="fb" id="fb"></div>
+   <div class="nav"><button class="btn hidden" id="next">Дальше →</button></div>
+  </div>
+ </section>
+
+ <!-- RESULT -->
+ <section id="result" class="hidden">
+  <h2>Готово! 🙌</h2>
+  <div class="box">
+   <div class="big" id="score"></div>
+   <table class="res" id="resTable"></table>
+  </div>
+  <div class="box" id="revBox">
+   <b>Стоит посмотреть ещё раз</b>
+   <ul class="rev" id="rev"></ul>
+  </div>
+  <div class="box why">
+   <p>Отправьте, пожалуйста, результат преподавателю в WhatsApp: нажмите кнопку, затем вставьте текст в чат.</p>
+   <button class="btn" id="copy">Скопировать результат</button>
+   <p id="copied" class="hint" style="margin-top:10px"></p>
+   <textarea id="copyText" readonly style="width:100%;min-height:120px;font:14px/1.4 Inter,sans-serif;border:2px solid var(--line);border-radius:10px;padding:8px;background:var(--card);color:var(--ink)" hidden></textarea>
+  </div>
+  <button class="btn ghost" id="again">Пройти ещё раз</button>
+ </section>
+
+ <div class="foot"><span>Ошибки — это материал, не оценка</span><span>EnglishRoute</span></div>
+</div>
+
+<script>
+{
+const WO='Внутри косвенного вопроса порядок как в обычном предложении: кто + что делает. Без do / does / did.';
+const ES='Present Simple: одно (he, she, it, the company) → глагол + -s. Много (bees, pesticides) → без -s.';
+const P1=[
+ ['Do you know ___?',['where is the library','where the library is','where does the library is'],1,'Сначала «кто» (the library), потом is.',WO],
+ ['Could you tell me ___?',['what time the lecture starts','what time does the lecture start','what time starts the lecture'],0,'does исчезает, а -s переходит на глагол: the lecture starts.','does исчезает, а -s переходит на глагол: the lecture starts.'],
+ ['I wonder ___.',['why did she leave early','why she leaved early','why she left early'],2,'Прошлое уходит в сам глагол: leave → left.','did исчезает, глагол сам встаёт в прошлое: left (не leaved, глагол неправильный).'],
+ ['Can you explain ___?',['how does this machine work','how this machine works','how works this machine'],1,'how this machine works.',WO],
+ ["I'm not sure ___.",['when the deadline is','when is the deadline','when does the deadline is'],0,'is стоит в конце, после «кто».',WO],
+ ['Which sentence is correct?',['Do you know what did the professor say?','Do you know what the professor said?','Do you know what said the professor?'],1,'did исчезает, а say → said.','did исчезает, а say → said: what the professor said.'],
+ ['Build the sentence:\nwhen / will start / do you know / the meeting',['Do you know when will the meeting start?','Do you know when start will the meeting?','Do you know when the meeting will start?'],2,'Сначала the meeting, потом will start.','Сначала «кто» (the meeting), потом will start.'],
+ ['Build the sentence:\nmy manager / asked me / whether / I / had read / the report',['My manager asked me whether I had read the report.','My manager asked me whether had I read the report.','My manager asked whether me I had read the report.'],0,'После whether порядок обычный: I had read.','После whether порядок обычный: I had read.'],
+ ['A: Have you talked to Professor Lee?\nB: Yes, she wanted to know ___.',['what topic had I chosen','what topic I had chosen','what topic did I choose'],1,'Именно так выглядят мини-диалоги в Build a Sentence.',WO],
+ ['A: Is the library open on Sunday?\nB: I\'m not sure. Let me check ___.',['is it open','if is it open','if it is open'],2,'Для вопросов «да / нет» используем if или whether.','Для вопросов «да / нет» нужно if или whether, дальше обычный порядок: if it is open.'],
+ ['Build the sentence:\nI was wondering / I / can find / where / the bookstore',['I was wondering where can I find the bookstore.','I was wondering where I can find the bookstore.','I was wondering where find I can the bookstore.'],1,'I стоит перед can.','I стоит перед can, как в обычном предложении.'],
+ ['A: Did you see the email from the department?\nB: Yes, but it doesn\'t say ___.',['how much the course costs','how much does the course cost','how much costs the course'],0,'does исчезает, а -s остаётся на costs.','does исчезает, -s переходит на глагол: the course costs.']
+];
+const T1=['Bees play an important role in nature. When a bee ','{0}',' a flower, it ','{1}',' pollen. This process ','{2}',' plants reproduce. However, the number of bees ','{3}',' in recent years. Scientists believe that this problem ','{4}',' on several factors, and pesticides ','{5}',' to it.'];
+const T2=['The company ','{0}',' in 2015. In its first year, it ','{1}',' only one product. Two years later, the founders ','{2}',' to sell online. Since then, sales ','{3}',' every year. Last year, the company ','{4}',' its first store in Taiwan. Today, it ','{5}',' more than 200 people.'];
+const P2=[
+ [1,'When a bee ___ a flower,',['visit','visits','visited'],1,'a bee (одна) + обычно → visits.',ES],
+ [1,'it ___ pollen.',['collects','collect','collected'],0,'it → collects.','it всегда получает -s в Present Simple: collects.'],
+ [1,'This process ___ plants reproduce.',['help','helped','helps'],2,'this process (один) → helps.',ES],
+ [1,'However, the number of bees ___ in recent years.',['have declined','has declined','has decline'],1,'The number (одно число) → has, после has → V3: declined.','Главное слово the number, а не bees, поэтому has. После has нужен V3: declined.'],
+ [1,'this problem ___ on several factors,',['depends','depend','depended'],0,'this problem → depends on.',ES],
+ [1,'and pesticides ___ to it.',['contributes','contribute','contributing'],1,'pesticides (много) → contribute без -s.','pesticides — это много, поэтому без -s: contribute.'],
+ [2,'The company ___ in 2015.',['was establish','is established','was established'],2,'in 2015 → was + V3: was established.','2015 — прошлое, поэтому was, а после was нужен V3: established.'],
+ [2,'In its first year, it ___ only one product.',['produced','produce','produces'],0,'прошлое → produced.','«In its first year» — это прошлое → produced.'],
+ [2,'Two years later, the founders ___ to sell online.',['decide','decided','decides'],1,'decided.','«Two years later» — всё ещё прошлое → decided.'],
+ [2,'Since then, sales ___ every year.',['has increased','have increase','have increased'],2,'sales (много) → have, после have → V3.','Since then → Present Perfect; sales — много → have; после have нужен V3: increased.'],
+ [2,'Last year, the company ___ its first store in Taiwan.',['opened','opens','has opened'],0,'last year → opened.','С last year (точное время в прошлом) нужен Past Simple: opened, не has opened.'],
+ [2,'Today, it ___ more than 200 people.',['employ','employs','employed'],1,'today + it → employs.','Сейчас + it → -s: employs.']
+];
+const R1=`<div class="box rule"><b>Одно правило на всю часть</b>
+<span class="ex">Прямой вопрос: Where does she live?</span>
+<span class="ex">Косвенный: Do you know where <i>she lives</i>?</span>
+После <b>Do you know / Could you tell me / I wonder / I'm not sure</b> + where, what, when, why, how, if, whether порядок обычный: <b>кто → что делает</b>. do / does / did исчезают, а окончание переходит на глагол.</div>`;
+const R2=`<div class="box rule"><b>Смотрите на два места: КТО и КОГДА</b>
+<span class="ex">сейчас / обычно + одно (it, the bee) → <i>-s</i>: helps, depends</span>
+<span class="ex">прошлое (in 2015, last year) → <i>-ed / V2</i>: decided, opened</span>
+<span class="ex">после have / has / was / is → <i>V3</i>: has declined, was established</span></div>`;
+const all=[...P1.map((x,i)=>({part:1,i,q:x[0],o:x[1],c:x[2],ok:x[3],no:x[4]})),...P2.map((x,i)=>({part:2,i,t:x[0],q:x[1],o:x[2],c:x[3],ok:x[4],no:x[5]}))];
+let n=0,ans=[];
+const $=id=>document.getElementById(id);
+const show=id=>['intro','quiz','result'].forEach(s=>$(s).classList.toggle('hidden',s!==id));
+const save=()=>{try{localStorage.setItem('zh1',JSON.stringify({n,ans}))}catch(e){}};
+function renderText(q){
+ const T=q.t===1?T1:T2,base=q.t===1?0:6;
+ $('text').innerHTML=T.map(s=>{const m=s.match(/^\{(\d)\}$/);if(!m)return s.replace(/&/g,'&amp;');
+  const k=base+ +m[1],a=ans[6*0+12+k];const it=P2[k];let cls='gap',txt='('+(k+1)+')';
+  if(a!=null){txt=it[2][a];cls+=a===it[3]?' ok':' no'}if(k===q.i)cls+=' cur';return `<span class="${cls}">${txt}</span>`}).join('');
+}
+function render(){
+ const q=all[n];
+ $('partName').textContent=q.part===1?'Part 1 · Word order':'Part 2 · Verb endings';
+ $('count').textContent=(n+1)+' / '+all.length;
+ $('prog').style.width=(n/all.length*100)+'%';
+ $('ruleBox').innerHTML=q.part===1?R1:R2;
+ $('textBox').hidden=q.part!==2;
+ if(q.part===2){renderText(q);$('q').textContent='('+(q.i+1)+') '+q.q;$('hint').textContent=q.t===1?'Text 1 · Bees':'Text 2 · The company';}
+ else{$('q').textContent=(q.i+1)+'. '+q.q;$('hint').textContent='';}
+ $('opts').innerHTML=q.o.map((o,j)=>`<button class="opt" data-j="${j}">${o}</button>`).join('');
+ $('fb').className='fb';$('next').classList.add('hidden');
+ if(ans[n]!=null)mark(ans[n],false);
+ window.scrollTo({top:0});
+}
+function mark(j,store){
+ const q=all[n];if(store){ans[n]=j;save()}
+ [...$('opts').children].forEach((b,k)=>{b.disabled=true;if(k===q.c)b.classList.add('ok');else if(k===j)b.classList.add('no')});
+ const good=j===q.c;$('fb').className='fb show '+(good?'good':'bad');
+ $('fb').innerHTML=good?`<b>Верно!</b>${q.ok}`:`<b>Правильно: ${q.o[q.c]}</b>${q.no}`;
+ $('next').classList.remove('hidden');$('next').textContent=n===all.length-1?'Посмотреть результат':'Дальше →';
+ if(q.part===2)renderText(q);
+}
+$('opts').addEventListener('click',e=>{const b=e.target.closest('.opt');if(b&&!b.disabled)mark(+b.dataset.j,true)});
+$('next').onclick=()=>{if(n<all.length-1){n++;save();render()}else finish()};
+$('start').onclick=()=>{show('quiz');render()};
+function finish(){
+ show('result');
+ const s1=P1.filter((x,i)=>ans[i]===x[2]).length,s2=P2.filter((x,i)=>ans[12+i]===x[3]).length;
+ $('score').textContent=(s1+s2)+' / 24';
+ $('resTable').innerHTML=`<tr><td>Part 1 · Word order</td><td>${s1} / 12</td></tr><tr><td>Part 2 · Verb endings</td><td>${s2} / 12</td></tr>`;
+ const wrong=all.filter((q,k)=>ans[k]!==q.c);
+ $('revBox').hidden=!wrong.length;
+ $('rev').innerHTML=wrong.map(q=>`<li>${q.part===1?(q.i+1)+'.':'('+(q.i+1)+')'} <b>${q.o[q.c]}</b></li>`).join('');
+ const txt=`TOEFL Trainer · Zhibek\nPart 1 Word order: ${s1}/12\nPart 2 Verb endings: ${s2}/12\nTotal: ${s1+s2}/24`+(wrong.length?`\nПовторить: `+wrong.map(q=>q.part===1?'P1-'+(q.i+1):'P2-'+(q.i+1)).join(', '):'');
+ $('copyText').value=txt;
+ save();
+}
+$('copy').onclick=async()=>{const t=$('copyText').value;try{await navigator.clipboard.writeText(t);$('copied').textContent='Скопировано ✓ Теперь вставьте в WhatsApp.'}catch(e){$('copyText').hidden=false;$('copyText').select();$('copied').textContent='Выделите текст ниже и скопируйте его.'}};
+$('again').onclick=()=>{n=0;ans=[];save();show('quiz');render()};
+try{const s=JSON.parse(localStorage.getItem('zh1')||'null');if(s&&s.ans&&s.ans.length){n=s.n;ans=s.ans;$('start').textContent='Продолжить'}}catch(e){}
+}
+</script>
+</body>
+</html>
