@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>TOEFL Homework 3 · Жибек</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm, adult «Вы», step by step; never a test that scolds
+   IDEA: exercise book with the teacher's red pen, same family as Trainer 1
+   PICTURE: a home "map" of 5 blocks with progress bars; inside, one task card at a time
+   COLOUR and TYPE: paper white, ink blue, red pen, green check; Caveat titles, Inter text
+   LAYOUT: one column up to 700px; home → block → back home */
+:root{color-scheme:light dark;
+ --bg:light-dark(#FBFBFD,#12161F);--grid:light-dark(#E3E8F2,#1D2433);--ink:light-dark(#1B2230,#E8ECF6);
+ --blue:light-dark(#1E3A9E,#9DB2FF);--red:light-dark(#C8262F,#FF7A80);--green:light-dark(#1E8A4F,#5FD493);
+ --muted:light-dark(#5B6577,#9AA6BE);--card:light-dark(#FFFFFF,#1A2130);--line:light-dark(#D3DBEA,#2C3650);
+ --okbg:light-dark(#E8F6EE,#12301F);--badbg:light-dark(#FDEEEE,#3A1A1D);--hl:light-dark(#FFF4C7,#3A3518)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background-color:var(--bg);color:var(--ink);font:17px/1.55 Inter,system-ui,sans-serif;overflow-x:clip;min-height:100vh;
+ background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:26px 26px}
+.sheet{max-width:700px;margin:0 auto;padding:22px 18px 60px 52px;position:relative;min-height:100vh}
+.sheet::before{content:'';position:absolute;left:30px;top:0;bottom:0;width:2px;background:var(--red);opacity:.55}
+.name{position:absolute;right:18px;top:18px;font:700 28px/1 Caveat,cursive;color:var(--red)}
+h1{font:700 clamp(40px,9vw,58px)/1 Caveat,cursive;color:var(--blue);margin:8px 0 0}
+h2{font:700 36px/1.05 Caveat,cursive;color:var(--blue);margin:6px 0 4px}
+h3{font-size:19px;margin:22px 0 8px}
+.under{height:6px;width:min(300px,78%);background:var(--red);border-radius:4px 10px 6px 3px;transform:skewX(-12deg);margin:6px 0 14px}
+.sub{color:var(--muted);margin:0 0 14px}
+.box{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:16px 18px;margin:12px 0}
+.tips{border-color:var(--red);border-style:dashed}
+.tips b.t{display:block;color:var(--red);margin-bottom:6px}
+.tips ul{margin:0;padding-left:1.2em}.tips li{margin:6px 0}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:48px;padding:0 20px;border-radius:14px;border:0;background:var(--blue);color:#fff;font:700 16px Inter,sans-serif;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--blue);border:2px solid var(--line)}
+.btn.sm{min-height:40px;padding:0 14px;font-size:15px}
+.btn:disabled{opacity:.45;cursor:default}
+.btn:focus-visible,.opt:focus-visible,.blk:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.blk{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:12px;align-items:center;width:100%;text-align:left;background:var(--card);border:2px solid var(--line);border-radius:16px;padding:14px 16px;margin:10px 0;cursor:pointer;color:var(--ink);font:inherit}
+.blk:hover{border-color:var(--blue)}
+.blk .num{font:700 34px/1 Caveat,cursive;color:var(--red);text-align:center}
+.blk b{display:block;font-size:18px}.blk small{color:var(--muted);font-size:14px}
+.pct{font-weight:800;color:var(--blue);white-space:nowrap}
+.bar{height:8px;background:var(--line);border-radius:8px;overflow:hidden;margin-top:6px}
+.bar i{display:block;height:100%;background:var(--green);width:0;transition:width .3s}
+.big .bar{height:12px}
+.back{background:none;border:0;color:var(--blue);font:600 16px Inter,sans-serif;cursor:pointer;padding:8px 0;min-height:44px}
+.tag{display:inline-block;font-size:13px;font-weight:700;padding:3px 10px;border-radius:999px;background:var(--hl);margin-bottom:8px}
+.tag.real{background:var(--red);color:#fff}
+.q{font-size:18px;font-weight:600;margin:14px 0 8px}
+.opts{display:grid;gap:8px}
+.opt{text-align:left;min-height:50px;padding:10px 14px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--ink);font:500 17px/1.4 Inter,sans-serif;cursor:pointer}
+.opt:hover:not(:disabled){border-color:var(--blue)}
+.opt.ok{border-color:var(--green);background:var(--okbg);font-weight:700}
+.opt.no{border-color:var(--red);background:var(--badbg)}
+.opt:disabled{cursor:default}
+.fb{margin-top:8px;padding:10px 12px;border-radius:10px;font-size:15px;display:none}
+.fb.show{display:block}.fb.good{background:var(--okbg)}.fb.bad{background:var(--badbg)}
+.hint{display:none;margin-top:8px;padding:10px 12px;border-radius:10px;background:var(--hl);font-size:15px}
+.hint.show{display:block}
+audio{width:100%;height:42px;margin:6px 0}
+.script{display:none;white-space:pre-line;font-size:15px;color:var(--muted);border-top:1.5px dashed var(--line);margin-top:12px;padding-top:10px}
+.script.show{display:block}
+.chunks{font-size:21px;font-weight:600;line-height:1.7}
+.chunks span{display:inline;padding:2px 6px;border-radius:6px;background:var(--hl);margin-right:2px}
+.chunks i{color:var(--red);font-style:normal;font-weight:800;margin:0 2px}
+.hidden{display:none!important}
+.blur{filter:blur(7px);user-select:none}
+.self{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.self .btn.on{outline:3px solid var(--green)}
+.card .w{font-size:22px;font-weight:800;color:var(--blue)}
+.card .tr{color:var(--muted)}
+.card .ex{margin-top:6px;font-size:17px}
+.card .tipx{margin-top:6px;font-size:15px;color:var(--muted)}
+.timer{font:700 44px/1 Caveat,cursive;color:var(--red);min-width:70px}
+.check li{margin:6px 0}
+.res td{padding:8px 4px;border-bottom:1.5px solid var(--line)}.res td:last-child{text-align:right;font-weight:700;white-space:nowrap}
+.res{width:100%;border-collapse:collapse}
+.foot{margin-top:28px;display:flex;justify-content:space-between;color:var(--muted);font-size:14px;font-weight:600}
+.foot span:last-child{color:var(--red)}
+input.score{font:16px Inter,sans-serif;padding:10px;border-radius:10px;border:2px solid var(--line);background:var(--card);color:var(--ink);width:120px}
+@media(max-width:520px){.sheet{padding-left:40px;padding-right:12px}.sheet::before{left:22px}.blk{grid-template-columns:34px minmax(0,1fr)}.blk .pct{grid-column:2}}
+@media(prefers-reduced-motion:reduce){.bar i{transition:none}}
+.ctwt{font-size:18px;line-height:2.1}
+.cg{white-space:nowrap}.cg b{font-weight:600}
+.cg input{font:600 17px Inter,sans-serif;border:0;border-bottom:2px solid var(--blue);background:transparent;color:var(--ink);padding:0 2px;outline:none;margin-left:1px}
+.cg input:focus{background:var(--hl)}.cg input.ok{color:var(--green);border-color:var(--green)}.cg input.no{color:var(--red);border-color:var(--red)}
+</style>
+</head>
+<body>
+<div class="sheet">
+ <div class="name">Zhibek</div>
+ <h1>Homework 3</h1>
+ <div class="under"></div>
+ <main id="app"></main>
+ <div class="foot"><span>Ошибки — это материал, не оценка</span><span>EnglishRoute</span></div>
+</div>
+<script>
+{
+const D={"LR": [["The clinic", "opens", "at eight."], ["Please wash your hands", "before", "entering the lab."], ["The swimming pool", "will be closed", "for repairs this week."], ["Students can get", "a free flu shot", "at the health center."], ["If you need extra time", "for the assignment,", "please talk to your professor."], ["The study room on the third floor", "can be booked", "for up to two hours."], ["All new students are required", "to attend the safety meeting", "in the main hall on Wednesday morning."]], "CR_TIPS": [], "CR": [], "CONV_TIPS": [], "CONV": [], "ANN_TIPS": [], "ANN": [], "TALK_TIPS": ["Перед аудио нарисуйте шаблон: <b>Topic → Main idea → Problem → Solution → Example</b>. На каждую строку 2–3 слова, не предложения.", "Ответы почти всегда звучат сразу после сигнальных слов: <b>However</b> (главная мысль), <b>So</b> (вывод), <b>For example</b>, <b>One strategy / In one study</b>.", "Ловушка: в неправильном варианте часто стоит <b>слово из лекции</b>, но с другим смыслом. Проверяйте смысл, а не совпадение слов."], "TALK": [["p2", [["bf_emma", "Today, let's talk about procrastination, which means delaying a task even though you know it's important. Many people think procrastination is simply a problem of laziness. However, psychologists now believe it's mainly a problem of emotions. When a task makes us feel bored, anxious, or unsure, our brain looks for something that feels better right now, like checking our phone. So we delay the task to avoid the bad feeling."], ["bf_emma", "The problem is that this relief lasts only a short time. Later, we feel even more stressed, because the deadline is closer."], ["bf_emma", "So what can students do? One strategy that research supports is breaking a big task into very small steps. For example, instead of 'write my essay,' the first step might be 'write the first sentence.' Small steps feel less threatening, so it's easier to start. And once we start, it's usually much easier to continue."]], [["What is the talk mainly about?", ["How to write an essay", "Why people procrastinate and how to deal with it", "Why students use their phones", "How psychologists study laziness"], 1, "Тема в первом предложении, решение — после «So what can students do?»."], ["According to the professor, procrastination is mainly a problem of…", ["laziness", "time", "emotions", "phones"], 2, "Ловушка: laziness звучит в лекции, но после However профессор говорит: mainly a problem of emotions."], ["Why do people feel more stressed later?", ["The task becomes harder", "The deadline is closer", "They are tired", "Their teacher is angry"], 1, "«…we feel even more stressed, because the deadline is closer»."], ["What strategy does the professor recommend?", ["Turning off the phone", "Working at night", "Breaking a big task into very small steps", "Asking a friend for help"], 2, "Сразу после «One strategy…»."]], "Подсказка: главная мысль звучит после However, решение — после One strategy."], ["real", [["bf_emma", "Today I'd like to look at the connection between exercise and memory. We usually think of exercise as something that's good for the body. However, research shows that it's also good for the brain. When we exercise, the heart pumps more blood to the brain, and this helps brain cells grow and connect."], ["bf_emma", "In one study, adults who walked for about forty minutes, three times a week, for a year, showed growth in the part of the brain that is linked to memory. People who only did stretching exercises did not show the same change."], ["bf_emma", "So what does this mean for students? Short breaks with physical activity, even a ten-minute walk between study sessions, can actually improve how well you remember what you study."]], [["What is the talk mainly about?", ["How to build muscles", "How exercise affects memory", "Why students should study at night", "How the heart works"], 1, "Тема в первом предложении: the connection between exercise and memory."], ["What is the main point after the word 'However'?", ["Exercise is bad for the brain", "Exercise is also good for the brain", "Exercise is only good for the body", "Walking is better than running"], 1, "«However, research shows that it's also good for the brain»."], ["What did the study find?", ["Stretching improved memory the most", "Walkers showed growth in a brain area linked to memory", "People forgot more after exercise", "Exercise had no effect"], 1, "Ловушка: stretching звучит в лекции, но у этой группы изменений не было."], ["What does the professor suggest for students?", ["Study for longer without breaks", "Take short active breaks, like a walk", "Exercise only on weekends", "Stop drinking coffee"], 1, "После «So what does this mean for students?»."]], ""]], "WB2": [["stay in shape", "стэй ин шэйп", "быть в форме", "I go to the gym three times a week to stay in shape."], ["work out", "уорк аут", "тренироваться", "I usually work out in the morning before classes."], ["get enough sleep", "гет инаф слип", "высыпаться", "When I don't get enough sleep, I can't focus."], ["a balanced diet", "э бэлэнст дайэт", "сбалансированное питание", "A balanced diet gives me more energy."], ["junk food", "джанк фуд", "вредная еда, фастфуд", "Students often eat junk food because it's fast and cheap."], ["cut down on sugar", "кат даун он шугэ", "есть меньше сахара", "I've cut down on sugar, and I feel better."], ["drink plenty of water", "дринк плэнти ов уотэ", "пить много воды", "I try to drink plenty of water during the day."], ["a healthy lifestyle", "э хэлси лайфстайл", "здоровый образ жизни", "A healthy lifestyle is not only about sport."], ["cope with stress", "коуп уиз стрэс", "справляться со стрессом", "Walking helps me cope with stress before exams."], ["mental health", "мэнтл хэлс", "психическое здоровье", "Mental health is as important as physical health."], ["take a break", "тэйк э брэйк", "сделать перерыв", "I take a break every hour when I study."], ["screen time", "скрин тайм", "время за экраном", "I want to reduce my screen time before bed."], ["a sedentary lifestyle", "э сэдэнтэри лайфстайл", "сидячий образ жизни", "Office workers often have a sedentary lifestyle."], ["physical activity", "физикл эктивити", "физическая активность", "Even 20 minutes of physical activity a day helps."], ["boost my mood", "буст май муд", "поднимать настроение", "Music always boosts my mood."], ["stick to a routine", "стик ту э рутин", "придерживаться режима", "It's hard to stick to a routine during exams."], ["burnout", "бёрнаут", "выгорание", "Too much work without rest can lead to burnout."], ["take care of my health", "тэйк кэа ов май хэлс", "заботиться о здоровье", "Now I take care of my health more than before."]], "AW": [], "WQ": [["I go to the gym to stay in ___ .", ["shape", "form", "health"], 0], ["When I don't ___ enough sleep, I can't focus.", ["get", "make", "do"], 0], ["I've ___ down on sugar.", ["cut", "put", "made"], 0], ["Walking helps me ___ with stress.", ["cope", "deal", "manage"], 0], ["I try to drink ___ of water.", ["plenty", "many", "lot"], 0], ["Too much work can lead to ___ .", ["burnout", "burn", "burning"], 0], ["I want to reduce my ___ time before bed.", ["screen", "phone", "display"], 0], ["It's hard to ___ to a routine during exams.", ["stick", "keep", "hold"], 0], ["Office workers often have a ___ lifestyle.", ["sedentary", "sitting", "lazy"], 0], ["Music always ___ my mood.", ["boosts", "grows", "raises up"], 0]], "SPEAK": ["What do you usually do to relax after a busy day?", "Do you prefer a strict daily schedule or a flexible routine? Why?", "Tell me about a time when you changed one of your habits to be healthier.", "Some people think schools and companies should be responsible for people's mental health. Do you agree?"], "CTW": [["Green spaces in cities", [["Green spaces such as parks and gardens play an important role in city life. Research has ", "sh", "own", " that people who live near parks tend to be ", "has + V3 (Present Perfect): show → shown."], ["", "hea", "lthier", " and less stressed. One ", "Форма: be + прилагательное, и рядом «less stressed» → сравнение: healthier."], ["", "poss", "ible", " explanation is that nature helps the brain ", "Перед существительным explanation нужно прилагательное: possible."], ["", "rec", "over", " from daily pressure. In ", "help + кого-то + глагол без to и без окончания: helps the brain recover."], ["", "add", "ition", ", parks encourage physical ", "Устойчивое сочетание: In addition."], ["", "act", "ivity", ", such as walking and cycling. However, green spaces are not ", "Устойчивое сочетание: physical activity."], ["", "equ", "ally", " distributed. In many cities, wealthier neighborhoods have significantly ", "Перед причастием distributed нужно наречие: equally (-ly)."], ["", "mo", "re", " trees than poorer areas. As a ", "Есть «than» → сравнение: more."], ["", "res", "ult", ", some residents have limited ", "Устойчивое сочетание: As a result."], ["", "acc", "ess", " to nature.", "Устойчивое сочетание: limited access to."]]], ["Caffeine", [["Caffeine is the most widely used stimulant in the world. It is ", "fo", "und", " in coffee, tea, and many energy drinks. Caffeine works by ", "Пассив: is + V3 → is found."], ["", "blo", "cking", " a chemical in the brain that makes us feel tired. This is why many students ", "После предлога by глагол с -ing: by blocking."], ["", "dri", "nk", " coffee before exams. However, the effects of caffeine can ", "Students — много → без -s: drink."], ["", "la", "st", " for up to six hours. Therefore, a cup of coffee in the late afternoon may make it ", "После can — начальная форма: last."], ["", "diff", "icult", " to fall asleep. Doctors ", "make it + прилагательное: make it difficult."], ["", "gener", "ally", " recommend that adults ", "Перед глаголом recommend — наречие: generally (-ly)."], ["", "con", "sume", " no more than four cups a day. People who are ", "recommend that + кто-то + глагол в начальной форме: adults consume."], ["", "sens", "itive", " to caffeine should limit their ", "Устойчивое сочетание: be sensitive to."], ["", "int", "ake", " even more, especially in the ", "Устойчивое сочетание: limit (your) intake — потребление."], ["", "eve", "ning", ".", "Устойчивое сочетание: in the evening."]]], ["Online shopping", [["Online shopping has grown ", "rap", "idly", " over the past decade. For many consumers, the main ", "После глагола grown — наречие: rapidly (-ly)."], ["", "adva", "ntage", " is convenience: products are ", "the main advantage — существительное."], ["", "deli", "vered", " directly to their homes. However, this ", "Пассив: are + V3 → are delivered."], ["", "conven", "ience", " comes at an environmental cost. Every year, ", "После this нужно существительное: convenience (-ence)."], ["", "mil", "lions", " of packages are shipped, and many of them are ", "Устойчивое сочетание: millions of."], ["", "retu", "rned", " because customers change their minds. These returns ", "Пассив: are + V3 → are returned."], ["", "incr", "ease", " traffic and packaging waste. Some companies have ", "These returns — много, настоящее время → increase без -s."], ["", "resp", "onded", " by charging a small fee for returns, while others ", "have + V3: have responded."], ["", "enco", "urage", " customers to choose slower, greener delivery ", "others — много → без -s: encourage."], ["", "opt", "ions", ".", "После delivery и по смыслу «варианты» — множественное число: options."]]]], "EMAIL": {"task": "Your university plans to stop recycling in student dormitories to save money. Write an email to Mr. Brown, the Director of Student Housing. In your email:", "points": ["explain why recycling is important to you;", "describe a problem this decision might cause;", "suggest a solution that would not cost much money."], "words": ["sort waste", "single-use plastic", "protect the environment", "have a negative impact on", "take responsibility for", "make a difference", "in the long run", "reduce waste"]}};
+const KEY='zh-hw3';
+let S={};try{S=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const app=document.getElementById('app');
+const L='ABCD';
+
+/* ---------- progress ---------- */
+const lrTotal=D.LR.length;
+const listenAll=D.TALK.reduce((m,x)=>m+x[2].length,0);
+const ctwAll=D.CTW.reduce((m,t)=>m+t[1].length,0);
+function prog(){
+ const ans=S.ans||{};
+ const lr=Object.keys(S.lr||{}).length/lrTotal;
+ const li=Object.keys(ans).filter(k=>k.startsWith('L')).length/listenAll;
+ const wd=Object.keys(ans).filter(k=>k.startsWith('W')).length/D.WQ.length;
+ const sp=Object.keys(S.sp||{}).length/D.SPEAK.length;
+ const em=S.mailSent?1:((S.mail||'').trim().split(/\s+/).filter(Boolean).length>=60?0.5:0);
+ const cw=Object.keys(S.cw||{}).length/D.CTW.length;
+ return{lr,li,wd,sp,em,cw,all:(lr+li+wd+sp+em+cw)/6};
+}
+const pct=v=>Math.round(v*100)+'%';
+
+/* ---------- home ---------- */
+const BL=[['ctw','Complete the Words: 3 текста','~20 мин · ближе к уровню экзамена'],['email','Write an Email','~15 мин · Environment, финальная тема'],['lr','Listen & Repeat: конец и середина','~10 мин · 7 фраз, как на экзамене'],['listen','Academic Talk: 2 лекции','~15 мин · конспект по шаблону'],['words','Word Bank: Health and Wellness','~10 мин · 18 фраз + мини-тест'],['speak','Speaking: голосовые в WhatsApp','~10 мин · 4 вопроса Health']];
+const PK={lr:'lr',listen:'li',words:'wd',speak:'sp',email:'em',ctw:'cw'};
+function home(){
+ const p=prog();
+ app.innerHTML=`<p class="sub">Около 80 минут, лучше разбить на 2–3 дня. Порядок любой, прогресс сохраняется.</p>
+ <div class="box big"><b>Ваш прогресс: ${pct(p.all)}</b><div class="bar"><i style="width:${pct(p.all)}"></i></div>
+ <p class="sub" style="margin:8px 0 0">Всё сохраняется в этом браузере. Можно закрыть и вернуться позже.</p></div>
+ ${BL.map(([id,t,s],i)=>`<button class="blk" data-go="${id}"><span class="num">${i+1}</span><span><b>${t}</b><small>${s}</small><div class="bar"><i style="width:${pct(p[PK[id]])}"></i></div></span><span class="pct">${pct(p[PK[id]])}</span></button>`).join('')}
+ <div class="box"><b>Когда закончите</b><p class="sub" style="margin:6px 0 10px">Нажмите кнопку и вставьте текст в WhatsApp преподавателю. Ваше письмо тоже скопируется.</p>
+ <button class="btn" id="copy">Скопировать результат</button><p class="sub" id="copied" style="margin:8px 0 0"></p>
+ <textarea id="copyT" readonly hidden style="width:100%;min-height:140px;font:14px Inter,sans-serif;border-radius:10px;border:2px solid var(--line);padding:8px;background:var(--card);color:var(--ink)"></textarea></div>`;
+ app.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{location.hash=b.dataset.go});
+ document.getElementById('copy').onclick=copyRes;
+}
+function score(prefix,realOnly){const ans=S.ans||{};let ok=0,n=0;for(const k in ans){if(!k.startsWith(prefix))continue;if(realOnly&&!ans[k].r)continue;n++;if(ans[k].ok)ok++}return[ok,n]}
+async function copyRes(){
+ const p=prog(),lrv=Object.values(S.lr||{});
+ const [lo,ln]=score('L',true),[po,pn]=score('L',false),[wo,wn]=score('W',false);
+ const cwr=D.CTW.map((t,i)=>{const r=(S.cw||{})[i];return t[0]+': '+(r?r.first+'/'+t[1].length+' с первой попытки':'—')}).join('\n');
+ const mw=(S.mail||'').trim().split(/\s+/).filter(Boolean).length;
+ const t=`TOEFL Homework 3 · Zhibek\nПрогресс: ${pct(p.all)}\n\nComplete the Words:\n${cwr}\nAcademic Talk: настоящее задание ${lo}/${ln} · с тренировкой ${po}/${pn}\nListen & Repeat: точно ${lrv.filter(v=>v==='ok').length}, почти ${lrv.filter(v=>v==='mid').length}, не смогла ${lrv.filter(v=>v==='no').length} (из ${lrTotal})\nСлова Health (тест): ${wo}/${wn}\nSpeaking: ${Object.keys(S.sp||{}).length}/4 голосовых отправлено\n\nEMAIL (${mw} слов):\n${(S.mail||'— не написано').trim()}`;
+ const ta=document.getElementById('copyT');ta.value=t;
+ try{await navigator.clipboard.writeText(t);document.getElementById('copied').textContent='Скопировано ✓ Теперь вставьте в WhatsApp.'}catch(e){ta.hidden=false;ta.select();document.getElementById('copied').textContent='Выделите текст ниже и скопируйте.'}
+}
+
+/* ---------- MCQ helper ---------- */
+function mcq(id,q,opts,c,why,real){
+ const a=(S.ans||{})[id];
+ return `<div class="mq" data-id="${id}" data-c="${c}" data-real="${real?1:0}"><div class="q">${esc(q)}</div><div class="opts">${opts.map((o,j)=>`<button class="opt${a?(j===c?' ok':(j===a.j?' no':'')):''}" data-j="${j}"${a?' disabled':''}>${L[j]}. ${esc(o)}</button>`).join('')}</div><div class="fb${a?' show '+(a.ok?'good':'bad'):''}">${a?(a.ok?'<b>Верно!</b> ':'<b>Правильно: '+L[c]+'.</b> ')+esc(why):''}</div><div class="why" hidden>${esc(why)}</div></div>`;
+}
+document.addEventListener('click',e=>{
+ const o=e.target.closest('.opt');if(!o||o.disabled)return;const m=o.closest('.mq');if(!m)return;
+ const j=+o.dataset.j,c=+m.dataset.c,ok=j===c;S.ans=S.ans||{};S.ans[m.dataset.id]={j,ok,r:m.dataset.real==='1'};save();
+ m.querySelectorAll('.opt').forEach((b,k)=>{b.disabled=true;if(k===c)b.classList.add('ok');else if(k===j)b.classList.add('no')});
+ const fb=m.querySelector('.fb');fb.className='fb show '+(ok?'good':'bad');fb.innerHTML=(ok?'<b>Верно!</b> ':'<b>Правильно: '+L[c]+'.</b> ')+esc(m.querySelector('.why').textContent);
+ const card=m.closest('.box');if(card&&card.querySelectorAll('.mq').length===card.querySelectorAll('.opt.ok').length){const sc=card.querySelector('.script');if(sc)sc.classList.add('show')}
+});
+const back='<button class="back" onclick="location.hash=\'\'">← Все задания</button>';
+
+/* ---------- 1. Listen & Repeat ---------- */
+function lr(){
+ const st=S.lr||{};
+ app.innerHTML=back+`<h2>Listen & Repeat</h2><p class="sub">7 фраз, как на экзамене: каждая длиннее предыдущей. Как на уроке: куски и сборка с конца.</p>
+ <div class="box tips"><b class="t">Почему фраза «улетает» через 3 секунды и что с этим делать</b>
+ <ul><li><b>Кусками, а не словами.</b> Память держит 3–4 куска смысла, а не 10 отдельных слов. <i>The library / closes at nine / on Fridays</i> — это всего 3 куска.</li>
+ <li><b>Собирайте с конца.</b> Начало запоминается само, теряются середина и конец. Поэтому сначала конец, потом середина + конец, потом вся фраза.</li>
+ <li><b>Начинайте говорить сразу</b>, без паузы. Звук держится в голове 2–3 секунды: ждать нельзя.</li>
+ <li><b>Повторяйте интонацию</b>, как эхо. Ритм помогает памяти больше, чем перевод.</li></ul></div>
+ <p class="sub">Для каждой фразы 3 шага. На шаге 3 текст скрыт, как на экзамене.</p>
+ ${D.LR.map((ch,i)=>{const n=ch.length;return `<div class="box" data-lr="${i}"><span class="tag">Фраза ${i+1}</span>
+ <h3 style="margin-top:4px">Шаг 1. По кускам</h3><div class="chunks">${ch.map((c,j)=>`<span>${esc(c)}</span>${j<n-1?'<i>/</i>':''}`).join('')}</div>
+ <div class="row" style="margin-top:8px">${ch.map((c,j)=>`<button class="btn sm ghost" data-play="audio/lr${i}_c${j}.mp3">▶ кусок ${j+1}</button>`).join('')}</div>
+ <p class="sub" style="margin:6px 0 0">Слушайте кусок → сразу повторяйте вслух.</p>
+ <h3>Шаг 2. С конца</h3><div class="row">${Array.from({length:n},(_,b)=>`<button class="btn sm ghost" data-play="audio/lr${i}_b${b+1}.mp3">▶ ${b+1===n?'вся фраза':'последние '+(b+1)}</button>`).join('')}</div>
+ <p class="sub" style="margin:6px 0 0">Сначала конец, потом длиннее, потом целиком. Каждый раз повторяйте сразу.</p>
+ <h3>Шаг 3. Как на экзамене</h3><p class="sub" style="margin:0 0 8px">Закройте глаза, прослушайте один раз и сразу повторите. Можно записать себя и сравнить.</p>
+ <div class="row"><button class="btn sm" data-play="audio/lr${i}_b${n}.mp3">▶ Слушать</button><button class="btn sm ghost rec" data-rec="${i}">🎙 Записать себя (10 с)</button><span class="recst sub" style="margin:0"></span></div>
+ <audio class="mine hidden" controls></audio>
+ <div class="self">Как получилось? <button class="btn sm ghost${st[i]==='ok'?' on':''}" data-self="ok">Точно ✓</button><button class="btn sm ghost${st[i]==='mid'?' on':''}" data-self="mid">Почти</button><button class="btn sm ghost${st[i]==='no'?' on':''}" data-self="no">Не смогла</button></div>
+ </div>`}).join('')}`;
+}
+let player=new Audio();
+document.addEventListener('click',async e=>{
+ const p=e.target.closest('[data-play]');if(p){player.pause();player=new Audio(p.dataset.play);player.play().catch(()=>{});return}
+ const s=e.target.closest('[data-self]');if(s){const i=s.closest('[data-lr]').dataset.lr;S.lr=S.lr||{};S.lr[i]=s.dataset.self;save();s.parentElement.querySelectorAll('[data-self]').forEach(b=>b.classList.toggle('on',b===s));return}
+ const r=e.target.closest('[data-rec]');if(r){
+  const box=r.closest('[data-lr]')||r.closest('[data-sp]'),st=box.querySelector('.recst'),au=box.querySelector('.mine'),secs=+(r.dataset.secs||10);
+  try{const stream=await navigator.mediaDevices.getUserMedia({audio:true});const mr=new MediaRecorder(stream);const parts=[];
+   mr.ondataavailable=ev=>parts.push(ev.data);mr.onstop=()=>{stream.getTracks().forEach(t=>t.stop());au.src=URL.createObjectURL(new Blob(parts,{type:mr.mimeType}));au.classList.remove('hidden');st.textContent='Готово, послушайте себя ↓';r.disabled=false};
+   mr.start();r.disabled=true;let left=secs;st.textContent='Запись… '+left;const iv=setInterval(()=>{left--;st.textContent='Запись… '+left;if(left<=0){clearInterval(iv);mr.stop()}},1000);
+  }catch(err){st.textContent='Микрофон недоступен. Просто повторите вслух.'}
+ }
+});
+
+/* ---------- 2. Listening ---------- */
+const TYPES=[['TALK','Academic Talk','TALK_TIPS']];
+const AUD={CR:'cr',CONV:'conv',ANN:'ann',TALK:'talk'};
+function stageTag(s){return s==='real'?'<span class="tag real">Как на экзамене: аудио 1 раз</span>':`<span class="tag">Тренировка ${s==='p1'?1:2}: можно слушать несколько раз</span>`}
+function audioBlock(src,real,id){
+ if(!real)return `<audio controls preload="none" src="${src}"></audio>`;
+ const used=(S.played||{})[id];
+ return `<div class="row"><button class="btn sm once" data-once="${id}" data-src="${src}"${used?' disabled':''}>${used?'✓ Прослушано':'▶ Слушать (1 раз)'}</button><span class="sub" style="margin:0">Перемотки нет, как на экзамене.</span></div>`;
+}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-once]');if(!b||b.disabled)return;player.pause();player=new Audio(b.dataset.src);b.disabled=true;b.textContent='Звучит…';player.onended=()=>{b.textContent='✓ Прослушано';S.played=S.played||{};S.played[b.dataset.once]=1;save()};player.play().catch(()=>{b.disabled=false;b.textContent='▶ Слушать (1 раз)'})});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-hint]');if(b)b.nextElementSibling.classList.toggle('show')});
+function listen(){
+ let h=back+`<h2>Academic Talk</h2><p class="sub">В Magoosh этот формат был самым трудным (25%). Сначала тренировка (можно переслушать), потом как на экзамене: 1 раз. Конспект пишите на листке по шаблону. Текст откроется после ответов.</p><div class="box"><b>Шаблон конспекта</b><br>Topic: …<br>Main idea (after <i>However</i>): …<br>Problem: …<br>Solution / Result: …<br>Example (after <i>For example / In one study</i>): …</div>`;
+ TYPES.forEach(([k,title,tk])=>{
+  h+=`<h3 style="font-size:22px;margin-top:30px">${title}</h3><div class="box tips"><b class="t">Что помнить</b><ul>${D[tk].map(t=>`<li>${t}</li>`).join('')}</ul></div>`;
+  if(k==='CR'){
+   const groups=[['p1'],['p2'],['real']];
+   groups.forEach(([st])=>{const items=D.CR.map((x,i)=>[x,i]).filter(([x])=>x[0]===st);
+    h+=`<div class="box">${stageTag(st)}${st==='real'?'<p class="sub" style="margin:0 0 6px">5 коротких фраз. Каждую слушаете 1 раз и выбираете ответ.</p>':''}${items.map(([x,i])=>`<div style="margin-top:10px">${audioBlock('audio/cr'+i+'.mp3',st==='real','cr'+i)}${x[5]?`<button class="btn sm ghost" data-hint style="margin-top:4px">Подсказка</button><div class="hint">${esc(x[5])}</div>`:''}${mcq('LCR'+i,'Choose the best response.',x[2],x[3],x[4],st==='real')}<div class="script">«${esc(x[1])}»</div></div>`).join('')}</div>`});
+  } else {
+   D[k].forEach((x,i)=>{const [st,parts,qs,hint]=x;
+    h+=`<div class="box">${stageTag(st)}${audioBlock('audio/'+AUD[k]+i+'.mp3',st==='real',AUD[k]+i)}
+    ${hint?`<button class="btn sm ghost" data-hint style="margin-top:4px">Подсказка</button><div class="hint">${esc(hint)}</div>`:''}
+    ${qs.map((q,j)=>mcq('L'+k+i+'_'+j,q[0],q[1],q[2],q[3],st==='real')).join('')}
+    <div class="script"><b>Текст записи:</b>\n${parts.map(p=>(k==='CONV'?(p[0]==='af_heart'?'W: ':'M: '):'')+esc(p[1])).join('\n')}</div></div>`});
+  }
+ });
+ app.innerHTML=h;
+}
+
+/* ---------- 3. Words ---------- */
+function words(){
+ const card=(x,i,set)=>`<div class="box card"><div class="w">${esc(x[0])}</div><div class="tr">[${esc(x[1])}]</div><div><b>${esc(x[2])}</b></div><div class="ex">${esc(x[3])}</div>${x[4]?`<div class="tipx">💡 ${esc(x[4])}</div>`:''}</div>`;
+ app.innerHTML=back+`<h2>Health and Wellness</h2>
+ <p class="sub">Новая тема Speaking. Читайте вслух фразу и пример, потом придумайте своё предложение. Эти фразы понадобятся в голосовых.</p>
+ ${D.WB2.map((x,i)=>card(x,i)).join('')}
+ <h3>Мини-тест</h3><div class="box">${D.WQ.map((x,i)=>mcq('W'+i,(i+1)+'. '+x[0],x[1],x[2],'Правильный вариант: '+x[1][x[2]]+'.',false)).join('')}</div>`;
+}
+
+/* ---------- 4. Speaking ---------- */
+function speak(){
+ const sp=S.sp||{};
+ app.innerHTML=back+`<h2>Speaking</h2>
+ <div class="box tips"><b class="t">Как отвечать (45 секунд)</b><ul>
+ <li><b>Первое предложение = ответ на вопрос.</b> Без долгого вступления.</li>
+ <li><b>Причина + конкретный пример</b> из Вашей жизни (место, случай, человек).</li>
+ <li><b>2–3 фразы</b> из Word Bank Health and Wellness.</li>
+ <li>Вопрос 3 про будущее: <i>I think more people will… because…</i> Вопрос 4 про мнение: <i>In my opinion, both matter, but…</i></li></ul></div>
+ <div class="box" style="border-color:var(--green)"><b>Как отправлять:</b> записывайте прямо в WhatsApp (зажмите микрофон в чате с преподавателем), по одному голосовому на вопрос, 45 секунд. Таймер ниже — чтобы потренироваться перед записью.</div><p class="sub"><i>You have volunteered for a research study about health and wellness.</i></p>
+ ${D.SPEAK.map((q,i)=>`<div class="box" data-sp="${i}"><span class="tag">Question ${i+1}</span><div class="q" style="margin-top:4px">${esc(q)}</div>
+ <div class="row"><span class="timer" id="tm${i}">45</span><button class="btn sm" data-timer="${i}">▶ Старт 45 секунд</button></div>
+ <label class="row" style="margin-top:10px;cursor:pointer"><input type="checkbox" data-spdone="${i}"${sp[i]?' checked':''} style="width:22px;height:22px"> Отправила голосовое в WhatsApp</label></div>`).join('')}
+ <div class="box"><b>Отправьте 4 голосовых в WhatsApp</b>, по одному на вопрос. Если не понравилось, запишите заново и удалите старое.</div>`;
+}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-timer]');if(!b)return;const i=b.dataset.timer,el=document.getElementById('tm'+i);let t=45;b.disabled=true;el.textContent=t;const iv=setInterval(()=>{t--;el.textContent=t;if(t<=0){clearInterval(iv);el.textContent='✓';b.disabled=false}},1000)});
+document.addEventListener('change',e=>{const c=e.target.closest('[data-spdone]');if(c){S.sp=S.sp||{};if(c.checked)S.sp[c.dataset.spdone]=1;else delete S.sp[c.dataset.spdone];save()}
+ const ed=e.target.closest('#emDone');if(ed){S.email=ed.checked?1:0;save()}
+ const es=e.target.closest('#emScore');if(es){S.emailScore=es.value;save()}});
+
+/* ---------- Email ---------- */
+let etv=null;
+function email(){
+ const E=D.EMAIL;
+ app.innerHTML=back+`<h2>Write an Email</h2>
+ <div class="box tips"><b class="t">Схема, как на уроке</b><ul>
+ <li><b>Dear Mr. Brown,</b> → одно предложение цели: <i>I'm writing to…</i></li>
+ <li><b>3 абзаца = 3 пункта</b> задания, в каждом одна деталь из вашей жизни.</li>
+ <li>Вежливое предложение или просьба: <i>Could you…? / Would it be possible to…?</i></li>
+ <li><b>Thank you for your time. Best regards, Zhibek</b></li>
+ <li>Проверка в конце: окончания -s / -ed, артикли, <i>last week / yesterday → Past Simple</i>.</li></ul></div>
+ <div class="box"><span class="tag">Task</span><div class="q" style="margin-top:4px">${esc(E.task)}</div><ol>${E.points.map(x=>`<li style="font-size:17px;margin:4px 0">${esc(x)}</li>`).join('')}</ol>
+ <p class="sub" style="margin:8px 0 4px">Используйте минимум 3 фразы из Environment:</p><div class="row">${E.words.map(w=>`<span class="tag" style="margin:0">${esc(w)}</span>`).join('')}</div></div>
+ <div class="box"><div class="row" style="justify-content:space-between"><span class="timer" id="et">7:00</span><button class="btn sm" id="etb">▶ Таймер 7 минут</button></div>
+ <textarea id="mail" placeholder="Dear Mr. Brown," style="width:100%;min-height:260px;font:17px/1.6 Inter,sans-serif;padding:12px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--ink);margin-top:10px">${esc(S.mail||'')}</textarea>
+ <div class="row" style="justify-content:space-between;margin-top:6px"><span class="sub" id="mwc" style="margin:0"></span><span class="sub" id="mcol" style="margin:0"></span></div></div>
+ <div class="box"><b>Проверьте себя перед отправкой</b>${['Dear Mr. Brown, и цель первым предложением','Все 3 пункта задания, у каждого есть деталь','Минимум 3 фразы из Environment','Вежливое предложение решения (Could… / Would it be possible…)','Thank you for your time. Best regards','Проверила -s / -ed, артикли и время с last week / yesterday'].map((c,i)=>`<label class="row" style="margin-top:8px;cursor:pointer"><input type="checkbox" data-ck="${i}"${(S.ck||{})[i]?' checked':''} style="width:20px;height:20px"> ${c}</label>`).join('')}
+ <div class="row" style="margin-top:12px"><button class="btn" id="msend">Скопировать письмо для WhatsApp</button><span class="sub" id="mcp" style="margin:0"></span></div></div>`;
+ const ta=document.getElementById('mail');
+ const upd=()=>{const n=ta.value.trim().split(/\s+/).filter(Boolean).length;document.getElementById('mwc').textContent=n+' слов · цель 100–130';
+  const low=ta.value.toLowerCase();const used=E.words.filter(w=>low.includes(w.split(' ').slice(0,2).join(' ')));document.getElementById('mcol').textContent='Фраз из Environment: '+used.length;};
+ ta.addEventListener('input',()=>{S.mail=ta.value;save();upd()});upd();
+ document.getElementById('etb').onclick=()=>{clearInterval(etv);let t=420;const el=document.getElementById('et');etv=setInterval(()=>{t--;el.textContent=Math.floor(t/60)+':'+String(t%60).padStart(2,'0');if(t<=0){clearInterval(etv);el.textContent='Время!'}},1000)};
+ document.getElementById('msend').onclick=async()=>{S.mailSent=1;save();const t='Email · Zhibek\n\n'+(S.mail||'');try{await navigator.clipboard.writeText(t);document.getElementById('mcp').textContent='Скопировано ✓ Вставьте в WhatsApp.'}catch(e){ta.select();document.getElementById('mcp').textContent='Выделите текст и скопируйте вручную.'}};
+}
+document.addEventListener('change',e=>{const c=e.target.closest('[data-ck]');if(c){S.ck=S.ck||{};S.ck[c.dataset.ck]=c.checked;save()}});
+
+/* ---------- Complete the Words ---------- */
+function ctw(){
+ app.innerHTML=back+`<h2>Complete the Words</h2>
+ <div class="box tips"><b class="t">Как решать (как на уроке)</b><ul>
+ <li>Сначала прочитайте весь текст, ничего не заполняя: поймите, о чём он.</li>
+ <li>Половина пропусков — <b>устойчивые сочетания</b> (In addition, As a result, limited access to). Их не вычисляют, их узнают: чем больше текстов, тем быстрее.</li>
+ <li>Вторая половина — <b>форма слова</b>. Спросите себя: какая часть речи? если глагол, кто подлежащее и какое время? (has + V3, can + глагол, by + -ing, -ly перед глаголом)</li>
+ <li>Тексты сложнее, чем на уроке, ближе к экзамену. 7 из 10 — уже хорошо.</li></ul></div>
+ ${D.CTW.map((t,ti)=>{const r=(S.cw||{})[ti];return `<div class="box" data-ct="${ti}"><span class="tag">Text ${ti+1} · ${esc(t[0])}</span>
+ <div class="ctwt">${t[1].map((g,gi)=>`${esc(g[0])}<span class="cg"><b>${esc(g[1])}</b><input data-g="${gi}" size="${g[2].length+1}" autocomplete="off" autocapitalize="off" spellcheck="false" value="${esc(((S.cwv||{})[ti]||{})[gi]||'')}"></span>${esc(g[3])}`).join('')}</div>
+ <div class="row" style="margin-top:10px"><button class="btn sm" data-ctc="${ti}">Проверить</button><span class="ctres" style="font-weight:800">${r?'С первой попытки: '+r.first+' / '+t[1].length:''}</span></div>
+ <ol class="ctwhy hidden" style="margin-top:10px;font-size:15px"></ol></div>`}).join('')}`;
+}
+document.addEventListener('input',e=>{const i=e.target.closest('.ctwt input');if(!i)return;const ti=i.closest('[data-ct]').dataset.ct;S.cwv=S.cwv||{};S.cwv[ti]=S.cwv[ti]||{};S.cwv[ti][i.dataset.g]=i.value;i.classList.remove('ok','no');save()});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-ctc]');if(!b)return;const ti=+b.dataset.ctc,t=D.CTW[ti],box=b.closest('[data-ct]');let ok=0;
+ const ins=[...box.querySelectorAll('.ctwt input')];
+ ins.forEach((el,gi)=>{const good=el.value.trim().toLowerCase()===t[1][gi][2];el.classList.toggle('ok',good);el.classList.toggle('no',!good);if(good)ok++});
+ S.cw=S.cw||{};if(!S.cw[ti])S.cw[ti]={first:ok};S.cw[ti].last=ok;save();
+ box.querySelector('.ctres').textContent=(S.cw[ti].first!==ok?'С первой попытки: '+S.cw[ti].first+' · сейчас: ':'')+ok+' / '+t[1].length;
+ const w=box.querySelector('.ctwhy');w.classList.remove('hidden');w.innerHTML=t[1].map((g,gi)=>`<li>${ins[gi].classList.contains('ok')?'✓':'✗'} <b>${esc(g[1]+g[2])}</b> — ${esc(g[4])}</li>`).join('')});
+
+const R={lr,listen,words,speak,email,ctw};
+function route(){const h=location.hash.slice(1);(R[h]||home)();window.scrollTo(0,0)}
+window.addEventListener('hashchange',route);route();
+}
+</script>
+</body>
+</html>
