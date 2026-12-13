@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Test: to be + Present Simple</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: easy, encouraging vocabulary check for a school kid, «ты», short Russian hints
+   IDEA: exercise book page with teacher's red pen — same look as Word Quest
+   PICTURE: one big word on a sticky note, four big answer buttons
+   COLOUR and TYPE: paper white, ink blue, red pen, green check; Caveat + Inter
+   LAYOUT: one column ≤640px; top: level, progress, stars; card; 2×2 answers; feedback */
+:root{color-scheme:light dark;
+ --bg:light-dark(#FBFBFD,#0F1626);--grid:light-dark(#E3E8F2,#1B2540);--ink:light-dark(#1B2230,#E8ECF6);
+ --blue:light-dark(#1E3A9E,#8FA8FF);--red:light-dark(#C8262F,#FF6B73);--green:light-dark(#1E9E5A,#4CD68A);
+ --muted:light-dark(#5B6577,#9AA6BE);--card:light-dark(#FFFFFF,#16203A);--line:light-dark(#C9D3E6,#2A3658);
+ --note:light-dark(#FFF2B8,#3A3415);--okbg:light-dark(#E6F6EC,#11301F);--badbg:light-dark(#FDECEC,#3A1518)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background-color:var(--bg);color:var(--ink);font:17px/1.5 Inter,system-ui,sans-serif;overflow-x:clip;min-height:100vh;
+ background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:26px 26px}
+.sheet{max-width:640px;margin:0 auto;padding:22px 18px 40px 52px;position:relative;min-height:100vh}
+.sheet::before{content:'';position:absolute;left:30px;top:0;bottom:0;width:2px;background:var(--red);opacity:.55}
+h1{font:700 clamp(46px,11vw,66px)/1 Caveat,cursive;color:var(--blue);margin:6px 0 0}
+h2{font:700 30px/1.1 Caveat,cursive;color:var(--red);margin:0}
+.under{height:6px;width:min(300px,78%);background:var(--red);border-radius:4px 10px 6px 3px;transform:skewX(-12deg);margin:6px 0 12px}
+.sub{color:var(--muted);margin:0 0 14px}
+.box{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:14px 16px;margin:12px 0}
+.wb{width:100%;border-collapse:collapse;table-layout:fixed}
+.wb col.c1{width:28px}.wb col.c2{width:48%}
+.wb td{padding:7px 3px;border-bottom:1.5px solid var(--line);vertical-align:middle}
+.wb .n{font:700 22px Caveat,cursive;color:var(--red)}
+.wb .w{font-weight:800;color:var(--blue);font-size:18px}
+.wb .t{display:block;color:var(--muted);font-size:13px;font-weight:400}
+.wb .r{font-weight:700;font-size:16px;line-height:1.25}
+.memo{background:var(--note);border-radius:4px 14px 6px 12px;padding:12px 16px;transform:rotate(-.5deg);font-size:16px;margin:12px 0}
+.memo b{color:var(--blue)}
+.levels{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:12px 0}
+.lv{background:var(--note);border-radius:6px 14px 8px 12px;padding:10px;text-align:center;font-size:14px;line-height:1.3}
+.lv b{display:block;font:700 24px Caveat,cursive;color:var(--blue)}
+.btn{display:block;width:100%;min-height:56px;border:0;border-radius:14px;background:var(--blue);color:#fff;font:700 19px Inter,sans-serif;cursor:pointer;margin-top:14px}
+.btn.ghost{background:transparent;color:var(--blue);border:2px solid var(--blue)}
+button:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.hud{display:flex;align-items:center;gap:10px;margin:4px 0 6px}
+.bar{flex:1;height:12px;background:var(--line);border-radius:8px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--green);transition:width .35s}
+.stars{font:700 24px Caveat,cursive;color:var(--red);white-space:nowrap}
+.streak{font-size:14px;color:var(--green);font-weight:700;min-height:21px}
+.hint{color:var(--muted);font-size:15px;margin:2px 0 8px}
+.word{font:800 clamp(34px,9vw,46px)/1.15 Inter,sans-serif;color:var(--blue);text-align:center;background:var(--note);border-radius:6px 18px 8px 14px;padding:26px 12px;margin:6px 0 14px;transform:rotate(-1deg);box-shadow:0 6px 0 rgba(0,0,0,.07)}
+.word.ru{color:var(--ink);font-size:clamp(28px,7.5vw,38px)}
+.q{font-size:clamp(21px,5.2vw,26px);font-weight:800;line-height:1.3;margin:6px 0 14px}
+.q u{color:var(--red);text-decoration:none}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.opt{min-height:60px;border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:14px;font:700 18px Inter,sans-serif;cursor:pointer;padding:6px;line-height:1.2}
+.opt:hover{border-color:var(--blue)}
+.opt.ok{background:var(--okbg);border-color:var(--green);color:var(--green)}
+.opt.bad{background:var(--badbg);border-color:var(--red);color:var(--red)}
+.fb{margin-top:12px;border-radius:14px;padding:11px 15px;font-size:16px}
+.fb.ok{background:var(--okbg);border-left:6px solid var(--green)}
+.fb.bad{background:var(--badbg);border-left:6px solid var(--red)}
+.big{font:700 clamp(66px,18vw,96px)/1 Caveat,cursive;color:var(--red);text-align:center;margin:6px 0 0}
+.list{margin:6px 0 0;padding-left:20px}
+.small{font-size:14px;color:var(--muted)}
+.credit{margin-top:28px;font-size:14px;color:var(--muted);display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.credit b{color:var(--blue)}
+.hidden{display:none}
+@keyframes pop{0%{transform:scale(1)}50%{transform:scale(1.1)}100%{transform:scale(1)}}
+.pop{animation:pop .3s}
+@media (prefers-reduced-motion:reduce){.pop{animation:none}.bar i{transition:none}}
+@media (max-width:420px){.sheet{padding-left:40px}.sheet::before{left:22px}}
+</style>
+</head>
+<body>
+<main class="sheet">
+
+<section id="start">
+  <h1>Big Test</h1>
+  <div class="under"></div>
+  <p class="sub">Ернур · to be + Present Simple · 38 вопросов · около 20 минут</p>
+  <div class="box"><b>Как проходить:</b> читаешь предложение и выбираешь правильный вариант. Не спеши: в конце мы вместе разберём ошибки.</div>
+  <div class="memo"><b>to be:</b> I <b>am</b> · he / she / it <b>is</b> · we / you / they <b>are</b><br>
+<b>Present Simple:</b> he / she / it + <b>s</b> (wants) · после -o, -ch, -sh, -ss, -x → <b>es</b> (goes, watches)<br>
+<b>Не:</b> don't / doesn't + глагол без s · <b>Вопрос:</b> Do you…? / Does he…?</div>
+  <div class="box" id="parts"></div>
+  <button class="btn" id="go">Начать тест</button>
+</section>
+
+<section id="game" class="hidden">
+  <h2 id="lvTitle" style="font-size:26px;margin-top:4px"></h2>
+  <div class="hud"><div class="bar"><i id="barFill"></i></div><span class="stars" id="stars">★ 0</span></div>
+  <div class="streak" id="streak"></div>
+  <div id="board"></div>
+  <div id="fb"></div>
+  <button class="btn hidden" id="next">Дальше</button>
+</section>
+
+<section id="end" class="hidden">
+  <h1>Test complete!</h1>
+  <div class="under"></div>
+  <div class="big" id="final"></div>
+  <p style="text-align:center;margin:0">правильных ответов</p>
+  <div class="box"><b>По разделам:</b><table class="wb" style="margin-top:6px"><tbody id="bySec"></tbody></table></div>
+  <div class="box" id="repeatBox"><b>Ошибки — разберём на уроке:</b><ul class="list" id="repeat"></ul></div>
+  <button class="btn" id="copy">Скопировать результат</button>
+  <p class="small" id="copyMsg" style="text-align:center"></p>
+  <textarea id="copyArea" class="hidden" readonly style="width:100%;height:140px;font:15px Inter,sans-serif"></textarea>
+  <button class="btn ghost" id="again">Пройти ещё раз</button>
+</section>
+
+<div class="credit"><span>Создатель: <b>Батырхан</b></span><b>EnglishRoute</b></div>
+</main>
+
+<script>
+{
+const SECS = [
+ {name:'1. to be: am / is / are', qs:[
+  ['I ___ eleven years old.','am',['am','is','are'],'С I — всегда am.'],
+  ['My mum ___ a teacher.','is',['am','is','are'],'My mum = she → is.'],
+  ['We ___ friends.','are',['am','is','are'],'С we, you, they → are.'],
+  ['The weather ___ cold today.','is',['am','is','are'],'The weather = it → is.'],
+  ['You ___ my best friend.','are',['am','is','are'],'С you → are.'],
+  ['My brothers ___ at school.','are',['am','is','are'],'My brothers = they → are.'],
+  ['It ___ cheap.','is',['am','is','are'],'С it → is.'],
+  ['I ___ tired.','am',['am','is','are'],'I am tired — я устал.']]},
+ {name:'2. to be: не и вопросы', qs:[
+  ['He ___ at home. He is at school.','isn\'t',['isn\'t','aren\'t','am not','don\'t'],'he is → he isn\'t (is not).'],
+  ['I ___ tired. I am fine!','am not',['isn\'t','aren\'t','am not','don\'t'],'I am → I am not.'],
+  ['They ___ my friends.','aren\'t',['isn\'t','aren\'t','am not','doesn\'t'],'they are → they aren\'t.'],
+  ['___ she your sister?','Is',['Is','Are','Am','Does'],'Вопрос с to be: is ставим в начало: Is she…?'],
+  ['___ you ready?','Are',['Is','Are','Am','Do'],'you → Are you ready?'],
+  ['Where ___ my phone?','is',['is','are','am','does'],'my phone = it → Where is…?']]},
+ {name:'3. Present Simple: s / es / без s', qs:[
+  ['He ___ coffee every morning.','drinks',['drink','drinks','drinkes','is drink'],'he + s → drinks.'],
+  ['They ___ football after school.','play',['play','plays','playes','are play'],'they — без s.'],
+  ['She ___ TV in the evening.','watches',['watch','watchs','watches','is watch'],'watch на -ch → watches.'],
+  ['My dad ___ to work by car.','goes',['go','gos','goes','is go'],'go на -o → goes.'],
+  ['I ___ English every day.','learn',['learn','learns','learnes','am learn'],'I — без s.'],
+  ['My sister ___ the dishes.','washes',['wash','washs','washes','is wash'],'wash на -sh → washes.'],
+  ['We ___ in Astana.','live',['live','lives','livees','are live'],'we — без s.'],
+  ['The lesson ___ at 6.','finishes',['finish','finishs','finishes','is finish'],'finish на -sh → finishes.'],
+  ['He ___ his bike himself.','fixes',['fix','fixs','fixes','is fix'],'fix на -x → fixes.'],
+  ['My friend ___ a new phone.','wants',['want','wants','wantes','is want'],'my friend = he → wants.']]},
+ {name:'4. don\'t / doesn\'t, Do / Does', qs:[
+  ['I ___ like peas.','don\'t',['don\'t','doesn\'t','isn\'t','am not'],'С I — don\'t.'],
+  ['She ___ like coffee.','doesn\'t',['don\'t','doesn\'t','isn\'t','aren\'t'],'С he / she / it — doesn\'t.'],
+  ['He doesn\'t ___ football.','play',['play','plays','playing','is play'],'После doesn\'t глагол БЕЗ s: doesn\'t play.'],
+  ['We ___ watch TV in the morning.','don\'t',['don\'t','doesn\'t','aren\'t','isn\'t'],'С we — don\'t.'],
+  ['___ you agree with me?','Do',['Do','Does','Are','Is'],'С you — Do you…?'],
+  ['___ your mum work?','Does',['Do','Does','Is','Are'],'your mum = she → Does…?'],
+  ['Does he ___ English?','speak',['speak','speaks','speaking','is speak'],'После Does глагол БЕЗ s: Does he speak…?'],
+  ['___ they live near you?','Do',['Do','Does','Are','Is'],'С they — Do…?']]},
+ {name:'5. to be или Present Simple?', qs:[
+  ['He ___ a student.','is',['is','does','plays','are'],'Кто он? — to be: He is a student.'],
+  ['He ___ football.','plays',['is','plays','play','is play'],'Что делает? — Present Simple: he plays.'],
+  ['I ___ hungry.','am',['am','do','have','is'],'Состояние — to be: I am hungry.'],
+  ['She ___ to school every day.','goes',['is','goes','go','is go'],'Действие каждый день — Present Simple: goes.'],
+  ['They ___ happy.','are',['are','do','is','play'],'Какие они? — to be: are happy.'],
+  ['My cat ___ milk.','likes',['is','like','likes','is like'],'Действие (любит) — Present Simple: likes. «is like» — ошибка.']]}
+];
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const ALL = SECS.flatMap((s, si) => s.qs.map(q => ({si, q:q[0], a:q[1], o:q[2], why:q[3]})));
+const TOTAL = ALL.length;
+$('parts').innerHTML = '<b>Разделы:</b><ul class="list">' + SECS.map(s => `<li>${esc(s.name)} — ${s.qs.length}</li>`).join('') + '</ul>';
+let i = 0, right = 0, secOk = [], wrong = [];
+function start() {
+  i = 0; right = 0; secOk = SECS.map(() => 0); wrong = [];
+  $('start').classList.add('hidden'); $('end').classList.add('hidden'); $('game').classList.remove('hidden');
+  show();
+}
+function show() {
+  const t = ALL[i];
+  $('fb').innerHTML = ''; $('next').classList.add('hidden');
+  $('lvTitle').textContent = SECS[t.si].name;
+  $('barFill').style.width = (i / TOTAL * 100) + '%';
+  $('stars').textContent = (i + 1) + ' / ' + TOTAL;
+  $('board').innerHTML = `<p class="hint">Выбери правильный вариант.</p><p class="q">${esc(t.q).replace('___', '<u>_____</u>')}</p>
+    <div class="opts">${shuffle(t.o).map(o => `<button class="opt" data-o="${esc(o)}">${esc(o)}</button>`).join('')}</div>`;
+  $('board').querySelector('.opts').addEventListener('click', e => {
+    const b = e.target.closest('.opt'); if (!b || b.disabled) return;
+    const ok = b.dataset.o === t.a;
+    document.querySelectorAll('.opt').forEach(x => { x.disabled = true; if (x.dataset.o === t.a) x.classList.add('ok'); });
+    if (ok) { right++; secOk[t.si]++; $('fb').innerHTML = `<div class="fb ok"><b>Верно!</b> ${esc(t.why)}</div>`; }
+    else { b.classList.add('bad'); wrong.push({si:t.si, s:t.q.replace('___', t.a), was:b.dataset.o});
+      $('fb').innerHTML = `<div class="fb bad"><b>Правильно: ${esc(t.a)}</b><br>${esc(t.why)}</div>`; }
+    $('barFill').style.width = ((i + 1) / TOTAL * 100) + '%';
+    $('next').textContent = i + 1 < TOTAL ? (ALL[i + 1].si !== t.si ? 'Следующий раздел' : 'Дальше') : 'Результат';
+    $('next').classList.remove('hidden'); $('next').focus();
+  });
+}
+function finish() {
+  $('game').classList.add('hidden'); $('end').classList.remove('hidden');
+  $('final').textContent = right + ' / ' + TOTAL;
+  $('bySec').innerHTML = SECS.map((s, k) => `<tr><td class="r">${esc(s.name)}</td><td class="w" style="text-align:right;white-space:nowrap">${secOk[k]} / ${s.qs.length}</td></tr>`).join('');
+  $('repeatBox').classList.toggle('hidden', !wrong.length);
+  $('repeat').innerHTML = wrong.map(w => `<li>${esc(w.s)} <span class="small">(было: ${esc(w.was)})</span></li>`).join('');
+  $('copyMsg').textContent = ''; $('copyArea').classList.add('hidden');
+  window.scrollTo(0, 0);
+}
+function resultText() {
+  const d = new Date().toLocaleDateString('ru-RU');
+  return `EnglishRoute · Big Test: to be + Present Simple\nЕрнур, ${d}\nИтого: ${right} из ${TOTAL}\n` +
+    SECS.map((s, k) => `${s.name}: ${secOk[k]}/${s.qs.length}`).join('\n') +
+    (wrong.length ? `\nОшибки: ${wrong.map(w => w.s + ' (было: ' + w.was + ')').join('; ')}` : '\nБез ошибок!');
+}
+$('go').addEventListener('click', start);
+$('again').addEventListener('click', start);
+$('next').addEventListener('click', () => { window.scrollTo(0, 0); i++; i < TOTAL ? show() : finish(); });
+$('copy').addEventListener('click', async () => {
+  const txt = resultText();
+  try { await navigator.clipboard.writeText(txt); $('copyMsg').textContent = 'Скопировано!'; }
+  catch (e) { const a = $('copyArea'); a.value = txt; a.classList.remove('hidden'); a.select(); $('copyMsg').textContent = 'Выдели текст и скопируй.'; }
+});
+}
+</script>
+</body>
+</html>
