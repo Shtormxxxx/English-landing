@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>TOEFL Homework 4 · Жибек</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm, adult «Вы», step by step; never a test that scolds
+   IDEA: exercise book with the teacher's red pen, same family as Trainer 1
+   PICTURE: a home "map" of 5 blocks with progress bars; inside, one task card at a time
+   COLOUR and TYPE: paper white, ink blue, red pen, green check; Caveat titles, Inter text
+   LAYOUT: one column up to 700px; home → block → back home */
+:root{color-scheme:light dark;
+ --bg:light-dark(#FBFBFD,#12161F);--grid:light-dark(#E3E8F2,#1D2433);--ink:light-dark(#1B2230,#E8ECF6);
+ --blue:light-dark(#1E3A9E,#9DB2FF);--red:light-dark(#C8262F,#FF7A80);--green:light-dark(#1E8A4F,#5FD493);
+ --muted:light-dark(#5B6577,#9AA6BE);--card:light-dark(#FFFFFF,#1A2130);--line:light-dark(#D3DBEA,#2C3650);
+ --okbg:light-dark(#E8F6EE,#12301F);--badbg:light-dark(#FDEEEE,#3A1A1D);--hl:light-dark(#FFF4C7,#3A3518)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background-color:var(--bg);color:var(--ink);font:17px/1.55 Inter,system-ui,sans-serif;overflow-x:clip;min-height:100vh;
+ background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:26px 26px}
+.sheet{max-width:700px;margin:0 auto;padding:22px 18px 60px 52px;position:relative;min-height:100vh}
+.sheet::before{content:'';position:absolute;left:30px;top:0;bottom:0;width:2px;background:var(--red);opacity:.55}
+.name{position:absolute;right:18px;top:18px;font:700 28px/1 Caveat,cursive;color:var(--red)}
+h1{font:700 clamp(40px,9vw,58px)/1 Caveat,cursive;color:var(--blue);margin:8px 0 0}
+h2{font:700 36px/1.05 Caveat,cursive;color:var(--blue);margin:6px 0 4px}
+h3{font-size:19px;margin:22px 0 8px}
+.under{height:6px;width:min(300px,78%);background:var(--red);border-radius:4px 10px 6px 3px;transform:skewX(-12deg);margin:6px 0 14px}
+.sub{color:var(--muted);margin:0 0 14px}
+.box{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:16px 18px;margin:12px 0}
+.tips{border-color:var(--red);border-style:dashed}
+.tips b.t{display:block;color:var(--red);margin-bottom:6px}
+.tips ul{margin:0;padding-left:1.2em}.tips li{margin:6px 0}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:48px;padding:0 20px;border-radius:14px;border:0;background:var(--blue);color:#fff;font:700 16px Inter,sans-serif;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--blue);border:2px solid var(--line)}
+.btn.sm{min-height:40px;padding:0 14px;font-size:15px}
+.btn:disabled{opacity:.45;cursor:default}
+.btn:focus-visible,.opt:focus-visible,.blk:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.blk{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:12px;align-items:center;width:100%;text-align:left;background:var(--card);border:2px solid var(--line);border-radius:16px;padding:14px 16px;margin:10px 0;cursor:pointer;color:var(--ink);font:inherit}
+.blk:hover{border-color:var(--blue)}
+.blk .num{font:700 34px/1 Caveat,cursive;color:var(--red);text-align:center}
+.blk b{display:block;font-size:18px}.blk small{color:var(--muted);font-size:14px}
+.pct{font-weight:800;color:var(--blue);white-space:nowrap}
+.bar{height:8px;background:var(--line);border-radius:8px;overflow:hidden;margin-top:6px}
+.bar i{display:block;height:100%;background:var(--green);width:0;transition:width .3s}
+.big .bar{height:12px}
+.back{background:none;border:0;color:var(--blue);font:600 16px Inter,sans-serif;cursor:pointer;padding:8px 0;min-height:44px}
+.tag{display:inline-block;font-size:13px;font-weight:700;padding:3px 10px;border-radius:999px;background:var(--hl);margin-bottom:8px}
+.tag.real{background:var(--red);color:#fff}
+.q{font-size:18px;font-weight:600;margin:14px 0 8px}
+.opts{display:grid;gap:8px}
+.opt{text-align:left;min-height:50px;padding:10px 14px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--ink);font:500 17px/1.4 Inter,sans-serif;cursor:pointer}
+.opt:hover:not(:disabled){border-color:var(--blue)}
+.opt.ok{border-color:var(--green);background:var(--okbg);font-weight:700}
+.opt.no{border-color:var(--red);background:var(--badbg)}
+.opt:disabled{cursor:default}
+.fb{margin-top:8px;padding:10px 12px;border-radius:10px;font-size:15px;display:none}
+.fb.show{display:block}.fb.good{background:var(--okbg)}.fb.bad{background:var(--badbg)}
+.hint{display:none;margin-top:8px;padding:10px 12px;border-radius:10px;background:var(--hl);font-size:15px}
+.hint.show{display:block}
+audio{width:100%;height:42px;margin:6px 0}
+.script{display:none;white-space:pre-line;font-size:15px;color:var(--muted);border-top:1.5px dashed var(--line);margin-top:12px;padding-top:10px}
+.script.show{display:block}
+.chunks{font-size:21px;font-weight:600;line-height:1.7}
+.chunks span{display:inline;padding:2px 6px;border-radius:6px;background:var(--hl);margin-right:2px}
+.chunks i{color:var(--red);font-style:normal;font-weight:800;margin:0 2px}
+.hidden{display:none!important}
+.blur{filter:blur(7px);user-select:none}
+.self{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.self .btn.on{outline:3px solid var(--green)}
+.card .w{font-size:22px;font-weight:800;color:var(--blue)}
+.card .tr{color:var(--muted)}
+.card .ex{margin-top:6px;font-size:17px}
+.card .tipx{margin-top:6px;font-size:15px;color:var(--muted)}
+.timer{font:700 44px/1 Caveat,cursive;color:var(--red);min-width:70px}
+.check li{margin:6px 0}
+.res td{padding:8px 4px;border-bottom:1.5px solid var(--line)}.res td:last-child{text-align:right;font-weight:700;white-space:nowrap}
+.res{width:100%;border-collapse:collapse}
+.foot{margin-top:28px;display:flex;justify-content:space-between;color:var(--muted);font-size:14px;font-weight:600}
+.foot span:last-child{color:var(--red)}
+input.score{font:16px Inter,sans-serif;padding:10px;border-radius:10px;border:2px solid var(--line);background:var(--card);color:var(--ink);width:120px}
+@media(max-width:520px){.sheet{padding-left:40px;padding-right:12px}.sheet::before{left:22px}.blk{grid-template-columns:34px minmax(0,1fr)}.blk .pct{grid-column:2}}
+@media(prefers-reduced-motion:reduce){.bar i{transition:none}}
+.ctwt{font-size:18px;line-height:2.1}
+.cg{white-space:nowrap}.cg b{font-weight:600}
+.cg input{font:600 17px ui-monospace,Menlo,Consolas,monospace;letter-spacing:.06em;border:0;border-bottom:2px solid var(--blue);background:transparent;color:var(--ink);padding:0 2px;outline:none;margin-left:1px}
+.cg input:focus{background:var(--hl)}.cg input.ok{color:var(--green);border-color:var(--green)}.cg input.no{color:var(--red);border-color:var(--red)}
+
+.bas-line{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:10px 0;min-height:50px;padding:8px 10px;border:2px dashed var(--line);border-radius:12px;font-size:17px}
+.bas-line .pre{font-weight:700}.bas-line .ph{color:var(--muted);font-size:14px}
+.pool{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:2px solid var(--blue);background:var(--card);color:var(--blue);border-radius:10px;padding:6px 12px;font:600 16px Inter,sans-serif;min-height:42px;cursor:pointer}
+.chip.used{opacity:.25;pointer-events:none}.chip.in{background:var(--blue);color:#fff}
+.bas.good .bas-line{border-color:var(--green);border-style:solid}
+.stbar{display:grid;grid-template-columns:1fr;gap:6px;margin-top:10px}
+.stbar div{border:2px solid var(--line);border-radius:10px;padding:8px 10px;font-size:14px;transition:background .15s}
+.stbar div b{display:inline;font-size:15px;margin-right:6px}
+.stbar div.on{background:var(--blue);border-color:var(--blue);color:#fff}
+.para{margin:0 0 12px;line-height:1.65}
+.lbl{display:inline-block;font-size:12px;font-weight:800;color:#fff;background:var(--blue);border-radius:6px;padding:1px 7px;margin-right:6px;vertical-align:middle}
+.model p{margin:0 0 10px;line-height:1.6}
+</style>
+</head><body>
+<div class="sheet">
+ <div class="name">Zhibek</div>
+ <h1>Homework 4</h1>
+ <div class="under"></div>
+ <main id="app"></main>
+ <div class="foot"><span>Ошибки — это материал, не оценка</span><span>EnglishRoute</span></div>
+</div>
+<script>
+{
+const D={"CTW": [["Octopuses", [["Octopuses are among the most intelligent animals in the ocean. They ", "c", "an", " solve ", "They can solve… — после подлежащего модальный глагол can + глагол."], ["", "sim", "ple", " puzzles, ", "Перед существительным puzzles нужно прилагательное: simple."], ["", "op", "en", " jars ", "Перечисление после can: solve, open, escape — все в начальной форме."], ["", "t", "o", " reach ", "open jars to reach food — to + глагол: «чтобы достать»."], ["", "fo", "od", ", and ", "reach + существительное: food."], ["", "ev", "en", " escape ", "and even escape — «и даже сбегают»."], ["", "fr", "om", " closed ", "escape from — «сбежать откуда»: from."], ["", "ta", "nks", " in ", "closed tanks — после closed существительное, много → -s."], ["", "aqua", "riums", ". Scientists ", "in aquariums — во многих аквариумах → множественное число."], ["", "bel", "ieve", " that this intelligence developed because octopuses have no shell to protect them, so they must find clever ways to hide and hunt. Surprisingly, however, most octopuses live for only one or two years. Researchers are still trying to understand how such short-lived animals can learn so quickly.", "Scientists — много → believe без -s."]]], ["Papyrus", [["The ancient Egyptians made one of the first kinds of paper from a plant called papyrus. Workers ", "c", "ut", " the ", "Workers cut — прошедшее время; cut неправильный глагол, форма та же."], ["", "st", "ems", " of ", "the stems of the plant — стебли (много) → -s."], ["", "t", "he", " plant ", "stems of the plant — the: речь о конкретном растении, папирусе."], ["", "in", "to", " thin ", "cut into strips — «разрезать на полоски»: into."], ["", "str", "ips", ", placed ", "thin strips — много → -s."], ["", "th", "em", " in ", "placed them — их, то есть полоски."], ["", "lay", "ers", ", and ", "in layers — «слоями», множественное число."], ["", "pre", "ssed", " them ", "pressed — прошедшее время, как cut и placed в этом же предложении."], ["", "toge", "ther", " until ", "pressed together — «прижимали вместе»."], ["", "th", "ey", " formed a flat sheet. Because papyrus was light and easy to carry, it was used for letters, records, and religious texts for thousands of years, long before paper was invented in China. Today, many papyrus documents can still be seen in museums around the world.", "until they formed — нужно подлежащее: they (полоски)."]]]], "BAS": [["Have you finished the reading for Monday?", "No,", ["I", "haven't", "started", "it", "yet"], "."], ["Where is the career fair this year?", "", ["I'm not sure", "where", "it", "will", "be held"], "."], ["Did the professor say anything about the exam?", "", ["She asked", "us", "whether", "we", "had", "any questions"], "."], ["Why did you choose this university?", "", ["It was", "the only one", "that", "offered", "a marketing program"], "."], ["Who wrote this report?", "", ["It", "was", "written", "by", "the marketing team"], "."], ["How was the conference?", "", ["It was", "much", "more interesting", "than", "I expected"], "."], ["Can you help me with my presentation?", "Sure!", ["Let me", "know", "when", "you", "are free"], "."], ["Did you hear about the new library hours?", "No.", ["Could you", "tell me", "what time", "it", "closes"], "?"], ["Why are you so tired today?", "", ["I", "stayed up", "late", "to finish", "my essay"], "."], ["Is the new café near campus good?", "", ["The coffee", "is good,", "but it's", "too expensive", "for students"], "."]], "BAS_WHY": ["haven't + V3 + yet: Present Perfect с yet, yet в конце.", "Косвенный вопрос: where + кто (it) + will be held. Без «will it».", "whether + обычный порядок: we had.", "the only one that offered — «единственный, который предлагал».", "Пассив: was written by — «был написан кем-то».", "Сравнение: much more interesting than I expected.", "let me know when you are free — после when обычный порядок.", "Косвенный вопрос: what time it closes (не «does it close»).", "stayed up late to finish — to + глагол: цель.", "too expensive for students — «слишком дорого для студентов»."], "AP": {"title": "The decoy effect", "text": ["Imagine a coffee shop that sells a small coffee for $3 and a large coffee for $5. Most customers choose the small one. Then the shop adds a medium coffee for $4.70. Suddenly, many more people buy the large coffee. Why would adding a product that few people buy change what customers choose?", "Marketers call this the decoy effect. The medium coffee is a decoy: it is not really meant to be sold. Instead, it makes the large coffee look like a bargain, because for only thirty cents more, customers get much more coffee. In other words, people do not judge prices in isolation; they compare options that are placed next to each other.", "The decoy effect has been observed in many areas, from magazine subscriptions to restaurant menus. However, some researchers argue that it is weaker than marketers believe. In their studies, the effect appeared only when customers had little time to decide or did not know much about the product. When people compared options carefully, the decoy had almost no influence."], "qs": [["What is the passage mainly about?", ["How coffee shops set prices", "How an extra option can change what customers choose", "Why customers prefer small coffees", "How to write a restaurant menu"], 1, "Тема всего текста: как дополнительный «приманочный» вариант меняет выбор."], ["According to paragraph 2, why does the medium coffee make the large coffee more attractive?", ["The medium coffee tastes worse", "The large coffee is only slightly more expensive than the medium", "The medium coffee is sold out", "The large coffee is on sale"], 1, "«for only thirty cents more, customers get much more coffee»."], ["The word «isolation» in paragraph 2 is closest in meaning to…", ["separately, without comparing", "in a group", "very quickly", "with a discount"], 0, "«judge prices in isolation» — оценивать каждую цену отдельно, а дальше: «they compare options»."], ["What can be inferred about the decoy (the medium coffee)?", ["It is the most popular product", "The shop does not expect many people to buy it", "It is cheaper than the small coffee", "It was added by mistake"], 1, "«it is not really meant to be sold» — магазин не рассчитывает его продавать."], ["According to paragraph 3, when does the decoy effect become weaker?", ["When products are expensive", "When customers compare options carefully", "When the shop is busy", "When there are only two options"], 1, "«When people compared options carefully, the decoy had almost no influence». Ловушка: «little time» — это когда эффект сильный."]]}, "AD": {"prof": "Professor Lee · Education", "q": "Some universities have started to ban phones during classes. Supporters say phones distract students. Others say phones can be useful learning tools. <b>Should universities ban phones during classes? Why or why not?</b>", "s1": ["Aisha", "Yes. Even when students check a message for just a second, they lose focus. In my classes, half of the students are on Instagram during the lecture."], "s2": ["Tom", "I don't agree. We use our phones to look up words, take photos of the board and use learning apps. A ban treats adults like children."]}, "SPEAK": {"personal": ["What is one healthy habit you would like to start? Why?", "Tell me about a place where you feel relaxed.", "What do you usually do on weekends to rest?"], "general": ["Do you think people will exercise more or less in the future? Why?", "Should fast food be more expensive to help people eat healthier?", "Is it better to study in the morning or at night? Why?"]}};
+const KEY='zh-hw4';
+let S={};try{S=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const app=document.getElementById('app');const L='ABCD';
+const words=t=>(t||'').trim().split(/\s+/).filter(Boolean).length;
+const back='<button class="back" onclick="location.hash=\'\'">← Все задания</button>';
+const BL=[['ad','Academic Discussion','~25 мин · шаблон, образец, ваш ответ'],['speak','Speaking: отработка 45 секунд','~15 мин · 4 голосовых в WhatsApp'],['ctw','Complete the Words: 2 текста','~10 мин · формат экзамена'],['bas','Build a Sentence','~10 мин · 10 заданий'],['ap','Academic Passage','~10 мин · новое задание Reading']];
+function prog(){
+ const ad=S.adSent?1:(words(S.ad)>=80?0.6:words(S.ad)>0?0.3:0);
+ const sp=Object.keys(S.sp||{}).length/4;
+ const cw=Object.keys(S.cw||{}).length/D.CTW.length;
+ const bs=Object.keys(S.bs||{}).filter(k=>S.bs[k].done).length/D.BAS.length;
+ const ap=Object.keys(S.ans||{}).length/D.AP.qs.length;
+ const v={ad,speak:Math.min(sp,1),ctw:cw,bas:bs,ap};v.all=(ad+v.speak+cw+bs+ap)/5;return v}
+const pct=v=>Math.round(v*100)+'%';
+function home(){const p=prog();
+ app.innerHTML=`<p class="sub">Около 70 минут, лучше на 2 дня: сегодня 1–2, завтра 3–5. Перед каждым заданием есть «Как делать» — прочитайте его, это и есть главная часть.</p>
+ <div class="box big"><b>Ваш прогресс: ${pct(p.all)}</b><div class="bar"><i style="width:${pct(p.all)}"></i></div></div>
+ ${BL.map(([id,t,s],i)=>`<button class="blk" data-go="${id}"><span class="num">${i+1}</span><span><b>${t}</b><small>${s}</small><div class="bar"><i style="width:${pct(p[id])}"></i></div></span><span class="pct">${pct(p[id])}</span></button>`).join('')}
+ <div class="box"><b>Когда закончите</b><p class="sub" style="margin:6px 0 10px">Нажмите кнопку и вставьте в WhatsApp. Ваш Academic Discussion скопируется вместе с результатами.</p>
+ <button class="btn" id="copy">Скопировать результат</button><p class="sub" id="copied" style="margin:8px 0 0"></p>
+ <textarea id="copyT" readonly hidden style="width:100%;min-height:140px;font:14px Inter,sans-serif;border-radius:10px;border:2px solid var(--line);padding:8px;background:var(--card);color:var(--ink)"></textarea></div>`;
+ app.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{location.hash=b.dataset.go});
+ document.getElementById('copy').onclick=async()=>{const p=prog();
+  const cw=D.CTW.map((t,i)=>{const r=(S.cw||{})[i];return t[0]+': '+(r?r.first+'/10 с первой попытки':'—')}).join('\n');
+  const bsFirst=Object.values(S.bs||{}).filter(x=>x.done&&x.first).length,bsDone=Object.values(S.bs||{}).filter(x=>x.done).length;
+  const ap=Object.values(S.ans||{});
+  const t=`TOEFL Homework 4 · Zhibek\nПрогресс: ${pct(p.all)}\n\nComplete the Words:\n${cw}\nBuild a Sentence: ${bsFirst}/${D.BAS.length} с первой попытки (собрано ${bsDone})\nAcademic Passage: ${ap.filter(a=>a.ok).length}/${ap.length}\nSpeaking: ${Object.keys(S.sp||{}).length}/4 голосовых отправлено\n\nACADEMIC DISCUSSION (${words(S.ad)} слов):\n${(S.ad||'— не написано').trim()}`;
+  const ta=document.getElementById('copyT');ta.value=t;try{await navigator.clipboard.writeText(t);document.getElementById('copied').textContent='Скопировано ✓ Вставьте в WhatsApp.'}catch(e){ta.hidden=false;ta.select();document.getElementById('copied').textContent='Выделите текст ниже и скопируйте.'}};
+}
+
+/* ---------- Academic Discussion ---------- */
+let adT=null;
+function ad(){const A=D.AD;
+ app.innerHTML=back+`<h2>Academic Discussion</h2>
+ <div class="box tips"><b class="t">Что это и как пишем</b><ul>
+ <li>Это форум курса: профессор задаёт вопрос, два студента уже ответили. Вы пишете свой пост. На экзамене <b>10 минут, минимум 100 слов</b>.</li>
+ <li>Больше всего баллов даёт <b>свой новый аргумент</b>: не повторяйте то, что уже написали студенты.</li>
+ <li><b>Одна</b> причина с конкретным примером лучше, чем три причины по одной фразе.</li>
+ <li>Не пересказывайте вопрос профессора: начинайте сразу с позиции.</li>
+ <li>Тайминг: 1 мин прочитать и выбрать сторону → 1 мин план → 7 мин писать → 1 мин проверить -s, артикли, предлоги.</li></ul></div>
+ <div class="box"><b>Шаблон (110–130 слов)</b>
+ <p class="para"><span class="lbl">1 Позиция</span>In my opinion, … / I agree with … that …</p>
+ <p class="para"><span class="lbl">2 Связь</span>[Name] makes a good point that … . However, …</p>
+ <p class="para"><span class="lbl">3 Новый аргумент</span>Another important reason is that …</p>
+ <p class="para"><span class="lbl">4 Пример</span>For example, at my college / in my experience, … . As a result, …</p>
+ <p class="para"><span class="lbl">5 Вывод</span>So, I believe that …</p></div>
+ <div class="box model"><b>Образец на другую тему</b><p class="sub" style="margin:4px 0 10px">Вопрос: <i>Should universities offer more classes online?</i> Lena: «Yes, online classes are flexible». Omar: «No, students talk to each other less».</p>
+ <p><span class="lbl">1</span>In my opinion, universities should keep most classes in person. <span class="lbl">2</span>Lena makes a good point that online classes are flexible. However, flexibility is not the most important thing in education.</p>
+ <p><span class="lbl">3</span>Another important reason is that many subjects need practical work that is impossible online, such as lab experiments or group projects with real clients.</p>
+ <p><span class="lbl">4</span>For example, in my college we had a marketing project for a local café. We met the owner, watched customers and changed the menu design together. As a result, we learned much more than from any video lecture.</p>
+ <p><span class="lbl">5</span>So, I believe online classes are useful for theory, but practical skills still need a classroom.</p>
+ <p class="sub" style="margin:0">Почему это хороший ответ: позиция сразу; Lena упомянута; аргумент про практику новый (Omar говорил про общение, а не про практику); пример конкретный и личный; вывод одной фразой. Около 120 слов.</p></div>
+ <div class="box" style="border-color:var(--blue)"><span class="tag">Ваше задание</span>
+ <p class="para" style="margin-top:6px"><b>${A.prof}</b><br>${A.q}</p>
+ <p class="para"><b>${A.s1[0]}:</b> ${esc(A.s1[1])}</p><p class="para"><b>${A.s2[0]}:</b> ${esc(A.s2[1])}</p></div>
+ <div class="box"><div class="row" style="justify-content:space-between"><span class="timer" id="adt">10:00</span><button class="btn sm" id="adtb">▶ Таймер 10 минут</button></div>
+ <textarea id="adIn" placeholder="In my opinion, ..." style="width:100%;min-height:260px;font:17px/1.6 Inter,sans-serif;padding:12px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--ink);margin-top:10px">${esc(S.ad||'')}</textarea>
+ <p class="sub" id="adwc" style="margin:6px 0 0"></p></div>
+ <div class="box"><b>Проверьте себя</b>${['Позиция в первом предложении','Упомянута Aisha или Tom','Аргумент НОВЫЙ: не «отвлекает», не «полезные приложения»','Один конкретный пример из жизни','Вывод с «So,…»','100+ слов, проверены -s, артикли, предлоги'].map((c,i)=>`<label style="display:flex;gap:10px;align-items:center;margin-top:8px;cursor:pointer"><input type="checkbox" data-ck="${i}"${(S.ck||{})[i]?' checked':''} style="width:20px;height:20px"> ${c}</label>`).join('')}
+ <div class="row" style="margin-top:12px"><button class="btn" id="adSend">Скопировать ответ для WhatsApp</button><span class="sub" id="adcp" style="margin:0"></span></div></div>`;
+ const ta=document.getElementById('adIn');const upd=()=>{document.getElementById('adwc').textContent=words(ta.value)+' слов · цель 110–130'};
+ ta.addEventListener('input',()=>{S.ad=ta.value;save();upd()});upd();
+ document.getElementById('adtb').onclick=()=>{clearInterval(adT);let t=600;const el=document.getElementById('adt');adT=setInterval(()=>{t--;el.textContent=Math.floor(t/60)+':'+String(t%60).padStart(2,'0');if(t<=0){clearInterval(adT);el.textContent='Время!'}},1000)};
+ document.getElementById('adSend').onclick=async()=>{S.adSent=1;save();const t='Academic Discussion · Zhibek\n\n'+(S.ad||'');try{await navigator.clipboard.writeText(t);document.getElementById('adcp').textContent='Скопировано ✓'}catch(e){ta.select();document.getElementById('adcp').textContent='Выделите и скопируйте вручную.'}};
+}
+document.addEventListener('change',e=>{const c=e.target.closest('[data-ck]');if(c){S.ck=S.ck||{};S.ck[c.dataset.ck]=c.checked;save()}
+ const s=e.target.closest('[data-spd]');if(s){S.sp=S.sp||{};if(s.checked)S.sp[s.dataset.spd]=1;else delete S.sp[s.dataset.spd];save()}});
+
+/* ---------- Speaking ---------- */
+const STG={personal:[['Answer','0–5 s'],['Feeling','5–20 s: почему это важно для меня, что я чувствую'],['Unique detail','20–38 s: что особенного именно у меня: место, случай, человек'],['Finish','38–45 s: So, …']],
+ general:[['Answer','0–5 s'],['Reason','5–15 s: The main reason is that…'],['Example','15–35 s: For example, …'],['Finish','35–45 s: So, …']]};
+const CUT={personal:[0,5,20,38],general:[0,5,15,35]};
+let spT=null;
+function speak(){
+ app.innerHTML=back+`<h2>Speaking: 45 seconds</h2>
+ <div class="box tips"><b class="t">Как делать</b><ul>
+ <li><b>Не зачитывайте вопрос вслух.</b> Сразу ответ. В прошлых голосовых это забирало 5–10 секунд.</li>
+ <li><b>Один пример</b>, а не два. Два примера = 65 секунд, а запись на экзамене обрывается на 45-й.</li>
+ <li>Вопрос <b>про вас</b> (ваша привычка, место, опыт) → формула <b>Answer → Feeling → Unique detail → Finish</b>.</li>
+ <li>Вопрос <b>общий</b> (люди, общество, будущее) → <b>Answer → Reason → Example → Finish</b>.</li>
+ <li>Сначала попробуйте с таймером ниже: он подсвечивает, какая часть должна звучать сейчас. Потом запишите голосовое в WhatsApp.</li></ul></div>
+ <div class="box"><b>Отправьте 4 голосовых в WhatsApp</b>: 2 из части A и 2 из части B, каждое не дольше 45 секунд.</div>
+ ${['personal','general'].map((k,ki)=>`<div class="box"><span class="tag">${ki?'B · General questions':'A · Questions about you'}</span>
+ <div class="stbar" id="sb-${k}">${STG[k].map((s,i)=>`<div data-s="${i}"><b>${s[0]}</b>${esc(s[1])}</div>`).join('')}</div>
+ <div class="row" style="margin-top:10px"><span class="timer" id="tm-${k}">45</span><button class="btn sm" data-spt="${k}">▶ Старт 45 секунд</button></div>
+ ${D.SPEAK[k].map((q,i)=>`<label style="display:flex;gap:10px;margin-top:12px;cursor:pointer;align-items:flex-start"><input type="checkbox" data-spd="${k}${i}"${(S.sp||{})[k+i]?' checked':''} style="width:22px;height:22px;margin-top:3px"> <span><b>${i+1}.</b> ${esc(q)}</span></label>`).join('')}</div>`).join('')}`;
+}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-spt]');if(!b)return;const k=b.dataset.spt;clearInterval(spT);let t=45;const el=document.getElementById('tm-'+k),bar=[...document.querySelectorAll('#sb-'+k+' [data-s]')];
+ const draw=()=>{el.textContent=t;const pass=45-t;let idx=0;CUT[k].forEach((c,i)=>{if(pass>=c)idx=i});bar.forEach((d,i)=>d.classList.toggle('on',i===idx&&t>0))};draw();
+ spT=setInterval(()=>{t--;draw();if(t<=0){clearInterval(spT);el.textContent='✓'}},1000)});
+
+/* ---------- Complete the Words ---------- */
+function ctw(){
+ app.innerHTML=back+`<h2>Complete the Words</h2>
+ <div class="box tips"><b class="t">Как делать (как на уроке)</b><ul>
+ <li>Сначала прочитайте весь текст, ничего не заполняя.</li>
+ <li>Пропуск у <b>каждого второго слова</b>, в том числе у коротких: can, to, from, the, them. Подчёркивания показывают, сколько букв не хватает.</li>
+ <li>У каждого пропуска спросите себя: какая часть речи? если глагол, кто подлежащее и какое время? нужен ли предлог?</li>
+ <li>Темы научные, но пропущены в основном обычные слова. Сложную лексику знать не нужно.</li></ul></div>
+ ${D.CTW.map((t,ti)=>{const r=(S.cw||{})[ti];return `<div class="box" data-ct="${ti}"><span class="tag">Text ${ti+1} · ${esc(t[0])}</span>
+ <div class="ctwt">${t[1].map((g,gi)=>`${esc(g[0])}<span class="cg"><b>${esc(g[1])}</b><input data-g="${gi}" style="width:${g[2].length*0.72+0.5}em" maxlength="${g[2].length}" placeholder="${'_'.repeat(g[2].length)}" autocomplete="off" autocapitalize="off" spellcheck="false" value="${esc(((S.cwv||{})[ti]||{})[gi]||'')}"></span>${esc(g[3])}`).join('')}</div>
+ <div class="row" style="margin-top:10px"><button class="btn sm" data-ctc="${ti}">Проверить</button><span class="ctres" style="font-weight:800">${r?'С первой попытки: '+r.first+' / 10':''}</span></div>
+ <ol class="ctwhy hidden" style="margin-top:10px;font-size:15px"></ol></div>`}).join('')}`;
+}
+document.addEventListener('input',e=>{const i=e.target.closest('.ctwt input');if(!i)return;const ti=i.closest('[data-ct]').dataset.ct;S.cwv=S.cwv||{};S.cwv[ti]=S.cwv[ti]||{};S.cwv[ti][i.dataset.g]=i.value;i.classList.remove('ok','no');save()});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-ctc]');if(!b)return;const ti=+b.dataset.ctc,t=D.CTW[ti],box=b.closest('[data-ct]');let ok=0;const ins=[...box.querySelectorAll('.ctwt input')];
+ ins.forEach((el,gi)=>{const g=el.value.trim().toLowerCase()===t[1][gi][2].toLowerCase();el.classList.toggle('ok',g);el.classList.toggle('no',!g);if(g)ok++});
+ S.cw=S.cw||{};if(!S.cw[ti])S.cw[ti]={first:ok};save();box.querySelector('.ctres').textContent=(S.cw[ti].first!==ok?'С первой попытки: '+S.cw[ti].first+' · сейчас: ':'')+ok+' / 10';
+ const w=box.querySelector('.ctwhy');w.classList.remove('hidden');w.innerHTML=t[1].map((g,gi)=>`<li>${ins[gi].classList.contains('ok')?'✓':'✗'} <b>${esc(g[1]+g[2])}</b> — ${esc(g[4])}</li>`).join('')});
+
+/* ---------- Build a Sentence ---------- */
+const shuf=(n,i)=>{const o=[...Array(n).keys()];let x=i*7+3;for(let k=n-1;k>0;k--){x=(x*1103515245+12345)%2147483648;const j=x%(k+1);[o[k],o[j]]=[o[j],o[k]]}if(o.every((v,k)=>v===k))o.reverse();return o};
+function bas(){
+ app.innerHTML=back+`<h2>Build a Sentence</h2>
+ <div class="box tips"><b class="t">Как делать</b><ul>
+ <li>Прочитайте реплику A и подумайте, что по смыслу ответит B.</li>
+ <li>Найдите «скелет»: <b>кто + что делает</b>. Остальные кусочки встанут вокруг него.</li>
+ <li>Косвенный вопрос (where, what time, whether) — обычный порядок слов, без do/does/did.</li>
+ <li>Нажимайте кусочки по порядку. Клик по кусочку в ответе убирает его обратно. Засчитывается первая попытка.</li></ul></div>
+ ${D.BAS.map((x,i)=>`<div class="box bas" data-b="${i}"><span class="tag">${i+1}</span><div class="q" style="margin-top:4px">A: ${esc(x[0])}</div>
+ <div class="bas-line"><b>B:</b>${x[1]?`<span class="pre">${esc(x[1])}</span>`:''}<span class="slots"></span><span class="pre">${esc(x[3])}</span></div>
+ <div class="pool">${shuf(x[2].length,i).map(k=>`<button class="chip" data-k="${k}">${esc(x[2][k])}</button>`).join('')}</div>
+ <div class="row" style="margin-top:10px"><button class="btn sm" data-bc="${i}">Проверить</button><button class="btn sm ghost" data-br="${i}">Сбросить</button><span class="bres" style="font-weight:700"></span></div>
+ <div class="fb"></div></div>`).join('')}`;
+ D.BAS.forEach((x,i)=>{drawB(i);const st=(S.bs||{})[i];if(st&&st.done)showB(i,true)});
+}
+let cur={};
+function drawB(i){const el=document.querySelector(`[data-b="${i}"]`),x=D.BAS[i];const sel=cur[i]||[];
+ el.querySelector('.slots').innerHTML=sel.length?sel.map((k,j)=>`<button class="chip in" data-j="${j}">${esc(x[2][k])}</button>`).join(''):'<span class="ph">нажимайте кусочки по порядку</span>';
+ el.querySelectorAll('.pool .chip').forEach(c=>c.classList.toggle('used',sel.includes(+c.dataset.k)))}
+function showB(i,ok){const el=document.querySelector(`[data-b="${i}"]`),x=D.BAS[i];el.classList.toggle('good',ok);
+ const fb=el.querySelector('.fb');fb.className='fb show '+(ok?'good':'bad');fb.innerHTML=(ok?'<b>Верно!</b> ':'<b>Правильно:</b> '+esc((x[1]?x[1]+' ':'')+x[2].join(' ')+x[3])+'<br>')+esc(D.BAS_WHY[i])}
+document.addEventListener('click',e=>{const box=e.target.closest('[data-b]');if(!box)return;const i=+box.dataset.b;cur[i]=cur[i]||[];const c=e.target.closest('.chip');
+ if(c&&c.closest('.pool')&&!c.classList.contains('used')){cur[i].push(+c.dataset.k);drawB(i)}
+ else if(c&&c.classList.contains('in')){cur[i].splice(+c.dataset.j,1);drawB(i)}
+ else if(e.target.closest('[data-br]')){cur[i]=[];drawB(i);box.classList.remove('good');box.querySelector('.fb').className='fb';box.querySelector('.bres').textContent=''}
+ else if(e.target.closest('[data-bc]')){const x=D.BAS[i];const got=cur[i].map(k=>x[2][k]).join(' ');const full=cur[i].length===x[2].length;const ok=full&&got===x[2].join(' ');
+  if(!full){box.querySelector('.bres').textContent='Использованы не все кусочки';return}
+  S.bs=S.bs||{};if(!S.bs[i])S.bs[i]={first:ok,done:true};save();box.querySelector('.bres').textContent=ok?'✓':'Почти!';showB(i,ok)}});
+
+/* ---------- Academic Passage ---------- */
+function mcq(id,q,opts,c,why){const a=(S.ans||{})[id];
+ return `<div class="mq" data-id="${id}" data-c="${c}"><div class="q">${esc(q)}</div><div class="opts">${opts.map((o,j)=>`<button class="opt${a?(j===c?' ok':(j===a.j?' no':'')):''}" data-j="${j}"${a?' disabled':''}>${L[j]}. ${esc(o)}</button>`).join('')}</div><div class="fb${a?' show '+(a.ok?'good':'bad'):''}">${a?(a.ok?'<b>Верно!</b> ':'<b>Правильно: '+L[c]+'.</b> ')+esc(why):''}</div><div class="why" hidden>${esc(why)}</div></div>`}
+document.addEventListener('click',e=>{const o=e.target.closest('.opt');if(!o||o.disabled)return;const m=o.closest('.mq');const j=+o.dataset.j,c=+m.dataset.c,ok=j===c;S.ans=S.ans||{};S.ans[m.dataset.id]={j,ok};save();
+ m.querySelectorAll('.opt').forEach((b,k)=>{b.disabled=true;if(k===c)b.classList.add('ok');else if(k===j)b.classList.add('no')});
+ const fb=m.querySelector('.fb');fb.className='fb show '+(ok?'good':'bad');fb.innerHTML=(ok?'<b>Верно!</b> ':'<b>Правильно: '+L[c]+'.</b> ')+esc(m.querySelector('.why').textContent)});
+function ap(){const A=D.AP;
+ app.innerHTML=back+`<h2>Academic Passage</h2>
+ <div class="box tips"><b class="t">Как делать (в Magoosh было 2/5)</b><ul>
+ <li>Сначала прочитайте <b>первое предложение каждого абзаца</b>: это даёт главную мысль за 30 секунд.</li>
+ <li>Потом читайте вопрос и ищите ответ в нужном абзаце. На экзамене вопрос часто называет абзац: «According to paragraph 2».</li>
+ <li>Вопрос на слово («closest in meaning»): подставьте варианты вместо слова и прочитайте предложение целиком.</li>
+ <li>Вопрос «can be inferred»: ответа нет прямо в тексте, но он <b>точно следует</b> из него. Варианты «слишком сильные» обычно неверны.</li>
+ <li>Ловушка: вариант со словами из текста, но с обратным смыслом.</li></ul></div>
+ <div class="box"><span class="tag">${esc(A.title)}</span>${A.text.map((p,i)=>`<p class="para"><b>${i+1}.</b> ${esc(p)}</p>`).join('')}</div>
+ <div class="box">${A.qs.map((q,i)=>mcq('ap'+i,(i+1)+'. '+q[0],q[1],q[2],q[3])).join('')}</div>`;
+}
+
+const R={ad,speak,ctw,bas,ap};
+function route(){const h=location.hash.slice(1);(R[h]||home)();window.scrollTo(0,0)}
+window.addEventListener('hashchange',route);route();
+}
+</script>
+</body>
+</html>
