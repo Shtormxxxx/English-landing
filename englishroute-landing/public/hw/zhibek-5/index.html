@@ -108,6 +108,35 @@ textarea:focus{outline:none;border-color:var(--sky)!important}
 .lbl{display:inline-block;font-size:12px;font-weight:900;text-transform:uppercase;letter-spacing:.053em;color:#fff;background:var(--sky);border-radius:8px;padding:2px 8px;margin-right:6px;vertical-align:middle}
 .model p{margin:0 0 10px;line-height:1.6}
 </style>
+<style id="pink-theme">
+/* Zhibek: pink + glitter */
+:root{
+ --green:light-dark(#ff4fa3,#ff6fb5);--green-d:light-dark(#e0388a,#d94a93);--green-t:light-dark(#c2185b,#ff9fd0);--green-bg:light-dark(#ffe3f1,#3e1631);
+ --sky:light-dark(#a855f7,#c792ff);--sky-d:light-dark(#9333ea,#d6b0ff);--sky-bg:light-dark(#f3e8ff,#2c1842);--ink2:light-dark(#5b1240,#fde7f3);
+ --bg:light-dark(#fff8fc,#1c1020);--card:light-dark(#ffffff,#24142a);--line:light-dark(#f6d3e6,#4a2a46);--hov:light-dark(#fff0f7,#2e1a34);
+ --ink:light-dark(#4a3a44,#f2e4ee);--muted:light-dark(#8a7282,#c3a9bb);--hl:light-dark(#fff1c9,#3d3418)}
+body{background:var(--bg)}
+:root{--okc:light-dark(#15803d,#6ee7a0);--okbg:light-dark(#dcfce7,#14321f)}
+.opt.ok{border-color:#22c55e!important;background:var(--okbg)!important;color:var(--okc)!important}
+.fb.good{background:var(--okbg)!important;color:var(--okc)!important}
+.cg input.ok{border-color:#22c55e!important;background:var(--okbg)!important;color:var(--okc)!important}
+.bas.good .bas-line{border-color:#22c55e!important}
+h1{background:linear-gradient(100deg,#ff4fa3 0%,#ff8cc6 30%,#ffd1e8 45%,#ff8cc6 60%,#e0388a 100%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent!important;animation:zh-shine 5s linear infinite}
+h1::after{content:' ✨';-webkit-text-fill-color:initial}
+.logo{color:var(--green)!important}
+.btn:not(.ghost):not(:disabled),.blk .num,.foot,.stbar div.on{position:relative;overflow:hidden}
+.btn:not(.ghost):not(:disabled)::after,.blk .num::after,.foot::after{content:'';position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.55) 45%,transparent 60%);background-size:250% 100%;animation:zh-shine 3.2s linear infinite;pointer-events:none}
+.foot::before{content:'';position:absolute;inset:0;pointer-events:none;opacity:.55;
+ background-image:radial-gradient(circle,#fff 1px,transparent 1.6px),radial-gradient(circle,#ffe9a8 1px,transparent 1.6px);background-size:34px 30px,52px 46px;background-position:0 0,17px 13px}
+.bar i{background:linear-gradient(90deg,#ff4fa3,#ff9fd0,#ff4fa3);background-size:200% 100%;animation:zh-shine 2.5s linear infinite}
+.zh-gl{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+.zh-gl i{position:absolute;font-style:normal;color:#ff6fb5;opacity:0;animation:zh-tw var(--d) ease-in-out infinite;animation-delay:var(--l);text-shadow:0 0 6px rgba(255,140,198,.8)}
+.zh-gl i.g{color:#ffd36e;text-shadow:0 0 6px rgba(255,211,110,.8)}
+.sheet{position:relative;z-index:1}
+@keyframes zh-shine{from{background-position:200% 0}to{background-position:-50% 0}}
+@keyframes zh-tw{0%,100%{opacity:0;transform:scale(.4) rotate(0)}50%{opacity:1;transform:scale(1) rotate(25deg)}}
+@media(prefers-reduced-motion:reduce){h1,.bar i,.zh-gl i,.btn::after,.blk .num::after,.foot::after{animation:none!important}.zh-gl i{opacity:.5}}
+</style>
 </head><body>
 <div class="sheet">
  <header class="top"><span class="logo">EnglishRoute</span><span class="r"><span class="name">Zhibek · TOEFL</span><button class="tg" id="tg" aria-label="Тёмная / светлая тема">🌙</button></span></header>
@@ -141,7 +170,7 @@ function prog(){const v={};
  v.all=BL.reduce((a,[id])=>a+Math.min(v[id],1),0)/BL.length;return v}
 const pct=v=>Math.round(v*100)+'%';
 function home(){const p=prog();
- app.innerHTML=`<p class="sub">Заданий в этот раз больше, так что не пытайтесь сделать всё за вечер. Удобно так: в первый день слова и грамматика (1–5), во второй Complete the Words, в третий Academic Discussion. Перед каждым заданием есть короткое «Как делать», начинайте с него.</p>
+ app.innerHTML=`<p class="sub">Домашка в этот раз объёмная, поэтому лучше сделать её в два захода. Например, сначала слова и грамматику (1–5), а в другой день Complete the Words и Academic Discussion. Так всё лучше уляжется в голове. Перед каждым заданием есть короткое «Как делать», начинайте с него. Удачи, жду вас на следующем уроке 🙌</p>
  <div class="box big"><b>Ваш прогресс: ${pct(p.all)}</b><div class="bar"><i style="width:${pct(p.all)}"></i></div></div>
  ${BL.map(([id,t,s],i)=>`<button class="blk" data-go="${id}"><span class="num">${i+1}</span><span><b>${t}</b><small>${s}</small><div class="bar"><i style="width:${pct(Math.min(p[id],1))}"></i></div></span><span class="pct">${pct(Math.min(p[id],1))}</span></button>`).join('')}
  <div class="box"><b>Когда закончите</b><p class="sub" style="margin:6px 0 10px">Нажмите кнопку и вставьте в WhatsApp. Ваш Academic Discussion скопируется вместе с результатами.</p>
@@ -257,5 +286,6 @@ function route(){const h=location.hash.slice(1);(R[h]||home)();window.scrollTo(0
 window.addEventListener('hashchange',route);route();
 }
 </script>
+<script>(()=>{const g=document.createElement('div');g.className='zh-gl';let h='';for(let k=0;k<26;k++){const s=8+Math.random()*12;h+=`<i class="${k%3?'':'g'}" style="left:${Math.random()*100}%;top:${Math.random()*100}%;font-size:${s}px;--d:${2.5+Math.random()*3}s;--l:${-Math.random()*5}s">${k%2?'✦':'✧'}</i>`}g.innerHTML=h;document.body.prepend(g)})();</script>
 </body>
 </html>
