@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Real Questions · Кристина</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+/* STYLE: bright green workbook — white canvas, green #58cc02 headings/progress/primary buttons, blue #1cb0f6 secondary,
+   text #4b4b4b / muted #777, Nunito, 12px radii, sticker buttons with 2px borders, no shadows/gradients, green footer band */
+:root{color-scheme:light dark;
+ --green:#58cc02;--green-d:#46a302;--green-t:light-dark(#2b7a00,#79e02a);--green-bg:light-dark(#d7ffb8,#1f3a10);
+ --sky:light-dark(#1cb0f6,#49c0f8);--sky-d:light-dark(#1899d6,#6fd0ff);--sky-bg:light-dark(#ddf4ff,#11303f);--ink2:light-dark(#000437,#f1f7fb);
+ --bg:light-dark(#ffffff,#131f24);--ink:light-dark(#4b4b4b,#e3ecf0);--muted:light-dark(#777777,#9fb2bb);--faded:light-dark(#afafaf,#5f727b);
+ --line:light-dark(#e5e5e5,#37464f);--card:light-dark(#ffffff,#131f24);--hov:light-dark(#f7f7f7,#1d2c33);
+ --red:light-dark(#ea2b2b,#ff6b6b);--red-bg:light-dark(#ffdfe0,#3d1d20);--hl:light-dark(#fff3c4,#3a3417)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 17px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip;min-height:100vh}
+.sheet{max-width:680px;margin:0 auto;padding:0 18px;min-height:100vh;display:flex;flex-direction:column}
+.top{display:flex;justify-content:space-between;align-items:center;padding:14px 18px;border-bottom:2px solid var(--line);margin:0 -18px}
+.logo{font:900 22px/1 Nunito,sans-serif;color:var(--green);letter-spacing:-.02em}
+.r{display:flex;gap:8px;align-items:center}
+.name{font:800 14px/1 Nunito,sans-serif;text-transform:uppercase;letter-spacing:.053em;color:var(--muted);border:2px solid var(--line);border-radius:12px;padding:10px 14px}
+.tg{background:none;border:2px solid var(--line);border-radius:12px;min-width:44px;min-height:40px;font-size:18px;cursor:pointer;color:var(--ink)}
+main{flex:1}
+h1{font:900 clamp(38px,10vw,54px)/1.1 Nunito,sans-serif;letter-spacing:-.02em;color:var(--green);margin:26px 0 6px}
+h2{font:900 clamp(22px,6vw,28px)/1.2 Nunito,sans-serif;color:var(--green);margin:16px 0 4px}
+.sub{color:var(--muted);margin:0 0 14px}
+.box{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:16px 18px;margin:14px 0}
+.tips{border-color:var(--sky);background:var(--sky-bg)}
+.tips b.t{display:block;color:var(--sky-d);text-transform:uppercase;letter-spacing:.053em;font-size:14px;font-weight:800;margin-bottom:6px}
+.tips p{margin:4px 0}
+.tips b{color:var(--ink2)}
+.list{margin:6px 0 0;padding-left:20px}.list li{margin:4px 0}
+.btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:52px;padding:0 22px;border-radius:12px;border:0;border-bottom:4px solid var(--green-d);background:var(--green);color:#fff;font:800 16px Nunito,sans-serif;text-transform:uppercase;letter-spacing:.053em;cursor:pointer;margin-top:14px}
+.btn:active:not(:disabled){border-bottom-width:0;transform:translateY(4px);margin-bottom:4px}
+.btn.ghost{background:var(--card);color:var(--sky);border:2px solid var(--line);border-bottom-width:4px}
+.btn:disabled{background:var(--line);color:var(--faded);border-color:var(--line);cursor:default}
+.btn:focus-visible,.opt:focus-visible,.chip:focus-visible,.tg:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
+.hud{display:flex;align-items:center;gap:12px;margin:14px 0 4px}
+.bar{flex:1;height:16px;background:var(--line);border-radius:999px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--green);width:0;border-radius:999px;transition:width .3s}
+.count{font-weight:900;color:var(--muted);white-space:nowrap}
+.tag{display:inline-block;font-size:13px;font-weight:800;text-transform:uppercase;letter-spacing:.053em;padding:4px 12px;border-radius:12px;border:2px solid var(--line);color:var(--muted);margin:10px 0 4px}
+.hint{color:var(--muted);font-size:15px;margin:6px 0 4px}
+.dlg{font-size:16px;color:var(--muted);margin:2px 0 6px}
+.q{font-size:clamp(21px,5.4vw,25px);font-weight:800;line-height:1.35;margin:8px 0 14px;color:var(--ink2)}
+.q u{color:var(--sky-d);text-decoration:none;border-bottom:3px solid var(--sky)}
+.opts{display:grid;gap:10px}
+.opts.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.opt{text-align:left;min-height:54px;padding:12px 16px;border-radius:12px;border:2px solid var(--line);border-bottom-width:4px;background:var(--card);color:var(--ink);font:700 18px/1.35 Nunito,sans-serif;cursor:pointer}
+.opts.two .opt{text-align:center}
+.opt:hover:not(:disabled){background:var(--hov)}
+.opt.ok{border-color:var(--green);background:var(--green-bg);color:var(--green-t);font-weight:800}
+.opt.no{border-color:var(--red);background:var(--red-bg);color:var(--red)}
+.opt:disabled{cursor:default}
+.line{display:flex;flex-wrap:wrap;gap:8px;min-height:58px;padding:8px 4px;border-bottom:2px solid var(--line);margin-bottom:12px;align-items:center}
+.line:empty::after{content:'Нажимайте на слова по порядку';color:var(--faded);font-size:15px}
+.pool{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:2px solid var(--line);border-bottom-width:4px;background:var(--card);color:var(--ink);border-radius:12px;padding:6px 14px;font:700 18px Nunito,sans-serif;min-height:46px;cursor:pointer}
+.chip.in{border-color:var(--sky);background:var(--sky-bg);color:var(--sky-d)}
+.chip:disabled{opacity:.25;cursor:default}
+.line .chip:disabled{opacity:1}
+.fb{margin-top:12px;padding:12px 14px;border-radius:12px;font-size:16px}
+.fb.good{background:var(--green-bg);color:var(--green-t)}
+.fb.bad{background:var(--red-bg);color:light-dark(#a51d1d,#ff9a9a)}
+.big{font:900 clamp(60px,18vw,88px)/1 Nunito,sans-serif;color:var(--green);text-align:center;margin:6px 0 0}
+.res{width:100%;border-collapse:collapse}
+.res td{padding:10px 4px;border-bottom:2px solid var(--line)}
+.res td:last-child{text-align:right;font-weight:900;color:var(--green-t);white-space:nowrap}
+.res td.low{color:var(--red)!important}
+.small{font-size:14px;color:var(--muted)}
+.foot{margin:40px -18px 0;padding:26px 18px;background:var(--green);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:#fff;font-size:15px;font-weight:800}
+.foot span:first-child{color:var(--green-bg)}
+.hidden{display:none!important}
+@media(prefers-reduced-motion:reduce){.bar i{transition:none}}
+.vs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:14px 0}
+.vs>div{border:2px solid var(--line);border-bottom-width:4px;border-radius:16px;padding:14px}
+.vs .be{border-color:var(--sky);background:var(--sky-bg)}.vs .dv{border-color:var(--green);background:var(--green-bg)}
+.vs h3{margin:0 0 4px;font:900 22px/1.1 Nunito,sans-serif}.vs .be h3{color:var(--sky-d)}.vs .dv h3{color:var(--green-t)}
+.vs .when{font-weight:800;font-size:15px;margin-bottom:8px}
+.vs p{margin:4px 0;font-size:16px}.vs b{color:var(--ink2)}
+.rule{border:2px dashed var(--line);border-radius:16px;padding:14px 16px;margin:12px 0;font-size:16px}
+.rule .big2{font:900 20px/1.3 Nunito,sans-serif;color:var(--ink2);margin:0 0 6px}
+.trap p{margin:4px 0}.trap s{color:var(--red)}.trap span{color:var(--green-t);font-weight:800}
+@media(max-width:420px){.vs{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="sheet">
+ <header class="top"><span class="logo">EnglishRoute</span><span class="r"><span class="name">Кристина</span><button class="tg" id="tg" aria-label="Тёмная / светлая тема">🌙</button></span></header>
+ <main>
+
+ <section id="start">
+  <h1>Real Questions</h1>
+  <p class="sub">Закрепляем: Is / Are или Do / Does в живых ситуациях · около 7 минут</p>
+  <div class="vs">
+   <div class="be"><h3>Is / Are / Am</h3><div class="when">Нет другого глагола.<br>Кто? Какой? Где?</div>
+    <p><b>Is</b> it expensive?</p><p><b>Are</b> you tired?</p><p><b>Is</b> the hotel near?</p><p><b>Where is</b> the station?</p></div>
+   <div class="dv"><h3>Do / Does</h3><div class="when">Есть глагол-действие:<br>like, go, want, have, work…</div>
+    <p><b>Do</b> you <b>like</b> it?</p><p><b>Does</b> she <b>work</b>?</p><p><b>Do</b> you <b>have</b> a room?</p><p><b>Where do</b> you <b>live</b>?</p></div>
+  </div>
+  <div class="rule"><p class="big2">Как выбрать за 2 секунды</p>
+   <p>1. Есть в вопросе глагол-действие (что делать?) → <b>Do / Does</b>.</p>
+   <p>2. Нет глагола, только «какой / где / кто» → <b>Is / Are</b>.</p>
+   <p>3. Вместе их нельзя: не бывает «Are you like…?»</p></div>
+  
+  
+  <div class="box" style="border-color:var(--green);background:var(--green-bg)">
+   <b>Спасательные фразы — когда страшно:</b>
+   <p style="margin:6px 0 0">Excuse me, … · Sorry, could you repeat that? · Could you speak more slowly, please? · One more question: …</p>
+   <p class="small" style="margin:6px 0 0">Ошибиться в вопросе не страшно: вас всё равно поймут. Главное — начать.</p>
+  </div>
+  <div class="box"><b>Части:</b><ul class="list" id="parts"></ul></div>
+  <button class="btn" id="go">Начать</button>
+ </section>
+
+ <section id="game" class="hidden">
+  <div class="hud"><div class="bar"><i id="barFill"></i></div><span class="count" id="count"></span></div>
+  <span class="tag" id="secTag"></span>
+  <div id="board"></div>
+  <div id="fb"></div>
+  <button class="btn hidden" id="next">Дальше</button>
+ </section>
+
+ <section id="end" class="hidden">
+  <h1>Готово!</h1>
+  <div class="big" id="final"></div>
+  <p style="text-align:center;margin:0" class="small">правильных ответов</p>
+  <div class="box"><b>По частям:</b><table class="res"><tbody id="bySec"></tbody></table></div>
+  <div class="box" id="spkBox"><b>Ваши вопросы (вслух и письменно):</b><ul class="list" id="spk"></ul></div>
+  <div class="box" id="errBox"><b>Ошибки — разберём на уроке:</b><ul class="list" id="errs"></ul></div>
+  <button class="btn" id="copy">Скопировать результат</button>
+  <p class="small" id="copyMsg" style="text-align:center"></p>
+  <textarea id="copyArea" class="hidden" readonly style="width:100%;height:140px;font:15px Nunito,sans-serif;border:2px solid var(--line);border-radius:12px;padding:8px"></textarea>
+  <button class="btn ghost" id="again">Пройти ещё раз</button>
+ </section>
+
+ </main>
+ <div class="foot"><span>Создатель: Батырхан</span><span>EnglishRoute</span></div>
+</div>
+
+<script>
+(()=>{const r=document.documentElement,b=document.getElementById('tg');let m;try{m=localStorage.getItem('er-theme')}catch(e){}
+const dark=()=>m?m==='dark':matchMedia('(prefers-color-scheme: dark)').matches;
+const set=()=>{if(m)r.dataset.theme=m;b.textContent=dark()?'☀️':'🌙'};set();
+b.onclick=()=>{m=dark()?'light':'dark';try{localStorage.setItem('er-theme',m)}catch(e){}set()}})();
+{
+// type: gap (fill), pick (choose correct sentence), build (word order)
+const SECS = [
+ {name:'1. Какой вопрос задали?', type:'pick', hint:'Прочитайте ответ и выберите вопрос, на который так отвечают.', qs:[
+  ['На ресепшене. — Yes, it is. Breakfast is from 7 to 10. → Is breakfast included?',['Does breakfast included?','Is breakfast included?','Do breakfast included?'],'included — «включён» (какой?), глагола-действия нет → Is.'],
+  ['В такси. — Yes, I do. I come here every summer. → Do you like this city?',['Are you like this city?','Do you like this city?','Does you like this city?'],'like — глагол → Do you like…?'],
+  ['В аэропорту. — No, it isn\'t. It\'s only 10 minutes by car. → Is the hotel far?',['Does the hotel far?','Is the hotel far?','Is the hotel go far?'],'far — где? насколько далеко → Is…?'],
+  ['В кафе. — Yes, we do. We have tea and coffee. → Do you have hot drinks?',['Are you have hot drinks?','Do you have hot drinks?','Is you have hot drinks?'],'have — глагол → Do you have…?'],
+  ['С новой знакомой. — Yes, she does. She works in a bank. → Does your sister work?',['Is your sister work?','Does your sister work?','Does your sister works?'],'work — глагол, she → Does … work.'],
+  ['На экскурсии. — No, I\'m not. I\'m from Kazakhstan. → Are you from Russia?',['Do you from Russia?','Are you from Russia?','Does you from Russia?'],'from — откуда? глагола нет → Are you from…?']]},
+ {name:'2. Диалог на ресепшене', type:'gap', hint:'Вставьте Is / Are / Do / Does.', qs:[
+  ['Kristina: Hello! ___ you have a free room for two nights?','Do',['Do','Are','Is'],'have — глагол → Do you have…?'],
+  ['Kristina: ___ the room quiet?','Is',['Is','Does','Do'],'quiet — тихий (какой?) → Is the room quiet?'],
+  ['Kristina: ___ the price include breakfast?','Does',['Is','Does','Do'],'include — глагол «включает», the price = it → Does.'],
+  ['Kristina: ___ the restaurant open now?','Is',['Is','Does','Are'],'open здесь «открыт» (какой?) → Is it open?']]},
+ {name:'3. Соберите вопрос по ситуации', type:'build', hint:'Нажимайте на слова по порядку.', qs:[
+  ['В магазине: «Это дорого?»',['Is','it','expensive'],'Is it expensive? — какой? → Is.'],
+  ['В кафе: «У вас есть вай-фай?»',['Do','you','have','Wi-Fi'],'Do you have Wi-Fi? — have глагол.'],
+  ['На улице: «Где метро?»',['Where','is','the metro'],'Where is the metro?'],
+  ['Гиду: «Вы говорите по-русски?»',['Do','you','speak','Russian'],'Do you speak Russian? — speak глагол.']]},
+ {name:'4. Скажите вслух и напишите', type:'speak', hint:'Скажите вопрос ВСЛУХ, потом напишите. Подумайте: есть глагол-действие или нет?', qs:[
+  ['В кафе. Спросите, есть ли у них меню на английском.',['Do you have a menu in English?','Do you have an English menu?']],
+  ['На ресепшене. Спросите, далеко ли пляж.',['Is the beach far?','Is the beach far from here?']]]}
+];
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+
+const ALL = SECS.flatMap((s, si) => s.qs.map(q => {
+  if (s.type === 'gap') return {si, type:'gap', q:q[0], a:q[1], o:q[2], why:q[3]};
+  if (s.type === 'pick') { const parts = q[0].split(' → '); return {si, type:'pick', prompt: parts.length > 1 ? parts[0] : '', a: parts[parts.length - 1], o:q[1], why:q[2]}; }
+  if (s.type === 'speak') return {si, type:'speak', ru:q[0], models:q[1]};
+  return {si, type:'build', ru:q[0], a:q[1], why:q[2]};
+}));
+const TOTAL = ALL.length;
+const AUTO = ALL.filter(t => t.type !== 'speak').length;
+$('parts').innerHTML = SECS.map(s => `<li>${esc(s.name.replace(/^\d+\.\s*/, ''))} — ${s.qs.length}</li>`).join('');
+
+let i = 0, right = 0, secOk = [], errs = [], spk = [];
+
+function start() {
+  i = 0; right = 0; secOk = SECS.map(() => 0); errs = []; spk = [];
+  $('start').classList.add('hidden'); $('end').classList.add('hidden'); $('game').classList.remove('hidden');
+  show();
+}
+
+function show() {
+  const t = ALL[i], sec = SECS[t.si];
+  $('fb').innerHTML = ''; $('next').classList.add('hidden');
+  $('barFill').style.width = (i / TOTAL * 100) + '%';
+  $('count').textContent = (i + 1) + ' / ' + TOTAL;
+  $('secTag').textContent = sec.name;
+  let h = `<p class="hint">${esc(sec.hint)}</p>`;
+  if (t.type === 'gap') {
+    h += `<p class="q">${esc(t.q).replace('___', '<u>&nbsp;?&nbsp;</u>')}</p><div class="opts two">${shuffle(t.o).map(o => `<button class="opt" data-o="${esc(o)}">${esc(o)}</button>`).join('')}</div>`;
+  } else if (t.type === 'pick') {
+    if (t.prompt) h += `<p class="q">${esc(t.prompt)}</p>`;
+    h += `<div class="opts">${shuffle(t.o).map(o => `<button class="opt" data-o="${esc(o)}">${esc(o)}</button>`).join('')}</div>`;
+  } else if (t.type === 'speak') {
+    h += `<p class="q">${esc(t.ru)}</p><p class="small">1) Скажите вопрос вслух. 2) Напишите его ниже.</p>
+      <textarea id="mine" rows="2" placeholder="Ваш вопрос на английском" style="width:100%;font:600 18px Nunito,sans-serif;padding:12px;border:2px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink)"></textarea>
+      <button class="btn ghost" id="reveal">Сравнить с вариантом</button><div id="model" class="hidden"></div>`;
+  } else {
+    h += `<p class="q">${esc(t.ru)}</p><div class="line" id="line"></div><div class="pool" id="pool">${shuffle(t.a.map((w, k) => ({w, k}))).map(x => `<button class="chip" data-k="${x.k}">${esc(x.w)}</button>`).join('')}</div>
+      <button class="btn" id="check" disabled>Проверить</button>`;
+  }
+  $('board').innerHTML = h;
+  if (t.type === 'build') buildHandlers(t); else if (t.type === 'speak') speakHandlers(t); else optHandlers(t);
+}
+
+function optHandlers(t) {
+  $('board').querySelector('.opts').addEventListener('click', e => {
+    const b = e.target.closest('.opt'); if (!b || b.disabled) return;
+    const ok = b.dataset.o === t.a;
+    document.querySelectorAll('.opt').forEach(x => { x.disabled = true; if (x.dataset.o === t.a) x.classList.add('ok'); });
+    if (!ok) b.classList.add('no');
+    judge(ok, b.dataset.o, t.type === 'gap' ? t.q.replace('___', t.a) : t.a);
+  });
+}
+
+function speakHandlers(t) {
+  $('reveal').addEventListener('click', () => {
+    const mine = $('mine').value.trim(); $('mine').readOnly = true;
+    $('reveal').classList.add('hidden');
+    $('model').classList.remove('hidden');
+    $('model').innerHTML = `<div class="box tips"><b class="t">Можно сказать так</b>${t.models.map((m, k) => `<p><b>${k ? 'Вежливее:' : 'Просто:'}</b> ${esc(m)}</p>`).join('')}</div>
+      <p class="hint">Как получилось?</p><div class="opts">${['Сказала легко','Сказала, но с трудом','Не смогла — разберём'].map(o => `<button class="opt" data-o="${o}">${o}</button>`).join('')}</div>`;
+    $('model').querySelector('.opts').addEventListener('click', e => {
+      const b = e.target.closest('.opt'); if (!b || b.disabled) return;
+      document.querySelectorAll('.opt').forEach(x => x.disabled = true); b.classList.add('ok');
+      spk.push({ru:t.ru, r:b.dataset.o, mine});
+      $('barFill').style.width = ((i + 1) / TOTAL * 100) + '%';
+      $('fb').innerHTML = `<div class="fb good">${b.dataset.o === 'Сказала легко' ? 'Отлично!' : 'Хорошо, что попробовали — это и есть тренировка.'}</div>`;
+      $('next').textContent = i + 1 >= TOTAL ? 'Результат' : 'Дальше';
+      $('next').classList.remove('hidden'); $('next').focus();
+    });
+  });
+}
+
+function buildHandlers(t) {
+  let picked = [];
+  const draw = () => {
+    $('line').innerHTML = picked.map((k, n) => `<button class="chip in" data-n="${n}">${esc(t.a[k])}</button>`).join('');
+    $('check').disabled = picked.length !== t.a.length;
+  };
+  $('pool').addEventListener('click', e => {
+    const b = e.target.closest('.chip'); if (!b || b.disabled) return;
+    picked.push(+b.dataset.k); b.disabled = true; draw();
+  });
+  $('line').addEventListener('click', e => {
+    const b = e.target.closest('.chip'); if (!b || $('check').classList.contains('hidden')) return;
+    const k = picked.splice(+b.dataset.n, 1)[0];
+    const p = $('pool').querySelector(`[data-k="${k}"]`); if (p) p.disabled = false; draw();
+  });
+  $('check').addEventListener('click', () => {
+    const said = picked.map(k => t.a[k]).join(' '), want = t.a.join(' ');
+    $('check').classList.add('hidden');
+    $('pool').querySelectorAll('.chip').forEach(c => c.disabled = true);
+    $('line').querySelectorAll('.chip').forEach(c => c.disabled = true);
+    judge(said === want, said, want + (t.ru.endsWith('?') ? '?' : '.'));
+  });
+}
+
+function judge(ok, chosen, correct) {
+  const t = ALL[i];
+  if (ok) { right++; secOk[t.si]++; $('fb').innerHTML = `<div class="fb good"><b>Верно!</b> ${esc(t.why)}</div>`; }
+  else { errs.push({si:t.si, correct, chosen}); $('fb').innerHTML = `<div class="fb bad"><b>Правильно: ${esc(correct)}</b><br>${esc(t.why)}</div>`; }
+  $('barFill').style.width = ((i + 1) / TOTAL * 100) + '%';
+  const last = i + 1 >= TOTAL;
+  $('next').textContent = last ? 'Результат' : (ALL[i + 1].si !== t.si ? 'Следующая часть' : 'Дальше');
+  $('next').classList.remove('hidden'); $('next').focus();
+}
+
+function finish() {
+  $('game').classList.add('hidden'); $('end').classList.remove('hidden');
+  $('final').textContent = right + ' / ' + AUTO;
+  $('bySec').innerHTML = SECS.filter(s => s.type !== 'speak').map((s, k) => {
+    const low = secOk[k] / s.qs.length < 0.6;
+    return `<tr><td>${esc(s.name)}</td><td class="${low ? 'low' : ''}">${secOk[k]} / ${s.qs.length}</td></tr>`;
+  }).join('');
+  $('spk').innerHTML = spk.map(x => `<li>${esc(x.ru)}<br><b>${esc(x.mine || '— не написано —')}</b><br><span class="small">${esc(x.r)}</span></li>`).join('');
+  $('spkBox').classList.toggle('hidden', !spk.length);
+  $('errBox').classList.toggle('hidden', !errs.length);
+  $('errs').innerHTML = errs.map(e => `<li><b>${esc(e.correct)}</b><br><span class="small">было: ${esc(e.chosen)}</span></li>`).join('');
+  $('copyMsg').textContent = ''; $('copyArea').classList.add('hidden');
+  window.scrollTo(0, 0);
+}
+
+function resultText() {
+  const d = new Date().toLocaleDateString('ru-RU');
+  return `EnglishRoute · Real Questions (to be / глагол)\nКристина, ${d}\nИтого: ${right} из ${AUTO}\n` +
+    SECS.filter(s => s.type !== 'speak').map((s, k) => `${s.name}: ${secOk[k]}/${s.qs.length}`).join('\n') +
+    '\nМои вопросы:\n' + spk.map(x => `— ${x.mine || '(не написано)'} [${x.r}]`).join('\n') +
+    (errs.length ? '\nОшибки:\n' + errs.map(e => `— ${e.correct} (было: ${e.chosen})`).join('\n') : '\nБез ошибок!');
+}
+
+$('go').addEventListener('click', start);
+$('again').addEventListener('click', start);
+$('next').addEventListener('click', () => { window.scrollTo(0, 0); i++; i < TOTAL ? show() : finish(); });
+$('copy').addEventListener('click', async () => {
+  const txt = resultText();
+  try { await navigator.clipboard.writeText(txt); $('copyMsg').textContent = 'Скопировано! Пришлите мне в WhatsApp.'; }
+  catch (e) { const a = $('copyArea'); a.value = txt; a.classList.remove('hidden'); a.select(); $('copyMsg').textContent = 'Выделите текст и скопируйте.'; }
+});
+}
+</script>
+</body>
+</html>
