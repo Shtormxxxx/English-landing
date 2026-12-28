@@ -147,8 +147,11 @@ mark{background:var(--red-bg);color:var(--red);font-weight:800;border-radius:6px
 .fi:focus{outline:none;border-color:var(--sky)}.fi.ok{border-color:#22c55e;background:light-dark(#dcfce7,#14321f)}.fi.mid{border-color:#f59e0b}
 .pft{font-size:18px;line-height:2;margin-top:8px}.pw{all:unset;cursor:pointer;border-radius:6px;padding:2px 1px}.pw:hover{background:var(--sky-bg)}.pw:focus-visible{outline:2px solid var(--sky)}
 .pfd{background:light-dark(#dcfce7,#14321f);border-radius:6px;padding:2px 5px}
-.day{margin:26px 0 2px!important;color:var(--sky-d)!important}
 .ctx{font-size:18px;font-weight:700;margin:6px 0}.ivt{position:sticky;top:8px;z-index:3}
+</style>
+<style>
+.blks{display:grid;gap:12px;margin:12px 0}.blks .blk{margin:0}
+@media(min-width:900px){body.hm .sheet{max-width:1040px}.blks{grid-template-columns:1fr 1fr;gap:16px}body:not(.hm) .sheet{max-width:800px}}
 </style>
 </head><body>
 <div class="sheet">
@@ -173,7 +176,6 @@ const words=t=>(t||'').trim().split(/\s+/).filter(Boolean).length;
 const back='<button class="back" onclick="location.hash=\'\'">← Все задания</button>';
 const hd=t=>`<h2>${t}</h2>`;
 const BL=[['wb','Слова: Technology + Travel','~15 мин · 3 карточки и 12 заданий','trip'],['er','Мои частые ошибки','~15 мин · 6 правил, 20 предложений','write'],['pf','Найдите 10 ошибок','~7 мин · вы проверяете чужое эссе','look'],['bs','Build a Sentence','~10 мин · 10 заданий, в каждом лишнее слово','blocks'],['ad','Новое эссе','~20 мин · с проверкой на ваши ошибки','write'],['cw','Complete the Words','~8 мин · 2 текста, уровень экзамена','read'],['ap','Academic Passage','~10 мин · текст и 5 вопросов','read'],['ls','Listening','~12 мин · 11 вопросов, в наушниках','music'],['iv','Interview','~10 мин · 4 голосовых по 45 секунд','mic']];
-const DAY={0:'День 1 · слова и ошибки',3:'День 2 · предложения и эссе',5:'День 3 · Reading',7:'День 4 · Listening и Speaking'};
 const cnt=o=>Object.keys(o||{}).length;
 const okN=o=>Object.values(o||{}).filter(x=>x.ok).length;
 const PE=D.PF.map((x,i)=>x.length===3?i:-1).filter(i=>i>=0);
@@ -186,9 +188,9 @@ function report(){const p=prog();const bad=D.WQ.map((q,i)=>(S.wq||{})[i]&&!S.wq[
  const wr=D.FX.map((f,i)=>{const a=(S.fx||{})[i];return a&&!a.ok?'  '+f[2]+' → написала: '+a.v:0}).filter(Boolean);
  return `TOEFL Homework 7 · Zhibek\nПрогресс: ${pct(p.all)}\n\nСлова: карточки ${cnt(S.wb)}/3, задания ${okN(S.wq)}/${D.WQ.length}${bad.length?' (повторить: '+bad.join(', ')+')':''}\nЧастые ошибки, с первой попытки: ${okN(S.fx)}/${D.FX.length}\n${er}${wr.length?'\nНе получилось сразу:\n'+wr.join('\n'):''}\nНайти 10 ошибок: ${pfFound()}/${PE.length}${(S.pf||{}).m?', лишних нажатий: '+S.pf.m:''}\nBuild a Sentence, с первой попытки: ${okN(S.bs)}/${D.BS.length}${misses(S.bs)}\nComplete the Words: ${D.CTW.map((t,i)=>t[0]+' '+((S.cw||{})[i]?S.cw[i].first+'/10':'—')).join(', ')}\nAcademic Passage: ${okN(S.ap)}/5${misses(S.ap)}\nListening: ${okN(S.ls)}/${LQ.length}${misses(S.ls)}\nInterview: отправила голосовых ${cnt(S.iv)}/4\n\nЭССЕ (${words(S.ad)} слов${S.tpl?', макет открывала':''}):\n${(S.ad||'— не написано').trim()}`}
 function home(){const p=prog();
- app.innerHTML=`<p class="sub">В этот раз домашка большая, но она разбита на четыре дня, примерно по полчаса. Делайте по порядку: слова и правила из первых дней понадобятся дальше. Грамматику, макет и ваше эссе мы на уроке разобрали, теперь отрабатываем. Удачи, жду на следующем уроке 🙌</p>
+ app.innerHTML=`<p class="sub">Грамматику, макет и ваше эссе мы на уроке разобрали, теперь отрабатываем. Идите по порядку: слова и правила из первых заданий понадобятся дальше. Делайте в своём темпе, всё сохраняется, можно закрыть страницу и вернуться. Удачи, жду на следующем уроке 🙌</p>
  <div class="box big"><b>Ваш прогресс: ${pct(p.all)}</b><div class="bar"><i style="width:${pct(p.all)}"></i></div></div>
- ${BL.map(([id,t,s,ps],i)=>`${DAY[i]?`<h3 class="day">${DAY[i]}</h3>`:''}<button class="blk" data-go="${id}"><span class="num">${i+1}</span><span><b>${t}</b><small>${s}</small><div class="bar"><i style="width:${pct(Math.min(p[id],1))}"></i></div></span><span class="pct">${pct(Math.min(p[id],1))}</span></button>`).join('')}
+ <div class="blks">${BL.map(([id,t,s,ps],i)=>`<button class="blk" data-go="${id}"><span class="num">${i+1}</span><span><b>${t}</b><small>${s}</small><div class="bar"><i style="width:${pct(Math.min(p[id],1))}"></i></div></span><span class="pct">${pct(Math.min(p[id],1))}</span></button>`).join('')}</div>
  <div class="box"><b>Когда закончите</b><p class="sub" style="margin:6px 0 10px">Нажмите кнопку и вставьте в WhatsApp. Эссе скопируется вместе с результатами.</p>
  <button class="btn" id="copy">Скопировать результат</button><p class="sub" id="copied" style="margin:8px 0 0"></p>
  <textarea id="copyT" readonly hidden style="width:100%;min-height:140px;padding:8px;background:var(--card);color:var(--ink)"></textarea></div>`;
@@ -303,7 +305,7 @@ function iv(){app.innerHTML=back+hd('Interview','mic')+`<div class="box tips"><b
  document.getElementById('ivb').onclick=()=>{clearInterval(ivT);const end=Date.now()+45000,bars=[...app.querySelectorAll('.stbar div')];const f=()=>{const el=document.getElementById('ivt');if(!el){clearInterval(ivT);return}const t=Math.max(0,Math.ceil((end-Date.now())/1000)),p=45-t;el.textContent=t||'Стоп';bars.forEach((b,k)=>b.classList.toggle('on',t>0&&k===(p<5?0:p<15?1:p<37?2:3)));if(!t)clearInterval(ivT)};f();ivT=setInterval(f,200)}}
 document.addEventListener('change',e=>{const c=e.target.closest('[data-iv]');if(c){S.iv=S.iv||{};if(c.checked)S.iv[c.dataset.iv]=1;else delete S.iv[c.dataset.iv];save()}});
 const R={wb,er,pf,bs,ad,cw,ap,ls,iv};
-function route(){const h=location.hash.slice(1);(R[h]||home)();window.scrollTo(0,0)}
+function route(){const h=location.hash.slice(1);document.body.classList.toggle('hm',!R[h]);(R[h]||home)();window.scrollTo(0,0)}
 window.addEventListener('hashchange',route);route();
 }
 </script>
