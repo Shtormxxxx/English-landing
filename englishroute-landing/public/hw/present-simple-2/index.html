@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Present Simple с нуля · Домашка 2</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+/* STYLE: bright green workbook — white canvas, green #58cc02 headings/progress/primary buttons, blue #1cb0f6 secondary,
+   text #4b4b4b / muted #777, Nunito, 12px radii, sticker buttons with 2px borders, no shadows/gradients, green footer band */
+:root{color-scheme:light dark;
+ --green:#58cc02;--green-d:#46a302;--green-t:light-dark(#2b7a00,#79e02a);--green-bg:light-dark(#d7ffb8,#1f3a10);
+ --sky:light-dark(#1cb0f6,#49c0f8);--sky-d:light-dark(#1899d6,#6fd0ff);--sky-bg:light-dark(#ddf4ff,#11303f);--ink2:light-dark(#000437,#f1f7fb);
+ --bg:light-dark(#ffffff,#131f24);--ink:light-dark(#4b4b4b,#e3ecf0);--muted:light-dark(#777777,#9fb2bb);--faded:light-dark(#afafaf,#5f727b);
+ --line:light-dark(#e5e5e5,#37464f);--card:light-dark(#ffffff,#131f24);--hov:light-dark(#f7f7f7,#1d2c33);
+ --red:light-dark(#ea2b2b,#ff6b6b);--red-bg:light-dark(#ffdfe0,#3d1d20);--hl:light-dark(#fff3c4,#3a3417)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 17px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip;min-height:100vh}
+.sheet{max-width:680px;margin:0 auto;padding:0 18px;min-height:100vh;display:flex;flex-direction:column}
+.top{display:flex;justify-content:space-between;align-items:center;padding:14px 18px;border-bottom:2px solid var(--line);margin:0 -18px}
+.logo{font:900 22px/1 Nunito,sans-serif;color:var(--green);letter-spacing:-.02em}
+.r{display:flex;gap:8px;align-items:center}
+.name{font:800 14px/1 Nunito,sans-serif;text-transform:uppercase;letter-spacing:.053em;color:var(--muted);border:2px solid var(--line);border-radius:12px;padding:10px 14px}
+.tg{background:none;border:2px solid var(--line);border-radius:12px;min-width:44px;min-height:40px;font-size:18px;cursor:pointer;color:var(--ink)}
+main{flex:1}
+h1{font:900 clamp(38px,10vw,54px)/1.1 Nunito,sans-serif;letter-spacing:-.02em;color:var(--green);margin:26px 0 6px}
+h2{font:900 clamp(22px,6vw,28px)/1.2 Nunito,sans-serif;color:var(--green);margin:16px 0 4px}
+.sub{color:var(--muted);margin:0 0 14px}
+.box{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:16px 18px;margin:14px 0}
+.tips{border-color:var(--sky);background:var(--sky-bg)}
+.tips b.t{display:block;color:var(--sky-d);text-transform:uppercase;letter-spacing:.053em;font-size:14px;font-weight:800;margin-bottom:6px}
+.tips p{margin:4px 0}
+.tips b{color:var(--ink2)}
+.list{margin:6px 0 0;padding-left:20px}.list li{margin:4px 0}
+.btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:52px;padding:0 22px;border-radius:12px;border:0;border-bottom:4px solid var(--green-d);background:var(--green);color:#fff;font:800 16px Nunito,sans-serif;text-transform:uppercase;letter-spacing:.053em;cursor:pointer;margin-top:14px}
+.btn:active:not(:disabled){border-bottom-width:0;transform:translateY(4px);margin-bottom:4px}
+.btn.ghost{background:var(--card);color:var(--sky);border:2px solid var(--line);border-bottom-width:4px}
+.btn:disabled{background:var(--line);color:var(--faded);border-color:var(--line);cursor:default}
+.btn:focus-visible,.opt:focus-visible,.chip:focus-visible,.tg:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
+.hud{display:flex;align-items:center;gap:12px;margin:14px 0 4px}
+.bar{flex:1;height:16px;background:var(--line);border-radius:999px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--green);width:0;border-radius:999px;transition:width .3s}
+.count{font-weight:900;color:var(--muted);white-space:nowrap}
+.tag{display:inline-block;font-size:13px;font-weight:800;text-transform:uppercase;letter-spacing:.053em;padding:4px 12px;border-radius:12px;border:2px solid var(--line);color:var(--muted);margin:10px 0 4px}
+.hint{color:var(--muted);font-size:15px;margin:6px 0 4px}
+.dlg{font-size:16px;color:var(--muted);margin:2px 0 6px}
+.q{font-size:clamp(21px,5.4vw,25px);font-weight:800;line-height:1.35;margin:8px 0 14px;color:var(--ink2)}
+.q u{color:var(--sky-d);text-decoration:none;border-bottom:3px solid var(--sky)}
+.opts{display:grid;gap:10px}
+.opts.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.opt{text-align:left;min-height:54px;padding:12px 16px;border-radius:12px;border:2px solid var(--line);border-bottom-width:4px;background:var(--card);color:var(--ink);font:700 18px/1.35 Nunito,sans-serif;cursor:pointer}
+.opts.two .opt{text-align:center}
+.opt:hover:not(:disabled){background:var(--hov)}
+.opt.ok{border-color:var(--green);background:var(--green-bg);color:var(--green-t);font-weight:800}
+.opt.no{border-color:var(--red);background:var(--red-bg);color:var(--red)}
+.opt:disabled{cursor:default}
+.line{display:flex;flex-wrap:wrap;gap:8px;min-height:58px;padding:8px 4px;border-bottom:2px solid var(--line);margin-bottom:12px;align-items:center}
+.line:empty::after{content:attr(data-e);color:var(--faded);font-size:15px}
+.pool{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:2px solid var(--line);border-bottom-width:4px;background:var(--card);color:var(--ink);border-radius:12px;padding:6px 14px;font:700 18px Nunito,sans-serif;min-height:46px;cursor:pointer}
+.chip.in{border-color:var(--sky);background:var(--sky-bg);color:var(--sky-d)}
+.chip:disabled{opacity:.25;cursor:default}
+.line .chip:disabled{opacity:1}
+.fb{margin-top:12px;padding:12px 14px;border-radius:12px;font-size:16px}
+.fb.good{background:var(--green-bg);color:var(--green-t)}
+.fb.bad{background:var(--red-bg);color:light-dark(#a51d1d,#ff9a9a)}
+.big{font:900 clamp(60px,18vw,88px)/1 Nunito,sans-serif;color:var(--green);text-align:center;margin:6px 0 0}
+.res{width:100%;border-collapse:collapse}
+.res td{padding:10px 4px;border-bottom:2px solid var(--line)}
+.res td:last-child{text-align:right;font-weight:900;color:var(--green-t);white-space:nowrap}
+.res td.low{color:var(--red)!important}
+.small{font-size:14px;color:var(--muted)}
+.foot{margin:40px -18px 0;padding:26px 18px;background:var(--green);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:#fff;font-size:15px;font-weight:800}
+.foot span:first-child{color:var(--green-bg)}
+.hidden{display:none!important}
+@media(prefers-reduced-motion:reduce){.bar i{transition:none}}
+.vs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:14px 0}
+.vs>div{border:2px solid var(--line);border-bottom-width:4px;border-radius:16px;padding:14px}
+.vs .be{border-color:var(--sky);background:var(--sky-bg)}.vs .dv{border-color:var(--green);background:var(--green-bg)}
+.vs h3{margin:0 0 4px;font:900 22px/1.1 Nunito,sans-serif}.vs .be h3{color:var(--sky-d)}.vs .dv h3{color:var(--green-t)}
+.vs .when{font-weight:800;font-size:15px;margin-bottom:8px}
+.vs p{margin:4px 0;font-size:16px}.vs b{color:var(--ink2)}
+.rule{border:2px dashed var(--line);border-radius:16px;padding:14px 16px;margin:12px 0;font-size:16px}
+.rule .big2{font:900 20px/1.3 Nunito,sans-serif;color:var(--ink2);margin:0 0 6px}
+.trap p{margin:4px 0}.trap s{color:var(--red)}.trap span{color:var(--green-t);font-weight:800}
+@media(max-width:420px){.vs{grid-template-columns:1fr}}
+.intro{border:2px solid var(--sky);border-radius:16px;padding:16px;background:var(--sky-bg);margin:10px 0}
+.intro h3{margin:0 0 6px;font:900 22px/1.2 Nunito,sans-serif;color:var(--sky-d)}
+.intro p{margin:6px 0}
+.shot{border:2px solid var(--line);border-bottom-width:4px;border-radius:16px;padding:12px;background:var(--card);margin-top:10px}
+.shot .lbl{font-size:13px;font-weight:800;text-transform:uppercase;letter-spacing:.053em;color:var(--muted);margin-bottom:6px}
+.shot .row{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
+.shot .c{border:2px solid var(--line);border-bottom-width:4px;border-radius:12px;padding:4px 10px;font-weight:700;font-size:15px}
+.shot .c.on{border-color:var(--sky);background:var(--sky-bg);color:var(--sky-d)}
+.shot .ok{color:var(--green-t);font-weight:800}
+.shot .arrow{color:var(--muted);font-weight:800;margin:4px 0}
+.vs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:14px 0}
+.vs>div{border:2px solid var(--line);border-bottom-width:4px;border-radius:16px;padding:14px}
+.vs .be{border-color:var(--sky);background:var(--sky-bg)}.vs .dv{border-color:var(--green);background:var(--green-bg)}
+.vs h3{margin:0 0 4px;font:900 22px/1.1 Nunito,sans-serif}.vs .be h3{color:var(--sky-d)}.vs .dv h3{color:var(--green-t)}
+.vs .when{font-weight:800;font-size:15px;margin-bottom:8px}
+.vs p{margin:4px 0;font-size:16px}.vs b{color:var(--ink2)}
+.rule{border:2px dashed var(--line);border-radius:16px;padding:14px 16px;margin:12px 0;font-size:16px}
+.rule .big2{font:900 20px/1.3 Nunito,sans-serif;color:var(--ink2);margin:0 0 6px}
+.trap p{margin:4px 0}.trap s{color:var(--red)}.trap span{color:var(--green-t);font-weight:800}
+@media(max-width:420px){.vs{grid-template-columns:1fr}}
+.todo{border:2px solid var(--line);border-radius:12px;padding:10px 14px;margin:8px 0;font-size:16px}.todo b{color:var(--ink2)}
+.rec{background:none;border:0;color:var(--sky-d);font:800 16px Nunito,sans-serif;min-height:44px;padding:0 4px;cursor:pointer}
+.rec:focus-visible,.ti:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
+.kk{border-top:2px solid var(--line);padding-top:8px;font-size:16px}
+.ti{width:100%;min-height:56px;padding:10px 16px;border:2px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);font:700 20px Nunito,sans-serif}
+.ti.ok{border-color:var(--green);background:var(--green-bg);color:var(--green-t)}.ti.no{border-color:var(--red);background:var(--red-bg);color:var(--red)}
+
+.lang{display:flex;border:2px solid var(--line);border-radius:12px;overflow:hidden}
+.lang button{border:0;background:none;color:var(--muted);font:800 15px Nunito,sans-serif;min-height:40px;padding:0 13px;cursor:pointer}
+.lang button[aria-pressed=true]{background:var(--sky-bg);color:var(--sky-d)}
+.lang button:focus-visible{outline:3px solid var(--sky);outline-offset:-3px}
+@media(max-width:480px){.name{display:none}}
+.vid{display:block;width:100%;max-width:460px;margin:0 auto 14px;aspect-ratio:4/5;border:2px solid var(--line);border-radius:16px;background:#fff}
+.recs{display:flex;flex-wrap:wrap;gap:0 18px}
+</style>
+</head>
+<body>
+<div class="sheet">
+ <header class="top"><span class="logo">EnglishRoute</span><span class="r"><span class="name" data-t="hw"></span><span class="lang" role="group" aria-label="Язык объяснений / Түсіндіру тілі"><button data-l="ru" lang="ru">Рус</button><button data-l="kk" lang="kk">Қаз</button></span><button class="tg" id="tg">🌙</button></span></header>
+ <main>
+ <section id="start">
+  <h1 data-t="title"></h1>
+  <p class="sub" data-t="sub"></p>
+  <p style="font-weight:800;margin:14px 0 6px" data-t="watch"></p>
+  <video class="vid" id="intro" controls playsinline preload="metadata"></video>
+  <div class="rule"><p class="big2" data-t="r1"></p><p data-t="r2"></p></div>
+  <div class="vs">
+   <div class="dv"><h3 data-t="dv"></h3><div class="when" data-t="dv2"></div><p>I <b>play</b> football.</p><p>He <b>works</b> here.</p><p>She <b>likes</b> pizza.</p></div>
+   <div class="be"><h3 data-t="be"></h3><div class="when" data-t="be2"></div><p>I <b>am</b> tired.</p><p>He <b>is</b> at home.</p><p>They <b>are</b> students.</p></div>
+  </div>
+  <p data-t="how"></p>
+  <div class="box"><b data-t="parts"></b><ul class="list" id="parts"></ul></div>
+  <button class="btn" id="go"></button><button class="btn ghost hidden" id="cont"></button>
+ </section>
+ <section id="game" class="hidden">
+  <div class="hud"><div class="bar"><i id="barFill"></i></div><span class="count" id="count"></span></div>
+  <span class="tag" id="secTag"></span>
+  <div id="board"></div>
+  <div id="fb" aria-live="polite"></div>
+  <button class="btn hidden" id="next"></button>
+ </section>
+ <section id="end" class="hidden">
+  <h1 data-t="ready"></h1>
+  <div class="big" id="final"></div>
+  <p style="text-align:center;margin:0" class="small" data-t="okAns"></p>
+  <div class="box"><b data-t="by"></b><table class="res"><tbody id="bySec"></tbody></table></div>
+  <div class="box" id="spkBox"><b data-t="sent"></b><ul class="list" id="spk"></ul></div>
+  <div class="box" id="errBox"><b data-t="errs"></b><ul class="list" id="errs"></ul></div>
+  <p class="fb good hidden" id="fixed"></p><button class="btn hidden" id="fix" data-t="fix"></button><button class="btn ghost" id="copy" data-t="copy"></button>
+  <p class="small" id="copyMsg" style="text-align:center"></p>
+  <textarea id="copyArea" class="hidden" readonly style="width:100%;height:140px;font:15px Nunito,sans-serif;border:2px solid var(--line);border-radius:12px;padding:8px"></textarea>
+  <button class="btn ghost" id="again" data-t="again"></button>
+ </section>
+ </main>
+ <div class="foot"><span data-t="by1"></span><span>EnglishRoute</span></div>
+</div>
+<script>
+{
+const D = {"ru": [{"name": "1. Кто?", "type": "gap", "hint": "Прочитайте слово и выберите, каким коротким словом его заменить.", "intro": "<h3>Кто это делает?<\/h3><p>I = я<br>you = ты, вы<br>he = он<br>she = она<br>it = предмет или животное<br>we = мы<br>they = они<\/p><p>Любое имя можно заменить: my mum → <b>she<\/b>, my friends → <b>they<\/b>.<\/p><p>Осторожно: my brother <b>and I<\/b> = мы → <b>we<\/b>.<\/p>", "qs": [["my dad = ___", "he", ["he", "she", "they"], "Папа это он: he.", "мой папа"], ["my mum = ___", "she", ["he", "she", "it"], "Мама это она: she.", "моя мама"], ["my phone = ___", "it", ["he", "it", "they"], "Телефон это предмет: it.", "мой телефон"], ["my friends = ___", "they", ["we", "they", "he"], "Друзей много: they.", "мои друзья"], ["my brother and I = ___", "we", ["we", "they", "he"], "Брат и я, вместе это мы: we.", "мой брат и я"], ["Ronaldo = ___", "he", ["he", "it", "they"], "Роналду один, это он: he.", "Роналду"], ["my sister and I = ___", "we", ["she", "we", "they"], "Сестра и я, вместе это мы: we.", "моя сестра и я"], ["my parents = ___", "they", ["they", "we", "she"], "Родителей двое: they.", "мои родители"]]}, {"name": "2. Есть действие?", "type": "gap", "hint": "Посмотрите на слово. Это то, что человек делает? Тогда «действие».", "intro": "<h3>Ищем действие<\/h3><p><b>Действие<\/b> это то, что человек делает:<br>play (играть), work (работать), like (любить, нравиться), have (иметь).<\/p><p><b>Не действие<\/b> говорит, какой человек, кто он или где он:<br>tired (уставший), a student (ученик), at home (дома).<\/p>", "qs": [["play = ___", "действие", ["действие", "не действие"], "Играть можно делать. Это действие.", "играть"], ["tired = ___", "не действие", ["действие", "не действие"], "Уставший: говорит, какой человек.", "уставший"], ["work = ___", "действие", ["действие", "не действие"], "Работать это действие.", "работать"], ["at home = ___", "не действие", ["действие", "не действие"], "Дома: говорит, где человек.", "дома"], ["watch = ___", "действие", ["действие", "не действие"], "Смотреть это действие.", "смотреть"], ["happy = ___", "не действие", ["действие", "не действие"], "Счастливый: говорит, какой человек.", "счастливый"], ["have = ___", "действие", ["действие", "не действие"], "Have (иметь) в английском ведёт себя как действие.", "иметь"], ["a football player = ___", "не действие", ["действие", "не действие"], "Футболист: говорит, кто человек.", "футболист"]]}, {"name": "3. am, is или are", "type": "gap", "hint": "Действия здесь нет. Найдите, кто, и выберите am, is или are.", "intro": "<h3>Действия нет: am, is, are<\/h3><p>По-русски мы говорим «я дома». В английском между словами нужна связка.<\/p><p>I <b>am<\/b><br>he, she, it <b>is<\/b> (кто-то один)<br>you, we, they <b>are<\/b><\/p><p><s style=\"color:var(--red)\">He at home.<\/s><br><b style=\"color:var(--green-t)\">He is at home.<\/b><\/p>", "qs": [["I ___ tired.", "am", ["am", "is", "are"], "С I всегда am.", "Я устал."], ["He ___ at home.", "is", ["am", "is", "are"], "He, он один: is.", "Он дома."], ["They ___ students.", "are", ["am", "is", "are"], "They, их много: are.", "Они ученики."], ["She ___ happy.", "is", ["am", "is", "are"], "She, она одна: is.", "Она счастлива."], ["We ___ in the kitchen.", "are", ["am", "is", "are"], "We, мы: are.", "Мы на кухне."], ["You ___ my friend.", "are", ["am", "is", "are"], "С you всегда are, даже если человек один.", "Ты мой друг."], ["My sister and I ___ at school.", "are", ["am", "is", "are"], "Сестра и я = we, поэтому are.", "Мы с сестрой в школе."], ["My room ___ small.", "is", ["am", "is", "are"], "Комната одна = it, поэтому is.", "Моя комната маленькая."], ["I ___ a football player.", "am", ["am", "is", "are"], "С I всегда am. И не забудьте a: a football player.", "Я футболист."], ["My friends ___ at the stadium.", "are", ["am", "is", "are"], "Друзей много = they, поэтому are.", "Мои друзья на стадионе."]]}, {"name": "4. am, is, are: пишем сами", "type": "type", "hint": "Напишите одно слово: am, is или are.", "intro": "<h3>То же самое, но без подсказок<\/h3><p>1. Кто? Замените на he, she, it, we или they.<br>2. Напишите am, is или are.<\/p><p>My brother → he → <b>is<\/b><\/p>", "qs": [["My dad ___ at work.", ["is"], "Папа = he, поэтому is.", "Мой папа на работе."], ["I ___ fifteen minutes late.", ["am", "'m"], "С I всегда am.", "Я опаздываю на пятнадцать минут."], ["My parents ___ at home.", ["are"], "Родители = they, поэтому are.", "Мои родители дома."], ["My brother and I ___ hungry.", ["are"], "Брат и я = we, поэтому are.", "Мы с братом голодные."], ["The ball ___ new.", ["is"], "Мяч один = it, поэтому is.", "Мяч новый."], ["You ___ a good player.", ["are"], "С you всегда are.", "Ты хороший игрок."]]}, {"name": "5. Действие есть", "type": "pick", "hint": "Прочитайте перевод и выберите правильное предложение.", "intro": "<h3>Действие есть? Ставим только его<\/h3><p>am, is, are добавлять не надо.<\/p><p><s style=\"color:var(--red)\">I am play football.<\/s><br><b style=\"color:var(--green-t)\">I play football.<\/b><\/p><p><s style=\"color:var(--red)\">We are like music.<\/s><br><b style=\"color:var(--green-t)\">We like music.<\/b><\/p>", "qs": [["Я играю в футбол. → I play football.", ["I play football.", "I am play football.", "I football."], "Play это действие, am не нужен."], ["Они работают. → They work.", ["They are work.", "They work.", "They is work."], "Work это действие, are не нужен."], ["Нам нравится музыка. → We like music.", ["We are like music.", "We music.", "We like music."], "Like это действие, are не нужен."], ["Я устал. → I am tired.", ["I tired.", "I am tired.", "I do tired."], "Tired не действие, поэтому нужен am."], ["У меня есть собака. → I have a dog.", ["I am have a dog.", "I am a dog.", "I have a dog."], "Have ставим без am."], ["Мои друзья дома. → My friends are at home.", ["My friends are at home.", "My friends at home.", "My friends do at home."], "Действия нет, говорим где. Нужен are."], ["Мы смотрим футбол. → We watch football.", ["We are watch football.", "We watch football.", "We football watch."], "Watch это действие, are не нужен."], ["Я футболист. → I am a football player.", ["I football player.", "I am a football player.", "I play a football player."], "Действия нет, говорим, кто я: am. И нужно a."]]}, {"name": "6. Буква -s", "type": "gap", "hint": "Посмотрите, кто делает. Один (он, она) → слово с -s.", "intro": "<h3>Когда добавляем -s<\/h3><p>Делает <b>кто-то один<\/b> (he, she, it) → к действию добавляем <b>-s<\/b>.<\/p><p>I work → he work<b>s<\/b><br>I play → she play<b>s<\/b><\/p><p>После ch пишем <b>-es<\/b>: watch → watch<b>es<\/b>.<br>go → go<b>es<\/b><br>have → <b>has<\/b> (запомнить)<\/p><p><s style=\"color:var(--red)\">My dad working.<\/s><br><b style=\"color:var(--green-t)\">My dad works.<\/b><\/p>", "qs": [["I ___ football.", "play", ["play", "plays"], "Говорю про себя (I), -s не нужна.", "Я играю в футбол."], ["He ___ football.", "plays", ["play", "plays"], "He, он один: plays.", "Он играет в футбол."], ["My dad ___ in an office.", "works", ["work", "works", "working"], "Папа = he, поэтому works.", "Мой папа работает в офисе."], ["They ___ at school.", "work", ["work", "works"], "They, их много: без -s.", "Они работают в школе."], ["My sister ___ music.", "loves", ["love", "loves", "is love"], "Сестра = she, поэтому loves. Is не нужен.", "Моя сестра любит музыку."], ["She ___ TV in the evening.", "watches", ["watch", "watches", "is watch"], "She → нужна -s, после ch пишем -es.", "Она смотрит телевизор вечером."], ["He ___ two dogs.", "has", ["have", "has", "haves"], "He → has. Эту форму надо запомнить.", "У него две собаки."], ["I ___ a picture of Ronaldo.", "have", ["have", "has"], "Говорю про себя (I): have.", "У меня есть картинка с Роналду."], ["My friend ___ football with me.", "plays", ["play", "plays", "goes playing"], "Друг один: plays. Goes добавлять не надо.", "Мой друг играет со мной в футбол."], ["We ___ pizza.", "like", ["like", "likes", "are like"], "We, нас много: like без -s.", "Мы любим пиццу."]]}, {"name": "7. Буква -s: пишем сами", "type": "type", "hint": "В скобках стоит действие. Напишите его правильно: с -s или без.", "intro": "<h3>Пишем действие сами<\/h3><p>1. Кто делает?<br>2. Один (he, she, it) → добавьте -s.<br>3. I, you, we, they → оставьте как есть.<\/p><p>she (work) → she <b>works<\/b><br>they (work) → they <b>work<\/b><\/p>", "qs": [["My mum ___ (cook) dinner.", ["cooks"], "Мама = she, поэтому cooks.", "Моя мама готовит ужин."], ["I ___ (work) at home.", ["work"], "Про себя (I): без -s.", "Я работаю дома."], ["He ___ (like) pizza.", ["likes"], "He → likes.", "Он любит пиццу."], ["My friends ___ (play) after school.", ["play"], "Друзья = they: без -s.", "Мои друзья играют после школы."], ["My brother ___ (watch) football.", ["watches"], "Брат = he. После ch пишем -es: watches.", "Мой брат смотрит футбол."], ["She ___ (have) a cat.", ["has"], "She → has.", "У неё есть кошка."], ["We ___ (live) in Astana.", ["live"], "We: без -s.", "Мы живём в Астане."], ["My sister ___ (go) to school.", ["goes"], "Сестра = she. Go → goes.", "Моя сестра ходит в школу."]]}, {"name": "8. Говорим «не»", "type": "gap", "hint": "Сначала найдите действие. Есть действие → don’t или doesn’t. Нет → am not, is not, are not.", "intro": "<h3>Как сказать «не»<\/h3><p><b>Действие есть:<\/b><br>I, you, we, they → <b>don't<\/b><br>he, she, it → <b>doesn't<\/b><\/p><p>Буква s ушла в doesn't, у действия её больше нет:<br><s style=\"color:var(--red)\">He doesn&#39;t eats.<\/s> <b style=\"color:var(--green-t)\">He doesn&#39;t eat.<\/b><\/p><p><b>Действия нет:<\/b> добавляем not.<br>I am <b>not<\/b> tired. He is <b>not<\/b> at home.<\/p>", "qs": [["I ___ eat meat.", "don't", ["don't", "doesn't", "am not"], "Eat это действие, про себя: don't.", "Я не ем мясо."], ["He ___ eat meat.", "doesn't", ["don't", "doesn't", "isn't"], "Eat это действие, he → doesn't.", "Он не ест мясо."], ["I ___ tired.", "am not", ["don't", "am not", "doesn't"], "Tired не действие: am not.", "Я не устал."], ["They ___ play tennis.", "don't", ["don't", "doesn't", "aren't"], "Play это действие, they → don't.", "Они не играют в теннис."], ["She ___ at home.", "is not", ["is not", "doesn't", "don't"], "Действия нет, говорим где: is not.", "Её нет дома."], ["My dad doesn't ___ on Sunday.", "work", ["work", "works"], "Doesn't уже забрал букву s: work.", "Мой папа не работает в воскресенье."], ["My friend ___ like football.", "doesn't", ["don't", "doesn't", "isn't"], "Друг один, like это действие: doesn't.", "Мой друг не любит футбол."], ["We ___ students.", "are not", ["don't", "are not", "doesn't"], "Действия нет, говорим, кто мы: are not.", "Мы не ученики."]]}, {"name": "9. Задаём вопрос", "type": "gap", "hint": "Сначала найдите действие. Есть → Do или Does. Нет → Am, Is или Are.", "intro": "<h3>Строим вопрос<\/h3><p><b>Действие есть:<\/b> помощник → кто → действие.<br><b>Do<\/b> you like music?<br><b>Does<\/b> he like music?<\/p><p>Does нужен для he, she, it. Он забрал букву s:<br><s style=\"color:var(--red)\">Does he plays?<\/s> <b style=\"color:var(--green-t)\">Does he play?<\/b><\/p><p><b>Действия нет:<\/b> вперёд выходит am, is, are.<br><b>Are<\/b> you at home?<\/p>", "qs": [["___ you like music?", "Do", ["Do", "Does", "Are"], "Like это действие, you → Do.", "Тебе нравится музыка?"], ["___ he play football?", "Does", ["Do", "Does", "Is"], "Play это действие, he → Does.", "Он играет в футбол?"], ["___ you tired?", "Are", ["Do", "Are", "Does"], "Tired не действие, you → Are.", "Ты устал?"], ["___ she at home?", "Is", ["Is", "Does", "Do"], "Действия нет, спрашиваем где: Is.", "Она дома?"], ["Does your friend ___ football?", "play", ["play", "plays"], "Does уже забрал букву s: play.", "Твой друг играет в футбол?"], ["___ they work here?", "Do", ["Do", "Does", "Are"], "Work это действие, they → Do.", "Они здесь работают?"], ["Where ___ my phone?", "is", ["is", "does", "do"], "Действия нет, спрашиваем где. Телефон = it: is.", "Где мой телефон?"], ["___ your sister like pizza?", "Does", ["Is", "Does", "Do"], "Like это действие, сестра = she: Does.", "Твоя сестра любит пиццу?"]]}, {"name": "10. Соберите предложение", "type": "build", "hint": "Нажимайте на слова по порядку. Ошиблись? Нажмите на слово в строке, и оно вернётся.", "intro": "<h3>Порядок слов<\/h3><p><b>Обычное предложение:<\/b> кто → действие → остальное.<br>My dad works at home.<\/p><p><b>Вопрос:<\/b> помощник → кто → действие → остальное.<br>Does your dad work at home?<\/p>", "qs": [["Мой друг играет в футбол.", ["My friend", "plays", "football"], "Друг один: plays."], ["Мы с сестрой дома.", ["My sister and I", "are", "at home"], "Сестра и я = we: are."], ["У него две собаки.", ["He", "has", "two dogs"], "He → has."], ["Он не ест мясо.", ["He", "doesn't", "eat", "meat"], "He → doesn't, потом eat без -s."], ["Твой друг играет в футбол?", ["Does", "your friend", "play", "football"], "Does впереди, потом кто, потом play без -s."], ["Ты дома?", ["Are", "you", "at home"], "Действия нет, вперёд выходит Are."], ["У меня в комнате есть картинка с Роналду.", ["I", "have", "a picture of Ronaldo", "in my room"], "Кто → действие → что → где."], ["Моя мама не работает дома.", ["My mum", "doesn't", "work", "at home"], "Мама = she: doesn't, потом work без -s."]]}, {"name": "11. Напишите о себе", "type": "speak", "hint": "Каждое предложение начинайте с большой буквы, в конце ставьте точку. I всегда большая.", "intro": "<h3>Последний шаг: пишем о себе<\/h3><p>1. Кто? 2. Есть действие? 3. Нужна ли -s?<\/p><p><s style=\"color:var(--red)\">i’m football player<\/s><br><b style=\"color:var(--green-t)\">I’m a football player.<\/b><\/p><p>Не спешите. Если чего-то не знаете, откройте подсказку.<\/p>", "qs": [["Напишите 2 предложения о себе с am.", ["I am a student. I am at home."]], ["Напишите 2 предложения о друге. Что он делает? Не забудьте -s.", ["My friend plays football. He likes pizza."]], ["Напишите одно «не» и один вопрос.", ["I don't eat meat. Do you like music?"]]]}], "kk": [{"name": "1. Кім?", "type": "gap", "hint": "Сөзді оқыңыз да, оны қай қысқа сөзбен алмастыруға болатынын таңдаңыз.", "intro": "<h3>Мұны кім жасайды?<\/h3><p>I = мен<br>you = сен, сіз<br>he = ол (ер адам)<br>she = ол (әйел адам)<br>it = зат немесе жануар<br>we = біз<br>they = олар<\/p><p>Кез келген атауды алмастыруға болады: my mum → <b>she<\/b>, my friends → <b>they<\/b>.<\/p><p>Абайлаңыз: my brother <b>and I<\/b> = біз → <b>we<\/b>.<\/p>", "qs": [["my dad = ___", "he", ["he", "she", "they"], "Әке ер адам: he.", "менің әкем"], ["my mum = ___", "she", ["he", "she", "it"], "Ана әйел адам: she.", "менің анам"], ["my phone = ___", "it", ["he", "it", "they"], "Телефон зат: it.", "менің телефоным"], ["my friends = ___", "they", ["we", "they", "he"], "Достар көп: they.", "менің достарым"], ["my brother and I = ___", "we", ["we", "they", "he"], "Ағам және мен, бірге біз боламыз: we.", "ағам екеуміз"], ["Ronaldo = ___", "he", ["he", "it", "they"], "Роналду бір адам, ер адам: he.", "Роналду"], ["my sister and I = ___", "we", ["she", "we", "they"], "Әпкем және мен, бірге біз боламыз: we.", "әпкем екеуміз"], ["my parents = ___", "they", ["they", "we", "she"], "Ата-ана екеу: they.", "менің ата-анам"]]}, {"name": "2. Әрекет бар ма?", "type": "gap", "hint": "Сөзге қараңыз. Бұл адамның істейтін ісі ме? Онда «әрекет» дегенді таңдаңыз.", "intro": "<h3>Әрекетті іздейміз<\/h3><p><b>Әрекет<\/b> дегеніміз адамның не істейтіні:<br>play (ойнау), work (жұмыс істеу), like (ұнату), have (бар болу).<\/p><p><b>Әрекет емес<\/b> сөздер адамның қандай екенін, кім екенін немесе қайда екенін айтады:<br>tired (шаршаған), a student (оқушы), at home (үйде).<\/p>", "qs": [["play = ___", "әрекет", ["әрекет", "әрекет емес"], "Ойнау адамның істейтін ісі. Бұл әрекет.", "ойнау"], ["tired = ___", "әрекет емес", ["әрекет", "әрекет емес"], "Шаршаған: адамның қандай екенін айтады.", "шаршаған"], ["work = ___", "әрекет", ["әрекет", "әрекет емес"], "Жұмыс істеу әрекет.", "жұмыс істеу"], ["at home = ___", "әрекет емес", ["әрекет", "әрекет емес"], "Үйде: адамның қайда екенін айтады.", "үйде"], ["watch = ___", "әрекет", ["әрекет", "әрекет емес"], "Көру әрекет.", "көру"], ["happy = ___", "әрекет емес", ["әрекет", "әрекет емес"], "Бақытты: адамның қандай екенін айтады.", "бақытты"], ["have = ___", "әрекет", ["әрекет", "әрекет емес"], "Have ағылшын тілінде әрекет сияқты қолданылады.", "бар болу, иелену"], ["a football player = ___", "әрекет емес", ["әрекет", "әрекет емес"], "Футболшы: адамның кім екенін айтады.", "футболшы"]]}, {"name": "3. am, is немесе are", "type": "gap", "hint": "Мұнда әрекет жоқ. Кім туралы екенін тауып, am, is немесе are таңдаңыз.", "intro": "<h3>Әрекет жоқ: am, is, are<\/h3><p>Қазақша «мен үйдемін» дейміз. Ағылшынша арасына байланыстыратын сөз керек.<\/p><p>I <b>am<\/b><br>he, she, it <b>is<\/b> (бір адам немесе бір зат)<br>you, we, they <b>are<\/b><\/p><p><s style=\"color:var(--red)\">He at home.<\/s><br><b style=\"color:var(--green-t)\">He is at home.<\/b><\/p>", "qs": [["I ___ tired.", "am", ["am", "is", "are"], "I сөзімен әрқашан am.", "Мен шаршадым."], ["He ___ at home.", "is", ["am", "is", "are"], "He, бір адам: is.", "Ол үйде."], ["They ___ students.", "are", ["am", "is", "are"], "They, олар көп: are.", "Олар оқушылар."], ["She ___ happy.", "is", ["am", "is", "are"], "She, бір адам: is.", "Ол бақытты."], ["We ___ in the kitchen.", "are", ["am", "is", "are"], "We, біз: are.", "Біз ас үйдеміз."], ["You ___ my friend.", "are", ["am", "is", "are"], "You сөзімен әрқашан are, адам біреу болса да.", "Сен менің досымсың."], ["My sister and I ___ at school.", "are", ["am", "is", "are"], "Әпкем және мен = we, сондықтан are.", "Әпкем екеуміз мектептеміз."], ["My room ___ small.", "is", ["am", "is", "are"], "Бөлме біреу = it, сондықтан is.", "Менің бөлмем кішкентай."], ["I ___ a football player.", "am", ["am", "is", "are"], "I сөзімен әрқашан am. A сөзін ұмытпаңыз: a football player.", "Мен футболшымын."], ["My friends ___ at the stadium.", "are", ["am", "is", "are"], "Достар көп = they, сондықтан are.", "Достарым стадионда."]]}, {"name": "4. am, is, are: өзіміз жазамыз", "type": "type", "hint": "Бір сөз жазыңыз: am, is немесе are.", "intro": "<h3>Дәл сол нәрсе, бірақ нұсқаларсыз<\/h3><p>1. Кім? He, she, it, we немесе they сөзімен алмастырыңыз.<br>2. Am, is немесе are жазыңыз.<\/p><p>My brother → he → <b>is<\/b><\/p>", "qs": [["My dad ___ at work.", ["is"], "Әке = he, сондықтан is.", "Әкем жұмыста."], ["I ___ fifteen minutes late.", ["am", "'m"], "I сөзімен әрқашан am.", "Мен он бес минутқа кешігіп жатырмын."], ["My parents ___ at home.", ["are"], "Ата-ана = they, сондықтан are.", "Ата-анам үйде."], ["My brother and I ___ hungry.", ["are"], "Ағам және мен = we, сондықтан are.", "Ағам екеуміздің қарнымыз аш."], ["The ball ___ new.", ["is"], "Доп біреу = it, сондықтан is.", "Доп жаңа."], ["You ___ a good player.", ["are"], "You сөзімен әрқашан are.", "Сен жақсы ойыншысың."]]}, {"name": "5. Әрекет бар", "type": "pick", "hint": "Аударманы оқып, дұрыс сөйлемді таңдаңыз.", "intro": "<h3>Әрекет бар ма? Тек соны қоямыз<\/h3><p>Am, is, are қосудың керегі жоқ.<\/p><p><s style=\"color:var(--red)\">I am play football.<\/s><br><b style=\"color:var(--green-t)\">I play football.<\/b><\/p><p><s style=\"color:var(--red)\">We are like music.<\/s><br><b style=\"color:var(--green-t)\">We like music.<\/b><\/p>", "qs": [["Мен футбол ойнаймын. → I play football.", ["I play football.", "I am play football.", "I football."], "Play әрекет, am керек емес."], ["Олар жұмыс істейді. → They work.", ["They are work.", "They work.", "They is work."], "Work әрекет, are керек емес."], ["Бізге музыка ұнайды. → We like music.", ["We are like music.", "We music.", "We like music."], "Like әрекет, are керек емес."], ["Мен шаршадым. → I am tired.", ["I tired.", "I am tired.", "I do tired."], "Tired әрекет емес, сондықтан am керек."], ["Менің итім бар. → I have a dog.", ["I am have a dog.", "I am a dog.", "I have a dog."], "Have сөзін am-сыз қоямыз."], ["Достарым үйде. → My friends are at home.", ["My friends are at home.", "My friends at home.", "My friends do at home."], "Әрекет жоқ, қайда екенін айтамыз. Are керек."], ["Біз футбол көреміз. → We watch football.", ["We are watch football.", "We watch football.", "We football watch."], "Watch әрекет, are керек емес."], ["Мен футболшымын. → I am a football player.", ["I football player.", "I am a football player.", "I play a football player."], "Әрекет жоқ, кім екенімді айтамын: am. A сөзі де керек."]]}, {"name": "6. -s әрпі", "type": "gap", "hint": "Кім жасайтынына қараңыз. Бір адам (he, she) болса, -s қосылған сөзді таңдаңыз.", "intro": "<h3>-s әрпін қашан қосамыз<\/h3><p><b>Бір адам<\/b> жасаса (he, she, it), әрекетке <b>-s<\/b> қосамыз.<\/p><p>I work → he work<b>s<\/b><br>I play → she play<b>s<\/b><\/p><p>Ch әріптерінен кейін <b>-es<\/b> жазамыз: watch → watch<b>es<\/b>.<br>go → go<b>es<\/b><br>have → <b>has<\/b> (жаттап алыңыз)<\/p><p><s style=\"color:var(--red)\">My dad working.<\/s><br><b style=\"color:var(--green-t)\">My dad works.<\/b><\/p>", "qs": [["I ___ football.", "play", ["play", "plays"], "Өзім туралы айтамын (I), -s керек емес.", "Мен футбол ойнаймын."], ["He ___ football.", "plays", ["play", "plays"], "He, бір адам: plays.", "Ол футбол ойнайды."], ["My dad ___ in an office.", "works", ["work", "works", "working"], "Әке = he, сондықтан works.", "Әкем кеңседе жұмыс істейді."], ["They ___ at school.", "work", ["work", "works"], "They, олар көп: -s жоқ.", "Олар мектепте жұмыс істейді."], ["My sister ___ music.", "loves", ["love", "loves", "is love"], "Әпке = she, сондықтан loves. Is керек емес.", "Әпкем музыканы жақсы көреді."], ["She ___ TV in the evening.", "watches", ["watch", "watches", "is watch"], "She болса, -s керек, ch әріптерінен кейін -es жазамыз.", "Ол кешке теледидар көреді."], ["He ___ two dogs.", "has", ["have", "has", "haves"], "He → has. Бұл түрін жаттап алу керек.", "Оның екі иті бар."], ["I ___ a picture of Ronaldo.", "have", ["have", "has"], "Өзім туралы айтамын (I): have.", "Менде Роналдудың суреті бар."], ["My friend ___ football with me.", "plays", ["play", "plays", "goes playing"], "Дос біреу: plays. Goes қосудың керегі жоқ.", "Досым менімен футбол ойнайды."], ["We ___ pizza.", "like", ["like", "likes", "are like"], "We, біз көппіз: like, -s жоқ.", "Біз пиццаны жақсы көреміз."]]}, {"name": "7. -s әрпі: өзіміз жазамыз", "type": "type", "hint": "Жақшада әрекет тұр. Оны дұрыс жазыңыз: -s қосып немесе қоспай.", "intro": "<h3>Әрекетті өзіміз жазамыз<\/h3><p>1. Кім жасайды?<br>2. Бір адам (he, she, it) болса, -s қосыңыз.<br>3. I, you, we, they болса, өзгертпеңіз.<\/p><p>she (work) → she <b>works<\/b><br>they (work) → they <b>work<\/b><\/p>", "qs": [["My mum ___ (cook) dinner.", ["cooks"], "Ана = she, сондықтан cooks.", "Анам кешкі ас дайындайды."], ["I ___ (work) at home.", ["work"], "Өзім туралы (I): -s жоқ.", "Мен үйде жұмыс істеймін."], ["He ___ (like) pizza.", ["likes"], "He → likes.", "Ол пиццаны жақсы көреді."], ["My friends ___ (play) after school.", ["play"], "Достар = they: -s жоқ.", "Достарым сабақтан кейін ойнайды."], ["My brother ___ (watch) football.", ["watches"], "Аға = he. Ch әріптерінен кейін -es жазамыз: watches.", "Ағам футбол көреді."], ["She ___ (have) a cat.", ["has"], "She → has.", "Оның мысығы бар."], ["We ___ (live) in Astana.", ["live"], "We: -s жоқ.", "Біз Астанада тұрамыз."], ["My sister ___ (go) to school.", ["goes"], "Әпке = she. Go → goes.", "Әпкем мектепке барады."]]}, {"name": "8. Болымсыз сөйлем", "type": "gap", "hint": "Алдымен әрекетті табыңыз. Әрекет бар → don’t немесе doesn’t. Жоқ → am not, is not, are not.", "intro": "<h3>«Жоқ» деп қалай айтамыз<\/h3><p><b>Әрекет бар:<\/b><br>I, you, we, they → <b>don't<\/b><br>he, she, it → <b>doesn't<\/b><\/p><p>S әрпі doesn't сөзіне көшті, әрекетте ол енді жоқ:<br><s style=\"color:var(--red)\">He doesn&#39;t eats.<\/s> <b style=\"color:var(--green-t)\">He doesn&#39;t eat.<\/b><\/p><p><b>Әрекет жоқ:<\/b> not қосамыз.<br>I am <b>not<\/b> tired. He is <b>not<\/b> at home.<\/p>", "qs": [["I ___ eat meat.", "don't", ["don't", "doesn't", "am not"], "Eat әрекет, өзім туралы: don't.", "Мен ет жемеймін."], ["He ___ eat meat.", "doesn't", ["don't", "doesn't", "isn't"], "Eat әрекет, he → doesn't.", "Ол ет жемейді."], ["I ___ tired.", "am not", ["don't", "am not", "doesn't"], "Tired әрекет емес: am not.", "Мен шаршаған жоқпын."], ["They ___ play tennis.", "don't", ["don't", "doesn't", "aren't"], "Play әрекет, they → don't.", "Олар теннис ойнамайды."], ["She ___ at home.", "is not", ["is not", "doesn't", "don't"], "Әрекет жоқ, қайда екенін айтамыз: is not.", "Ол үйде жоқ."], ["My dad doesn't ___ on Sunday.", "work", ["work", "works"], "Doesn't s әрпін алып қойды: work.", "Әкем жексенбіде жұмыс істемейді."], ["My friend ___ like football.", "doesn't", ["don't", "doesn't", "isn't"], "Дос біреу, like әрекет: doesn't.", "Досым футболды ұнатпайды."], ["We ___ students.", "are not", ["don't", "are not", "doesn't"], "Әрекет жоқ, кім екенімізді айтамыз: are not.", "Біз оқушы емеспіз."]]}, {"name": "9. Сұрақ қоямыз", "type": "gap", "hint": "Алдымен әрекетті табыңыз. Әрекет бар → Do немесе Does. Жоқ → Am, Is немесе Are.", "intro": "<h3>Сұрақ құраймыз<\/h3><p><b>Әрекет бар:<\/b> көмекші сөз → кім → әрекет.<br><b>Do<\/b> you like music?<br><b>Does<\/b> he like music?<\/p><p>Does сөзі he, she, it үшін керек. Ол s әрпін алып қойды:<br><s style=\"color:var(--red)\">Does he plays?<\/s> <b style=\"color:var(--green-t)\">Does he play?<\/b><\/p><p><b>Әрекет жоқ:<\/b> am, is, are алға шығады.<br><b>Are<\/b> you at home?<\/p>", "qs": [["___ you like music?", "Do", ["Do", "Does", "Are"], "Like әрекет, you → Do.", "Саған музыка ұнай ма?"], ["___ he play football?", "Does", ["Do", "Does", "Is"], "Play әрекет, he → Does.", "Ол футбол ойнай ма?"], ["___ you tired?", "Are", ["Do", "Are", "Does"], "Tired әрекет емес, you → Are.", "Сен шаршадың ба?"], ["___ she at home?", "Is", ["Is", "Does", "Do"], "Әрекет жоқ, қайда екенін сұраймыз: Is.", "Ол үйде ме?"], ["Does your friend ___ football?", "play", ["play", "plays"], "Does s әрпін алып қойды: play.", "Досың футбол ойнай ма?"], ["___ they work here?", "Do", ["Do", "Does", "Are"], "Work әрекет, they → Do.", "Олар осында жұмыс істей ме?"], ["Where ___ my phone?", "is", ["is", "does", "do"], "Әрекет жоқ, қайда екенін сұраймыз. Телефон = it: is.", "Менің телефоным қайда?"], ["___ your sister like pizza?", "Does", ["Is", "Does", "Do"], "Like әрекет, әпке = she: Does.", "Әпкеңе пицца ұнай ма?"]]}, {"name": "10. Сөйлем құраңыз", "type": "build", "hint": "Сөздерді ретімен басыңыз. Қателестіңіз бе? Жолдағы сөзді басыңыз, ол орнына қайтады.", "intro": "<h3>Сөздердің реті<\/h3><p><b>Жай сөйлем:<\/b> кім → әрекет → қалғаны.<br>My dad works at home.<\/p><p><b>Сұрақ:<\/b> көмекші сөз → кім → әрекет → қалғаны.<br>Does your dad work at home?<\/p>", "qs": [["Досым футбол ойнайды.", ["My friend", "plays", "football"], "Дос біреу: plays."], ["Әпкем екеуміз үйдеміз.", ["My sister and I", "are", "at home"], "Әпкем және мен = we: are."], ["Оның екі иті бар.", ["He", "has", "two dogs"], "He → has."], ["Ол ет жемейді.", ["He", "doesn't", "eat", "meat"], "He → doesn't, сосын eat, -s жоқ."], ["Досың футбол ойнай ма?", ["Does", "your friend", "play", "football"], "Does алда, сосын кім, сосын play, -s жоқ."], ["Сен үйдесің бе?", ["Are", "you", "at home"], "Әрекет жоқ, are алға шығады."], ["Бөлмемде Роналдудың суреті бар.", ["I", "have", "a picture of Ronaldo", "in my room"], "Кім → әрекет → не → қайда."], ["Анам үйде жұмыс істемейді.", ["My mum", "doesn't", "work", "at home"], "Ана = she: doesn't, сосын work, -s жоқ."]]}, {"name": "11. Өзіңіз туралы жазыңыз", "type": "speak", "hint": "Әр сөйлемді бас әріптен бастап, соңына нүкте қойыңыз. I әрқашан бас әріппен жазылады.", "intro": "<h3>Соңғы қадам: өзіміз туралы жазамыз<\/h3><p>1. Кім? 2. Әрекет бар ма? 3. -s керек пе?<\/p><p><s style=\"color:var(--red)\">i’m football player<\/s><br><b style=\"color:var(--green-t)\">I’m a football player.<\/b><\/p><p>Асықпаңыз. Білмесеңіз, ережені ашып қараңыз.<\/p>", "qs": [["Өзіңіз туралы am сөзімен 2 сөйлем жазыңыз.", ["I am a student. I am at home."]], ["Досыңыз туралы 2 сөйлем жазыңыз. Ол не істейді? -s әрпін ұмытпаңыз.", ["My friend plays football. He likes pizza."]], ["Бір болымсыз сөйлем және бір сұрақ жазыңыз.", ["I don't eat meat. Do you like music?"]]]}]};
+const U = {"ru": {"title": "Present Simple с нуля", "hw": "Домашка 2", "sub": "85 коротких заданий, примерно 40 минут. Можно делать по частям: страница запомнит, где вы остановились.", "r1": "Три вопроса к каждому предложению", "r2": "1. Кто?<br>2. Есть действие?<br>3. Он один? Тогда нужна -s.", "dv": "Действие есть", "dv2": "Просто ставим глагол", "be": "Действия нет", "be2": "Ставим am / is / are", "how": "Перед каждой частью короткое правило. Над каждым заданием написано, что делать. Забыли правило? Нажмите «Вспомнить правило». В конце можно ещё раз пройти только свои ошибки.", "parts": "11 частей:", "go": "Начать", "restart": "Начать заново", "cont": "Продолжить с задания ", "mine": "Мой результат", "next": "Дальше", "nextSec": "Следующая часть", "result": "Результат", "ready": "Готово!", "okAns": "правильных ответов", "by": "По частям:", "sent": "Ваши предложения:", "errs": "Ошибки, разберём на уроке:", "fix": "Прорешать мои ошибки", "copy": "Скопировать результат", "again": "Пройти ещё раз", "fixed": "Со второго раза верно: ", "of": " из ", "todo": "Что делать.", "rec": "Вспомнить правило", "start": "Понятно, поехали!", "write": "Напишите слово", "check": "Проверить", "tap": "Нажимайте на слова по порядку", "aloud": "Напишите и прочитайте вслух.", "en": "Пишите на английском", "ans": "Ваш ответ", "cmp": "Сравнить с примером", "ex": "Пример", "self": "Проверьте: где действие, там нет am / is / are. Есть ли -s у he и she? Как получилось?", "lv": ["Легко", "Было трудно", "Непонятно, разберём"], "good": "Отлично!", "talk": "Хорошо, разберём это на уроке.", "right": "Верно!", "corr": "Правильно: ", "was": "было: ", "empty": "не написано", "copied": "Скопировано! Отправьте мне в WhatsApp.", "sel": "Выделите текст и скопируйте.", "by1": "Создатель: Батырхан", "theme": "Тёмная / светлая тема"}, "kk": {"title": "Present Simple нөлден бастап", "hw": "2-үй жұмысы", "sub": "85 қысқа тапсырма, шамамен 40 минут. Бөліп-бөліп жасауға болады: бет қай жерде тоқтағаныңызды есте сақтайды.", "r1": "Әр сөйлемге үш сұрақ", "r2": "1. Кім?<br>2. Әрекет бар ма?<br>3. Ол біреу ме? Онда -s керек.", "dv": "Әрекет бар", "dv2": "Тек етістікті қоямыз", "be": "Әрекет жоқ", "be2": "am / is / are қоямыз", "how": "Әр бөлімнің алдында қысқа ереже бар. Әр тапсырманың үстінде не істеу керегі жазылған. Ережені ұмыттыңыз ба? «Ережені еске түсіру» батырмасын басыңыз. Соңында тек өз қателеріңізді қайта жасай аласыз.", "parts": "11 бөлім:", "go": "Бастау", "restart": "Басынан бастау", "cont": "Жалғастыру, тапсырма ", "mine": "Менің нәтижем", "next": "Әрі қарай", "nextSec": "Келесі бөлім", "result": "Нәтиже", "ready": "Дайын!", "okAns": "дұрыс жауап", "by": "Бөлімдер бойынша:", "sent": "Сіздің сөйлемдеріңіз:", "errs": "Қателер, сабақта талдаймыз:", "fix": "Қателерімді қайта жасау", "copy": "Нәтижені көшіру", "again": "Қайтадан өту", "fixed": "Екінші реттен дұрыс: ", "of": " / ", "todo": "Не істеу керек.", "rec": "Ережені еске түсіру", "start": "Түсінікті, бастаймыз!", "write": "Сөзді жазыңыз", "check": "Тексеру", "tap": "Сөздерді ретімен басыңыз", "aloud": "Жазыңыз да, дауыстап оқыңыз.", "en": "Ағылшынша жазыңыз", "ans": "Сіздің жауабыңыз", "cmp": "Үлгімен салыстыру", "ex": "Үлгі", "self": "Тексеріңіз: әрекет бар жерде am / is / are жоқ. He мен she сөздерінен кейін -s бар ма? Қалай шықты?", "lv": ["Оңай", "Қиын болды", "Түсініксіз, талдаймыз"], "good": "Керемет!", "talk": "Жақсы, мұны сабақта талдаймыз.", "right": "Дұрыс!", "corr": "Дұрысы: ", "was": "сіздің жауабыңыз: ", "empty": "жазылмаған", "copied": "Көшірілді! Маған WhatsApp-қа жіберіңіз.", "sel": "Мәтінді белгілеп, көшіріңіз.", "by1": "Авторы: Батырхан", "theme": "Қараңғы / жарық режим"}};
+const VID = {"ru": [[14.47, 33.49, "Кто?"], [33.49, 54.65, "Есть действие?"], [54.65, 74.29, "Действия нет: am, is, are"], [74.29, 98.36, "am, is или are?"], [98.36, 114.75, "Действие есть"], [114.75, 140.5, "Буква -s"], [114.75, 140.5, "Буква -s"], [140.5, 165.18, "Говорим «не»"], [165.18, 186.5, "Задаём вопрос"], [165.18, 186.5, "Задаём вопрос"], [54.65, 74.29, "Действия нет: am, is, are"]], "kk": [[14.79, 36.72, "Кім?"], [36.72, 59.28, "Әрекет бар ма?"], [59.28, 79.8, "Әрекет жоқ: am, is, are"], [79.8, 104.62, "am, is, әлде are?"], [104.62, 120.73, "Әрекет бар"], [120.73, 146.73, "-s әрпі"], [120.73, 146.73, "-s әрпі"], [146.73, 171.25, "Болымсыз сөйлем"], [171.25, 193.13, "Сұрақ қоямыз"], [171.25, 193.13, "Сұрақ қоямыз"], [59.28, 79.8, "Әрекет жоқ: am, is, are"]]};
+U.ru.watch = 'Сначала посмотрите видео'; U.kk.watch = 'Алдымен видеоны көріңіз';
+U.ru.recv = 'Вспомнить по видео'; U.kk.recv = 'Видеодан еске түсіру';
+U.ru.moment = 'Момент в видео: '; U.kk.moment = 'Видеодағы жері: ';
+const $ = id => document.getElementById(id);
+const get = k => { try { return localStorage.getItem(k); } catch (e) { return null; } };
+const put = (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} };
+const hide = (id, on) => $(id).classList.toggle('hidden', on);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+
+// theme
+let theme = get('er-theme');
+const dark = () => theme ? theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+const paint = () => { if (theme) document.documentElement.dataset.theme = theme; $('tg').textContent = dark() ? '☀️' : '🌙'; };
+$('tg').onclick = () => { theme = dark() ? 'light' : 'dark'; put('er-theme', theme); paint(); }; paint();
+
+// Tasks have the same order in both languages, so progress is stored as task numbers.
+const make = secs => secs.flatMap((s, si) => s.qs.map(q => {
+  const b = {si, type: s.type};
+  if (s.type === 'gap') return {...b, q:q[0], a:q[1], o:q[2], why:q[3], tr:q[4]};
+  if (s.type === 'type') return {...b, q:q[0], a:q[1][0], acc:q[1], why:q[2], tr:q[3]};
+  if (s.type === 'pick') { const p = q[0].split(' → '); return {...b, prompt:p[0], a:p[1], o:q[1], why:q[2]}; }
+  if (s.type === 'speak') return {...b, ru:q[0], models:q[1]};
+  return {...b, ru:q[0], a:q[1], why:q[2]};
+}));
+const ALLS = {ru: make(D.ru), kk: make(D.kk)}, N = ALLS.ru.length, AUTO = ALLS.ru.filter(t => t.type !== 'speak').length;
+const answer = t => t.type === 'pick' ? t.a : t.type === 'build' ? t.a.join(' ') + (t.ru.endsWith('?') ? '?' : '.') : t.q.replace(/___( \([^)]*\))?/, t.a);
+
+const KEY = 'hw-present-simple-2';
+let lang = get('er-lang') || ((navigator.language || '').startsWith('kk') ? 'kk' : 'ru');
+let u, SECS, ALL;
+let order = [...Array(N).keys()], fixing = false, fixOk = 0, i = 0, right = 0, secOk = [], errs = [], spk = [], introDone = new Set(), last = null;
+const task = () => ALL[order[i]];
+const saved = () => { try { const d = JSON.parse(get(KEY)); return d && d.i > 0 ? d : null; } catch (e) { return null; } };
+const save = () => { if (!fixing) put(KEY, JSON.stringify({i, right, secOk, errs, spk})); };
+const view = id => ['start', 'game', 'end'].forEach(x => hide(x, x !== id));
+
+function setLang(l) {
+  lang = l; put('er-lang', l); u = U[l]; SECS = D[l]; ALL = ALLS[l];
+  document.documentElement.lang = l; document.title = u.title + ' · ' + u.hw; $('tg').setAttribute('aria-label', u.theme);
+  document.querySelectorAll('[data-l]').forEach(b => b.setAttribute('aria-pressed', b.dataset.l === l));
+  document.querySelectorAll('[data-t]').forEach(e => { e.innerHTML = u[e.dataset.t]; });
+  $('parts').innerHTML = SECS.map(s => `<li>${esc(s.name.replace(/^\d+\.\s*/, ''))}: ${s.qs.length}</li>`).join('');
+  $('intro').src = `video-${l}.mp4`; $('intro').poster = `poster-${l}.jpg`;
+  const d = saved();
+  $('go').textContent = d ? u.restart : u.go; hide('cont', !d);
+  if (d) $('cont').textContent = d.i >= N ? u.mine : u.cont + (d.i + 1);
+  if (!$('end').classList.contains('hidden')) finish();
+  else if (!$('game').classList.contains('hidden')) {
+    if (last) relabel();                       // already answered: keep the board, change the words
+    else {
+      if ($('goSec')) introDone.delete(task().si);
+      const old = $('mine') || $('ti'), txt = old ? old.value : '';
+      const wasV = $('vBox') && !$('vBox').classList.contains('hidden');
+      show();
+      if (wasV && $('vBox')) clip(true);
+      const now = $('mine') || $('ti'); if (now && txt) { now.value = txt; now.dispatchEvent(new Event('input')); }
+    }
+  }
+}
+function relabel() {
+  const t = task(), sec = SECS[t.si];
+  $('secTag').textContent = sec.name; $('todo').innerHTML = todo(sec); $('rec').textContent = '💡 ' + u.rec; $('recBox').innerHTML = sec.intro; $('recv').textContent = '▶ ' + u.recv; if (!$('vBox').classList.contains('hidden')) clip(true);
+  if ($('tr')) $('tr').textContent = t.tr;
+  if ($('ask')) $('ask').textContent = t.prompt || t.ru;
+  feedback();
+}
+
+function start() {
+  $('intro').pause();
+  order = [...Array(N).keys()]; fixing = false; i = 0; right = 0; secOk = SECS.map(() => 0); errs = []; spk = []; introDone = new Set(); save(); view('game'); show();
+}
+function resume(d) {
+  $('intro').pause();
+  ({i, right, secOk, errs, spk} = d); order = [...Array(N).keys()]; fixing = false; introDone = new Set();
+  if (i >= N) return finish();
+  view('game'); show();
+}
+function fix() {
+  order = errs.map(e => e.n); fixing = true; fixOk = 0; i = 0; introDone = new Set(SECS.keys()); view('game'); window.scrollTo(0, 0); show();
+}
+
+const todo = sec => `<b>${u.todo}</b> ${esc(sec.hint)}`;
+const progress = k => { $('barFill').style.width = (k / order.length * 100) + '%'; };
+function show() {
+  const t = task(), sec = SECS[t.si];
+  last = null; $('fb').innerHTML = ''; hide('next', true); progress(i);
+  $('count').textContent = (i + 1) + ' / ' + order.length; $('secTag').textContent = sec.name;
+  if (!introDone.has(t.si)) {
+    introDone.add(t.si);
+    $('board').innerHTML = `<div class="intro">${sec.intro}</div><button class="btn" id="goSec">${u.start}</button>`;
+    $('goSec').addEventListener('click', () => { window.scrollTo(0, 0); show(); });
+    return;
+  }
+  let h = `<div class="todo" id="todo">${todo(sec)}</div><div class="recs"><button class="rec" id="rec" aria-expanded="false">💡 ${u.rec}</button><button class="rec" id="recv" aria-expanded="false">▶ ${u.recv}</button></div><div class="intro hidden" id="recBox">${sec.intro}</div><div class="hidden" id="vBox"></div>`;
+  const opts = two => `<div class="opts${two}">${shuffle(t.o).map(o => `<button class="opt" data-o="${esc(o)}">${esc(o)}</button>`).join('')}</div>`;
+  const gap = () => `<p class="q">${esc(t.q).replace('___', '<u>&nbsp;?&nbsp;</u>')}</p><p class="dlg" id="tr">${esc(t.tr)}</p>`;
+  if (t.type === 'gap') h += gap() + opts(' two');
+  else if (t.type === 'type') h += gap() + `<form id="tf"><input id="ti" class="ti" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="${u.write}" aria-label="${u.ans}"><button class="btn" id="tc" disabled>${u.check}</button></form>`;
+  else if (t.type === 'pick') h += `<p class="q" id="ask">${esc(t.prompt)}</p>` + opts('');
+  else if (t.type === 'speak') h += `<p class="q" id="ask">${esc(t.ru)}</p><p class="small">${u.aloud}</p>
+    <textarea id="mine" rows="3" spellcheck="false" placeholder="${u.en}" aria-label="${u.ans}" style="width:100%;font:600 18px Nunito,sans-serif;padding:12px;border:2px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink)"></textarea>
+    <button class="btn ghost" id="reveal" disabled>${u.cmp}</button><div id="model" class="hidden"></div>`;
+  else h += `<p class="q" id="ask">${esc(t.ru)}</p><div class="line" id="line" data-e="${u.tap}"></div><div class="pool" id="pool">${shuffle(t.a.map((w, k) => ({w, k}))).map(x => `<button class="chip" data-k="${x.k}">${esc(x.w)}</button>`).join('')}</div>
+    <button class="btn" id="check" disabled>${u.check}</button>`;
+  $('board').innerHTML = h;
+  $('rec').addEventListener('click', () => { const off = $('recBox').classList.toggle('hidden'); $('rec').setAttribute('aria-expanded', !off); });
+  $('recv').addEventListener('click', () => clip($('vBox').classList.contains('hidden')));
+  ({gap: onOpt, pick: onOpt, type: onType, build: onBuild, speak: onSpeak})[t.type](t);
+}
+
+// Plays only the part of the video that explains this section.
+function clip(open) {
+  const box = $('vBox'); hide('vBox', !open); $('recv').setAttribute('aria-expanded', open); box.innerHTML = '';
+  if (!open) return;
+  const [from, to, title] = VID[lang][task().si], m = Math.floor(from / 60) + ':' + String(Math.floor(from % 60)).padStart(2, '0');
+  box.innerHTML = `<p class="hint">${u.moment}<b>${esc(title)}</b>, ${m}</p><video class="vid" controls playsinline src="video-${lang}.mp4#t=${from + 0.3}"></video>`;
+  const v = box.querySelector('video'); let stop = true;
+  v.addEventListener('timeupdate', () => { if (stop && v.currentTime >= to - 0.4) { stop = false; v.pause(); } });
+  v.play().catch(() => {});
+}
+
+function onOpt(t) {
+  $('board').querySelector('.opts').addEventListener('click', e => {
+    const b = e.target.closest('.opt'); if (!b || b.disabled) return;
+    const ok = b.dataset.o === t.a;
+    document.querySelectorAll('.opt').forEach(x => { x.disabled = true; if (x.dataset.o === t.a) x.classList.add('ok'); });
+    if (!ok) b.classList.add('no');
+    judge(ok, b.dataset.o);
+  });
+}
+const norm = s => s.toLowerCase().replace(/[’‘`]/g, "'").replace(/[.!?,]/g, '').replace(/\s+/g, ' ').trim();
+function onType(t) {
+  $('ti').addEventListener('input', () => { $('tc').disabled = !norm($('ti').value); });
+  $('tf').addEventListener('submit', e => {
+    e.preventDefault(); const v = $('ti').value.trim(); if (!norm(v) || $('ti').readOnly) return;
+    const ok = t.acc.includes(norm(v));
+    $('ti').readOnly = true; $('ti').classList.add(ok ? 'ok' : 'no'); hide('tc', true); judge(ok, v);
+  });
+}
+function onBuild(t) {
+  let picked = [];
+  const draw = () => { $('line').innerHTML = picked.map((k, n) => `<button class="chip in" data-n="${n}">${esc(t.a[k])}</button>`).join(''); $('check').disabled = picked.length !== t.a.length; };
+  $('pool').addEventListener('click', e => { const b = e.target.closest('.chip'); if (!b || b.disabled) return; picked.push(+b.dataset.k); b.disabled = true; draw(); });
+  $('line').addEventListener('click', e => {
+    const b = e.target.closest('.chip'); if (!b || last) return;
+    const k = picked.splice(+b.dataset.n, 1)[0]; $('pool').querySelector(`[data-k="${k}"]`).disabled = false; draw();
+  });
+  $('check').addEventListener('click', () => {
+    const said = picked.map(k => t.a[k]).join(' ');
+    hide('check', true); $('board').querySelectorAll('.chip').forEach(c => { c.disabled = true; });
+    judge(said === t.a.join(' '), said);
+  });
+}
+function onSpeak(t) {
+  $('mine').addEventListener('input', () => { $('reveal').disabled = $('mine').value.trim().length < 5; });
+  $('reveal').addEventListener('click', () => {
+    $('mine').readOnly = true; hide('reveal', true); hide('model', false);
+    $('model').innerHTML = `<div class="box tips"><b class="t">${u.ex}</b>${t.models.map(m => `<p>${esc(m)}</p>`).join('')}</div>
+      <p class="hint">${u.self}</p><div class="opts">${u.lv.map((o, k) => `<button class="opt" data-r="${k}">${o}</button>`).join('')}</div>`;
+    $('model').querySelector('.opts').addEventListener('click', e => {
+      const b = e.target.closest('.opt'); if (!b || b.disabled) return;
+      document.querySelectorAll('.opt').forEach(x => { x.disabled = true; }); b.classList.add('ok');
+      const r = +b.dataset.r; spk.push({n: order[i], r, mine: $('mine').value.trim()});
+      last = {r}; progress(i + 1); feedback(); $('next').focus();
+    });
+  });
+}
+
+function judge(ok, chosen) {
+  if (fixing) fixOk += ok; else if (ok) { right++; secOk[task().si]++; } else errs.push({n: order[i], chosen});
+  last = {ok}; progress(i + 1); feedback(); $('next').focus();
+}
+function feedback() {
+  const t = task();
+  $('fb').innerHTML = 'r' in last ? `<div class="fb good">${last.r === 0 ? u.good : u.talk}</div>`
+    : last.ok ? `<div class="fb good"><b>${u.right}</b> ${esc(t.why)}</div>`
+    : `<div class="fb bad"><b>${u.corr}${esc(answer(t))}</b><br>${esc(t.why)}</div>`;
+  $('next').textContent = i + 1 >= order.length ? u.result : ALL[order[i + 1]].si !== t.si ? u.nextSec : u.next;
+  hide('next', false);
+}
+
+function finish() {
+  last = null; view('end');
+  hide('fixed', !fixing); if (fixing) $('fixed').textContent = u.fixed + fixOk + u.of + order.length;
+  hide('fix', !errs.length); hide('spkBox', !spk.length); hide('errBox', !errs.length);
+  $('final').textContent = right + ' / ' + AUTO;
+  $('bySec').innerHTML = SECS.map((s, k) => s.type === 'speak' ? '' : `<tr><td>${esc(s.name)}</td><td class="${secOk[k] / s.qs.length < 0.6 ? 'low' : ''}">${secOk[k]} / ${s.qs.length}</td></tr>`).join('');
+  $('spk').innerHTML = spk.map(x => `<li>${esc(ALL[x.n].ru)}<br><b>${esc(x.mine || u.empty)}</b><br><span class="small">${u.lv[x.r]}</span></li>`).join('');
+  $('errs').innerHTML = errs.map(e => `<li><b>${esc(answer(ALL[e.n]))}</b><br><span class="small">${u.was}${esc(e.chosen)}</span></li>`).join('');
+  $('copyMsg').textContent = ''; hide('copyArea', true); window.scrollTo(0, 0);
+}
+// The copied result is always in Russian: the teacher reads it.
+const resultText = () => `EnglishRoute · Домашка 2: Present Simple с нуля\n${new Date().toLocaleDateString('ru-RU')}\nЯзык объяснений: ${lang === 'kk' ? 'казахский' : 'русский'}\nИтого: ${right} из ${AUTO}\n` +
+  D.ru.map((s, k) => s.type === 'speak' ? '' : `${s.name}: ${secOk[k]}/${s.qs.length}\n`).join('') +
+  'Мои предложения:\n' + spk.map(x => `— ${x.mine} [${U.ru.lv[x.r]}]`).join('\n') +
+  (errs.length ? '\nОшибки:\n' + errs.map(e => `— ${answer(ALLS.ru[e.n])} (было: ${e.chosen})`).join('\n') : '\nБез ошибок!');
+
+document.querySelectorAll('[data-l]').forEach(b => b.addEventListener('click', () => { if (b.dataset.l !== lang) setLang(b.dataset.l); }));
+$('go').addEventListener('click', start); $('again').addEventListener('click', start); $('fix').addEventListener('click', fix);
+$('cont').addEventListener('click', () => resume(saved()));
+$('next').addEventListener('click', () => { window.scrollTo(0, 0); i++; save(); i < order.length ? show() : finish(); });
+$('copy').addEventListener('click', async () => {
+  const txt = resultText();
+  try { await navigator.clipboard.writeText(txt); $('copyMsg').textContent = u.copied; }
+  catch (e) { const a = $('copyArea'); a.value = txt; hide('copyArea', false); a.select(); $('copyMsg').textContent = u.sel; }
+});
+setLang(lang);
+}
+</script>
+</body>
+</html>
