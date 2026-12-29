@@ -116,7 +116,7 @@ h2{font:900 clamp(22px,6vw,28px)/1.2 Nunito,sans-serif;color:var(--green);margin
 
  <section id="start">
   <h1>Глагол или to be?</h1>
-  <p class="sub">Present Simple, am / is / are и прилагательные. 53 задания, около 25 минут. Можно закрыть и продолжить потом.</p>
+  <p class="sub">Present Simple, am / is / are и прилагательные. 25 коротких заданий. Можно закрыть и продолжить потом.</p>
   <div class="rule"><p class="big2">Один вопрос решает всё: в предложении есть действие?</p>
    <p>Работает, играет, любит, живёт: действие есть.<br>Устал, дома, ученик, холодно: действия нет.</p></div>
   <div class="vs">
@@ -126,7 +126,7 @@ h2{font:900 clamp(22px,6vw,28px)/1.2 Nunito,sans-serif;color:var(--green);margin
     <p>I <b>am</b> tired.</p><p>He <b>is</b> at home.</p><p>They <b>are</b> students.</p></div>
   </div>
   <p>Перед каждой частью будет короткое правило. Ошибся? Сразу увидишь почему, а в конце сможешь прорешать только свои ошибки.</p>
-  <div class="box"><b>8 частей:</b><ul class="list" id="parts"></ul></div>
+  <div class="box"><b>7 частей:</b><ul class="list" id="parts"></ul></div>
   <button class="btn" id="go">Начать</button><button class="btn ghost hidden" id="cont">Продолжить</button>
  </section>
 
@@ -168,68 +168,39 @@ const SECS = [
   intro:`<h3>am, is, are</h3><p>По-русски говорим «я дома», «он ученик». В английском между ними нужно слово-связка.</p><p>I <b>am</b><br>he / she / it <b>is</b> (один)<br>you / we / they <b>are</b></p><p>Замени в голове: my sister = she → <b>is</b>. My parents = they → <b>are</b>.</p>`, qs:[
   ['I ___ a student.','am',['am','is','are'],'С I всегда am.'],
   ['My parents ___ at work.','are',['am','is','are'],'My parents = they, поэтому are.'],
-  ['Astana ___ cold in winter.','is',['am','is','are'],'Astana = it, поэтому is.'],
-  ['You ___ my best friend.','are',['am','is','are'],'С you всегда are, даже если человек один.'],
-  ['My sister and I ___ at home.','are',['am','is','are'],'My sister and I = we, поэтому are.'],
-  ['My phone ___ new.','is',['am','is','are'],'My phone = it, поэтому is.']]},
+  ['My sister and I ___ at home.','are',['am','is','are'],'My sister and I = we, поэтому are.']]},
  {name:'2. Когда добавляем -s', type:'gap', hint:'Делает кто-то один (he, she, it) → глагол с -s.',
   intro:`<h3>Когда нужна -s</h3><p>Действие делает <b>кто-то один</b>: he, she, it → к глаголу добавляем <b>-s</b>.</p><p>I work, you work, we work, they work<br>he work<b>s</b>, she work<b>s</b>, my dad work<b>s</b></p><p>Сравни: my friend work<b>s</b> (один) и my friend<b>s</b> work (много). Буква s стоит только в одном месте.</p><p>watch → watch<b>es</b>, go → go<b>es</b>, study → stud<b>ies</b>, have → <b>has</b></p>`, qs:[
   ['My dad ___ in an office.','works',['work','works','working'],'My dad = he, он один, поэтому works.'],
   ['My friends ___ football after school.','play',['play','plays','playing'],'My friends = they, их много, поэтому без -s.'],
   ['She ___ TV in the evening.','watches',['watch','watchs','watches'],'She → нужна -s. После ch пишем -es: watches.'],
   ['My brother ___ English on Fridays.','studies',['study','studys','studies'],'He → нужна -s. Согласная + y меняется на -ies: studies.'],
-  ['We ___ near the park.','live',['live','lives','living'],'С we глагол без -s.'],
-  ['My cat ___ all day.','sleeps',['sleep','sleeps','sleeping'],'My cat = it, поэтому sleeps.'],
-  ['He ___ two dogs.','has',['have','haves','has'],'У have особая форма: he has.'],
-  ['My mum and dad ___ coffee.','drink',['drink','drinks','drinking'],'Мама и папа вместе = they, поэтому без -s.']]},
+  ['He ___ two dogs.','has',['have','haves','has'],'У have особая форма: he has.']]},
  {name:'3. Есть действие? Без to be', type:'gap', hint:'Есть действие → только глагол. Действия нет → am / is / are.',
   intro:`<h3>Когда am / is / are не нужен</h3><p>Если в предложении уже есть глагол-действие, am / is / are <b>не ставим</b>.</p><p>${R('I am play football.')}<br>${G('I play football.')}</p><p>${R('He is likes pizza.')}<br>${G('He likes pizza.')}</p><p>А если действия нет, без to be предложение неправильное:</p><p>${R('He tired.')}<br>${G('He is tired.')}</p>`, qs:[
   ['I ___ pizza.','like',['like','am like','am'],'Like это глагол, поэтому am не нужен.'],
   ['My brother ___ tired today.','is',['is','does','do'],'Действия нет, tired говорит, какой он. Нужен is.'],
   ['She ___ to school by bus.','goes',['goes','is go','is goes'],'Go это действие. She → goes, без is.'],
   ['We ___ in the kitchen.','are',['are','do','does'],'Действия нет, говорим, где мы. Нужен are.'],
-  ['They ___ computer games every day.','play',['play','are play','are'],'Play это действие, поэтому are не нужен.'],
-  ['This film ___ boring.','is',['is','does','do'],'Действия нет, фильм какой? Нужен is.'],
-  ['He ___ a lot of homework.','has',['has','is has','is'],'Have (has) это глагол, поэтому is не нужен.'],
-  ['I ___ ready.','am',['am','do','does'],'Действия нет, я какой? Готовый. Нужен am.']]},
+  ['He ___ a lot of homework.','has',['has','is has','is'],'Have (has) это глагол, поэтому is не нужен.']]},
  {name:'4. Прилагательные', type:'gap', hint:'Прилагательное отвечает на вопрос «какой?». Это не действие.',
   intro:`<h3>Что такое прилагательное</h3><p>Слово, которое отвечает на вопрос <b>«какой?»</b>: big, happy, cold, tired, interesting.</p><p>Это не действие, поэтому перед ним нужен to be:<br>She <b>is</b> happy. They <b>are</b> tired.</p><p>Или оно стоит <b>перед</b> предметом: a <b>big</b> house, a <b>good</b> friend.</p><p>-s к нему не добавляем, даже если предметов много:<br>${R('bigs eyes')} ${G('big eyes')}</p>`, qs:[
   ['Какое слово отвечает на вопрос «какой?» ___','happy',['happy','play','school'],'Happy: счастливый. Play это действие, school это предмет.'],
-  ['The soup ___ hot.','is',['is','does','do'],'Суп какой? Hot. Действия нет, поэтому is.'],
-  ['My friends ___ funny.','are',['are','is','do'],'My friends = they, какие? Funny. Поэтому are.'],
   ['I ___ hungry.','am',['am','do','does'],'По-русски «хочу есть», а в английском «я голодный»: I am hungry.'],
   ['She has ___ eyes.','big',['big','bigs','is big'],'Глаз два, но прилагательное не меняется: big eyes.'],
-  ['These books ___ .','are interesting',['are interesting','interesting','are interestings'],'Нужен are, а к прилагательному -s не добавляем.'],
-  ['He is a ___ .','good student',['good student','student good','goods student'],'Прилагательное стоит перед предметом: good student.'],
   ['My sister ___ music.','loves',['loves','is loves','is love'],'Проверка: love это действие, а не «какая?». Поэтому loves без is.']]},
  {name:'5. Вопросы и «не»', type:'gap', hint:'Действие → do / does. Нет действия → am / is / are.',
   intro:`<h3>Вопросы и отрицания</h3><p><b>Действия нет:</b> am / is / are выходит вперёд.<br><b>Are</b> you tired? <b>Is</b> he at home? She <b>is not</b> happy.</p><p><b>Действие есть:</b> зовём помощника do или does.<br><b>Do</b> you play? <b>Does</b> he play? He <b>doesn't</b> play.</p><p>Does уже забрал букву s, поэтому у глагола её больше нет:<br>${R('Does he plays?')} ${G('Does he play?')}</p>`, qs:[
   ['___ you like music?','Do',['Do','Are','Does'],'Like это действие, с you берём do.'],
   ['___ she happy?','Is',['Is','Does','Do'],'Действия нет, она какая? Поэтому is.'],
-  ['___ your brother play chess?','Does',['Does','Is','Do'],'Play это действие, your brother = he, поэтому does.'],
-  ['___ they at school?','Are',['Are','Do','Does'],'Действия нет, они где? Поэтому are.'],
   ['He ___ eat meat.',"doesn't",["doesn't","isn't","don't"],"Eat это действие, he → doesn't."],
-  ['I ___ tired.','am not',['am not',"don't","doesn't"],'Действия нет, поэтому am not.'],
-  ['Does she ___ in Astana?','live',['live','lives','living'],'Does уже забрал s, поэтому live.'],
-  ['We ___ go to school on Sunday.',"don't",["don't","aren't","doesn't"],"Go это действие, we → don't."]]},
- {name:'6. Найди правильный перевод', type:'pick', hint:'Сначала спроси себя: действие есть или нет?', qs:[
-  ['Он работает в банке. → He works in a bank.',['He works in a bank.','He work in a bank.','He is work in a bank.'],'Действие есть, he один: works, без is.'],
-  ['Она голодная. → She is hungry.',['She is hungry.','She hungry.','She does hungry.'],'Действия нет, поэтому is.'],
-  ['Мои друзья живут рядом. → My friends live near here.',['My friends live near here.','My friends lives near here.','My friends are live near here.'],'Друзей много: live без -s и без are.'],
-  ['Тебе нравится английский? → Do you like English?',['Do you like English?','Are you like English?','Does you like English?'],'Like это глагол, с you берём do.'],
-  ["Он не смотрит телевизор. → He doesn't watch TV.",["He doesn't watch TV.","He doesn't watches TV.","He isn't watch TV."],"После doesn't глагол без -s."],
-  ["Мы не заняты. → We aren't busy.",["We aren't busy.","We don't busy.",'We not busy.'],"Busy это прилагательное, поэтому aren't."]]},
- {name:'7. Собери предложение', type:'build', hint:'Нажимай на слова по порядку. Ошибся? Нажми на слово в строке, и оно вернётся.', qs:[
+  ['Does she ___ in Astana?','live',['live','lives','living'],'Does уже забрал s, поэтому live.']]},
+ {name:'6. Собери предложение', type:'build', hint:'Нажимай на слова по порядку. Ошибся? Нажми на слово в строке, и оно вернётся.', qs:[
   ['Моя мама готовит ужин.',['My mum','cooks','dinner'],'Мама одна → cooks.'],
-  ['Мой брат ездит в школу на автобусе.',['My brother','goes','to school by bus'],'Go это действие, he → goes.'],
-  ['Наши уроки очень интересные.',['Our lessons','are','very','interesting'],'Уроки какие? Нужен are.'],
   ['Твой друг играет в футбол?',['Does','your friend','play','football'],'Does впереди, поэтому play без -s.'],
-  ['Она не любит рыбу.',['She',"doesn't",'like','fish'],"Like это действие, she → doesn't."],
   ['Ты дома?',['Are','you','at home'],'Действия нет, спрашиваем где. Are выходит вперёд.']]},
- {name:'8. Напиши сам', type:'speak', hint:'Теперь про твою жизнь.', qs:[
-  ['Напиши 2 предложения о себе: кто ты, какой ты или где ты сейчас.',['I am a student. I am at home now.']],
-  ['Напиши 2 предложения о маме, папе или друге: что он или она делает. Не забудь -s.',['My dad works in an office. He likes tea.']],
-  ['Спроси друга, устал ли он и любит ли он музыку.',['Are you tired? Do you like music?']]]}
+ {name:'7. Напиши сам', type:'speak', hint:'Теперь про твою жизнь.', qs:[
+  ['Напиши 3 предложения: одно о себе (am), одно о друге (глагол с -s), одно о своей комнате (is).',['I am a student. My friend plays football. My room is small.']]]}
 ];
 
 const $ = id => document.getElementById(id);
@@ -254,7 +225,7 @@ function start() {
   show();
 }
 
-const KEY = 'hw-present-simple-1';
+const KEY = 'hw-present-simple-1b';
 const save = () => { if (!fixing) try { localStorage.setItem(KEY, JSON.stringify({i, right, secOk, errs, spk})); } catch (e) {} };
 function resume(d) {
   ({i, right, secOk, errs, spk} = d); LIST = ALL; TOTAL = ALL.length; fixing = false; introDone = new Set();
