@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Урок Кристины · 90 минут</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm teacher's lesson sheet, screen-shared with an adult A2 student; tasks address her as «Вы»
+   IDEA: a workbook lesson page — timed blocks like chapters, answers hidden under green "check" buttons
+   PICTURE: a 90-minute timeline bar across the top, then block cards with reveal-answers
+   COLOUR and TYPE: EnglishRoute green workbook — white, green #58cc02, blue #1cb0f6, text #4b4b4b, Nunito, 12px radii
+   LAYOUT: single column ≤860px, sticky row of block links, timeline, blocks, 3-week plan, green footer */
+:root{color-scheme:light dark;
+ --green:#58cc02;--green-d:#46a302;--green-t:light-dark(#2b7a00,#79e02a);--green-bg:light-dark(#d7ffb8,#1f3a10);
+ --sky:light-dark(#1cb0f6,#49c0f8);--sky-d:light-dark(#1899d6,#6fd0ff);--sky-bg:light-dark(#ddf4ff,#11303f);--ink2:light-dark(#000437,#f1f7fb);
+ --bg:light-dark(#ffffff,#131f24);--ink:light-dark(#4b4b4b,#e3ecf0);--muted:light-dark(#777777,#9fb2bb);
+ --line:light-dark(#e5e5e5,#37464f);--card:light-dark(#ffffff,#131f24);--hov:light-dark(#f7f7f7,#1d2c33);
+ --red:light-dark(#ea2b2b,#ff6b6b);--red-bg:light-dark(#ffdfe0,#3d1d20);--yel:light-dark(#fff3c4,#3a3417)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 17px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:860px;margin:0 auto;padding:0 18px}
+.top{display:flex;justify-content:space-between;align-items:center;padding:14px 0;border-bottom:2px solid var(--line)}
+.logo{font:900 22px/1 Nunito,sans-serif;color:var(--green)}
+.tag{font:800 13px/1 Nunito,sans-serif;text-transform:uppercase;letter-spacing:.053em;color:var(--muted);border:2px solid var(--line);border-radius:12px;padding:9px 12px}
+h1{font:900 clamp(34px,7vw,50px)/1.08 Nunito,sans-serif;color:var(--green);margin:22px 0 6px;text-wrap:balance}
+h2{font:900 clamp(24px,5vw,30px)/1.2 Nunito,sans-serif;color:var(--ink2);margin:0 0 4px}
+h3{font:900 19px/1.3 Nunito,sans-serif;color:var(--ink2);margin:16px 0 6px}
+.sub{color:var(--muted);margin:0 0 14px}
+.nav{position:sticky;top:0;z-index:5;background:var(--bg);display:flex;gap:8px;overflow-x:auto;padding:10px 0;border-bottom:2px solid var(--line)}
+.nav a{flex:none;text-decoration:none;font:800 14px Nunito,sans-serif;color:var(--sky-d);border:2px solid var(--line);border-bottom-width:4px;border-radius:12px;padding:8px 12px}
+.timeline{display:flex;height:46px;border-radius:12px;overflow:hidden;border:2px solid var(--line);margin:16px 0 6px}
+.timeline a{display:flex;align-items:center;justify-content:center;color:#fff;font:800 13px Nunito,sans-serif;text-decoration:none;white-space:nowrap;overflow:hidden;padding:0 4px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:14px;color:var(--muted);margin-bottom:8px}
+.goal{background:var(--sky-bg);border:2px solid var(--sky);border-radius:16px;padding:14px 16px;margin:14px 0}
+.goal b{color:var(--ink2)}
+.block{border:2px solid var(--line);border-bottom-width:4px;border-radius:16px;padding:18px;margin:18px 0;scroll-margin-top:70px}
+.bhead{display:flex;justify-content:space-between;gap:10px;align-items:flex-start;flex-wrap:wrap}
+.time{font:900 14px Nunito,sans-serif;color:#fff;background:var(--green);border-radius:12px;padding:6px 10px;white-space:nowrap}
+.why{color:var(--muted);font-size:15px;margin:4px 0 10px}
+.teach{background:var(--yel);border-radius:12px;padding:10px 14px;font-size:15px;margin:10px 0}
+.teach b{color:var(--ink2)}
+ol.tasks{margin:6px 0 0;padding-left:26px}
+ol.tasks li{margin:8px 0}
+details{display:inline}
+details summary{display:inline-block;cursor:pointer;list-style:none;font:800 13px Nunito,sans-serif;color:var(--sky-d);border:2px solid var(--line);border-radius:10px;padding:2px 8px;margin-left:6px}
+details summary::-webkit-details-marker{display:none}
+details[open] summary{color:var(--green-t);border-color:var(--green)}
+details .ans{display:block;margin-top:4px;color:var(--green-t);font-weight:800}
+.ftable{width:100%;border-collapse:collapse;font-size:15px;margin:8px 0}
+.ftable th,.ftable td{border-bottom:2px solid var(--line);padding:8px 6px;text-align:left;vertical-align:top}
+.ftable th{font-weight:900;color:var(--ink2)}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:8px;margin-top:8px}
+.card{border:2px solid var(--line);border-bottom-width:4px;border-radius:12px;padding:10px;background:var(--card);cursor:pointer;text-align:left;font:inherit;color:inherit;min-height:64px}
+.card b{display:block;color:var(--ink2);font-size:16px}
+.card span{display:block;font-size:14px;color:var(--green-t);font-weight:800;visibility:hidden}
+.card.open{border-color:var(--green);background:var(--green-bg)}
+.card.open span{visibility:visible}
+.role{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:8px}
+.role>div{border:2px solid var(--sky);background:var(--sky-bg);border-radius:14px;padding:12px}
+.role b{color:var(--ink2)}
+.role ul{margin:6px 0 0;padding-left:18px;font-size:15px}
+.check label{display:flex;gap:10px;align-items:flex-start;padding:6px 0;border-bottom:2px solid var(--line);font-size:16px}
+.check input{width:22px;height:22px;accent-color:var(--green);flex:none;margin-top:2px}
+.weeks{display:grid;gap:12px;margin-top:8px}
+.week{border:2px solid var(--line);border-bottom-width:4px;border-radius:16px;padding:14px 16px}
+.week h3{margin-top:0;color:var(--green-t)}
+.week ul{margin:4px 0 0;padding-left:20px}
+.pill{display:inline-block;font:800 12px Nunito,sans-serif;text-transform:uppercase;letter-spacing:.05em;border-radius:10px;padding:3px 8px;background:var(--green-bg);color:var(--green-t);margin-right:6px}
+.foot{margin-top:40px;padding:26px 18px;background:var(--green);color:#fff;font-weight:800;font-size:15px}
+.foot .wrap{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.btn{border:2px solid var(--line);border-bottom-width:4px;background:var(--card);color:var(--sky-d);border-radius:12px;padding:6px 12px;font:800 14px Nunito,sans-serif;cursor:pointer}
+.btn:focus-visible,.card:focus-visible,summary:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
+@media(max-width:600px){.role{grid-template-columns:1fr}.timeline a{font-size:0}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top"><span class="logo">EnglishRoute</span><span class="tag">Кристина · A2 → B1</span></header>
+
+<h1>Урок 90 минут: вспоминаем всё и задаём вопросы</h1>
+<p class="sub">Повторение материала за 5 месяцев · главный упор — вопросы и путешествия · в конце план на 3 недели</p>
+
+<div class="goal"><b>Цель урока:</b> быстро понять, что Кристина забыла, и вернуть базу: <b>вопросы во всех временах</b> (Is / Do / Did / Are you going to…), <b>времена на одной схеме</b>, слова для поездок, артикли и количество. Говорит в основном она — каждый блок заканчивается её собственными вопросами.</div>
+
+<nav class="nav" aria-label="Блоки урока">
+ <a href="#warm">0 Разминка</a><a href="#b1">1 Вопросы</a><a href="#b2">2 Времена</a><a href="#b3">3 Слова</a><a href="#b4">4 Артикли</a><a href="#b5">5 Ролевые</a><a href="#b6">6 Итог</a><a href="#plan">План 3 недели</a>
+</nav>
+
+<div class="timeline" aria-label="Тайминг урока">
+ <a href="#warm" style="flex:5;background:#1cb0f6">5</a>
+ <a href="#b1" style="flex:20;background:#58cc02">Вопросы · 20</a>
+ <a href="#b2" style="flex:20;background:#46a302">Времена · 20</a>
+ <a href="#b3" style="flex:12;background:#1899d6">Слова · 12</a>
+ <a href="#b4" style="flex:10;background:#ff9600">Артикли · 10</a>
+ <a href="#b5" style="flex:18;background:#ce82ff">Ролевые · 18</a>
+ <a href="#b6" style="flex:5;background:#777">5</a>
+</div>
+<div class="legend"><span>0–5 разминка</span><span>5–25 вопросы</span><span>25–45 времена</span><span>45–57 слова</span><span>57–67 артикли и количество</span><span>67–85 ролевые игры и рассказ</span><span>85–90 итог и ДЗ</span></div>
+
+<!-- 0 -->
+<section class="block" id="warm">
+ <div class="bhead"><h2>0. Разминка: small talk</h2><span class="time">0–5 мин</span></div>
+ <p class="why">Снять напряжение. Вопросы задаёт преподаватель, Кристина отвечает 2–3 предложениями.</p>
+ <ol class="tasks">
+  <li>How are you today? Did you have a good week?</li>
+  <li>What did you do last weekend?</li>
+  <li>Are you going to celebrate New Year? Where and with whom?</li>
+  <li>Where is your next trip? When are you going to travel?</li>
+ </ol>
+ <div class="teach"><b>Слушаем и отмечаем:</b> путает ли is / do в вопросах, есть ли Past Simple (went, did), going to. Не исправляем по ходу — записываем ошибки и разбираем в блоке 6.</div>
+</section>
+
+<!-- 1 -->
+<section class="block" id="b1">
+ <div class="bhead"><h2>1. Вопросы: to be или Do / Does / Did</h2><span class="time">5–25 мин</span></div>
+ <p class="why">Главный пробел. Сначала правило за 1 минуту, потом устный перевод: Кристина говорит вопрос вслух.</p>
+ <table class="ftable">
+  <tr><th>Нет глагола-действия</th><th>Есть глагол-действие</th></tr>
+  <tr><td><b>Is / Are</b> + кто + какой/где? — Is it far? Are you tired?</td><td><b>Do / Does</b> + кто + глагол — Do you like it? Does it cost…?</td></tr>
+  <tr><td><b>Was / Were</b> (прошлое) — Was it cold? Were you in Rome?</td><td><b>Did</b> + кто + глагол (без -ed!) — Did you go? Did you like it?</td></tr>
+  <tr><td colspan="2"><b>Сейчас:</b> Are you + глагол-ing? — Are you waiting? · <b>Планы:</b> Are you going to…? · <b>Обещание / решение:</b> Will you…?</td></tr>
+ </table>
+ <h3>Скажите по-английски</h3>
+ <ol class="tasks">
+  <li>Вы устали? <details><summary>ответ</summary><span class="ans">Are you tired?</span></details></li>
+  <li>Вам нравится Стамбул? <details><summary>ответ</summary><span class="ans">Do you like Istanbul?</span></details></li>
+  <li>Где выдача багажа? <details><summary>ответ</summary><span class="ans">Where is the baggage claim?</span></details></li>
+  <li>Рейс вовремя или задерживается? <details><summary>ответ</summary><span class="ans">Is the flight on time or delayed?</span></details></li>
+  <li>С какого выхода вылетает мой рейс? <details><summary>ответ</summary><span class="ans">Which gate does my flight leave from?</span></details></li>
+  <li>Сколько это стоит? <details><summary>ответ</summary><span class="ans">How much does it cost? / How much is it?</span></details></li>
+  <li>Вы были в Италии в прошлом году? <details><summary>ответ</summary><span class="ans">Were you in Italy last year?</span></details></li>
+  <li>Вы ездили в Барселону одна? <details><summary>ответ</summary><span class="ans">Did you go to Barcelona alone?</span></details></li>
+  <li>Какая была погода в Стамбуле? <details><summary>ответ</summary><span class="ans">What was the weather like in Istanbul?</span></details></li>
+  <li>Что вы делаете прямо сейчас? <details><summary>ответ</summary><span class="ans">What are you doing right now?</span></details></li>
+  <li>Вы собираетесь путешествовать в январе? <details><summary>ответ</summary><span class="ans">Are you going to travel in January?</span></details></li>
+  <li>Ты будешь дома к ужину? <details><summary>ответ</summary><span class="ans">Will you be at home for dinner?</span></details></li>
+  <li>У вас есть меню на английском? <details><summary>ответ</summary><span class="ans">Do you have a menu in English?</span></details></li>
+  <li>Извините, повторите, пожалуйста. <details><summary>ответ</summary><span class="ans">Sorry, could you repeat that, please?</span></details></li>
+ </ol>
+ <h3>Найдите ошибку</h3>
+ <ol class="tasks">
+  <li>Do you busy? <details><summary>ответ</summary><span class="ans">Are you busy? — нет глагола-действия</span></details></li>
+  <li>Did you liked the hotel? <details><summary>ответ</summary><span class="ans">Did you like the hotel? — после did глагол без -ed</span></details></li>
+  <li>Where the station is? <details><summary>ответ</summary><span class="ans">Where is the station?</span></details></li>
+  <li>Are you like coffee? <details><summary>ответ</summary><span class="ans">Do you like coffee?</span></details></li>
+  <li>What time the train arrived? <details><summary>ответ</summary><span class="ans">What time did the train arrive?</span></details></li>
+ </ol>
+ <div class="teach"><b>Финал блока:</b> Кристина сама задаёт преподавателю 5 вопросов о его поездке / выходных (минимум один с did и один с is/was).</div>
+</section>
+
+<!-- 2 -->
+<section class="block" id="b2">
+ <div class="bhead"><h2>2. Все времена на одной схеме</h2><span class="time">25–45 мин</span></div>
+ <p class="why">Кристина проходила 7 времён и конструкций — собираем их в одну таблицу, чтобы не путались.</p>
+ <table class="ftable">
+  <tr><th>Время</th><th>Когда</th><th>Формула</th><th>Пример</th></tr>
+  <tr><td><b>Present Simple</b></td><td>обычно, всегда, every day</td><td>I / you / we / they + V · he / she / it + V-s</td><td>I usually take an aisle seat.</td></tr>
+  <tr><td><b>Present Continuous</b></td><td>прямо сейчас, now, at the moment</td><td>am / is / are + V-ing</td><td>Look! It is snowing.</td></tr>
+  <tr><td><b>Past Simple</b></td><td>вчера, last year, ago</td><td>V-ed / V2 · didn't + V</td><td>We went to Italy last year.</td></tr>
+  <tr><td><b>Past Continuous</b></td><td>процесс в прошлом, while</td><td>was / were + V-ing</td><td>I was having a shower when the phone rang.</td></tr>
+  <tr><td><b>used to</b></td><td>раньше было, теперь нет</td><td>used to + V</td><td>She used to have long hair.</td></tr>
+  <tr><td><b>be going to</b></td><td>план, уже решила</td><td>am / is / are going to + V</td><td>I am going to move to another country.</td></tr>
+  <tr><td><b>will</b></td><td>решение сейчас, обещание, прогноз</td><td>will + V · won't</td><td>The phone is ringing. I will answer!</td></tr>
+ </table>
+ <h3>Переведите — сначала назовите время</h3>
+ <ol class="tasks">
+  <li>Я обычно беру место у прохода. <details><summary>ответ</summary><span class="ans">I usually take an aisle seat. (Present Simple)</span></details></li>
+  <li>Смотри! На улице идёт снег. <details><summary>ответ</summary><span class="ans">Look! It is snowing outside. (Present Continuous)</span></details></li>
+  <li>Он не играет в Майнкрафт сейчас, он читает. <details><summary>ответ</summary><span class="ans">He isn't playing Minecraft now, he is reading.</span></details></li>
+  <li>Мы провели прошлый отпуск в Италии. <details><summary>ответ</summary><span class="ans">We spent our last holiday in Italy. (Past Simple)</span></details></li>
+  <li>Где ты купил эти кроссовки? <details><summary>ответ</summary><span class="ans">Where did you buy these sneakers?</span></details></li>
+  <li>Я шла по Венеции, когда начался дождь. <details><summary>ответ</summary><span class="ans">I was walking in Venice when it started to rain. (Past Continuous + Past Simple)</span></details></li>
+  <li>Раньше я вставала в 5 утра, но теперь нет. <details><summary>ответ</summary><span class="ans">I used to get up at 5 am, but now I don't.</span></details></li>
+  <li>Я собираюсь начать новую программу тренировок в понедельник. <details><summary>ответ</summary><span class="ans">I am going to start a new workout programme on Monday.</span></details></li>
+  <li>Не переживай, я никому не расскажу. <details><summary>ответ</summary><span class="ans">Don't worry, I won't tell anyone. (will — обещание)</span></details></li>
+  <li>Ты собираешься смотреть матч сегодня вечером? <details><summary>ответ</summary><span class="ans">Are you going to watch the match tonight?</span></details></li>
+ </ol>
+ <h3>Неправильные глаголы — быстро, вслух</h3>
+ <div class="cards" id="irr"></div>
+ <div class="teach"><b>Проверка:</b> если в 3 из 10 предложений путает Present Simple и Continuous — ДЗ на неделю именно на это. Глаголы, которые не вспомнила, — в список повторения.</div>
+</section>
+
+<!-- 3 -->
+<section class="block" id="b3">
+ <div class="bhead"><h2>3. Слова для поездок: вспоминаем</h2><span class="time">45–57 мин</span></div>
+ <p class="why">Слова из прошлых уроков. Кристина говорит перевод, потом нажимаете на карточку. Невспомненные — в список повторения.</p>
+ <div class="cards" id="vocab"></div>
+ <div class="teach"><b>Задание после карточек:</b> составьте 3 предложения о последней поездке, используя минимум 5 слов отсюда. Пример: <i>We walked along the waterfront and found a hidden gem — a quaint café on a rooftop.</i></div>
+</section>
+
+<!-- 4 -->
+<section class="block" id="b4">
+ <div class="bhead"><h2>4. Артикли, количество, предлоги</h2><span class="time">57–67 мин</span></div>
+ <p class="why">Быстрое повторение базы A2: a / an / the, some / any, much / many, a few / a little, in / on / at.</p>
+ <table class="ftable">
+  <tr><td><b>a / an</b> — любой, один из многих: a city, an apple</td><td><b>the</b> — тот самый, понятно какой: the phone, the museum</td></tr>
+  <tr><td><b>some</b> — в утверждении: I have some time</td><td><b>any</b> — в вопросе и «не»: Do you have any sugar? I don't have any.</td></tr>
+  <tr><td><b>many / a few</b> — считаем (people, friends)</td><td><b>much / a little</b> — не считаем (water, time, work)</td></tr>
+  <tr><td colspan="2"><b>in</b> 2015, in July, in the morning · <b>on</b> 21 July, on Monday, on New Year's Day · <b>at</b> 7 o'clock, at night</td></tr>
+ </table>
+ <ol class="tasks">
+  <li>I live in ___ big city. <details><summary>ответ</summary><span class="ans">a</span></details></li>
+  <li>Give me ___ phone, please. (тот, что на столе) <details><summary>ответ</summary><span class="ans">the</span></details></li>
+  <li>Do you have ___ free rooms? <details><summary>ответ</summary><span class="ans">any</span></details></li>
+  <li>I have ___ friends in Istanbul. (несколько) <details><summary>ответ</summary><span class="ans">a few</span></details></li>
+  <li>We don't have ___ time. <details><summary>ответ</summary><span class="ans">much</span></details></li>
+  <li>How ___ people were there? <details><summary>ответ</summary><span class="ans">many</span></details></li>
+  <li>Could I have ___ water, please? <details><summary>ответ</summary><span class="ans">some</span></details></li>
+  <li>My flight is ___ Monday ___ 7 o'clock ___ the morning. <details><summary>ответ</summary><span class="ans">on · at · in</span></details></li>
+  <li>This village is ___ (picturesque) than the big city. <details><summary>ответ</summary><span class="ans">more picturesque</span></details></li>
+  <li>It was ___ (good) trip of my life! <details><summary>ответ</summary><span class="ans">the best</span></details></li>
+ </ol>
+</section>
+
+<!-- 5 -->
+<section class="block" id="b5">
+ <div class="bhead"><h2>5. Ролевые игры: Кристина задаёт вопросы</h2><span class="time">67–85 мин</span></div>
+ <p class="why">Против страха. Преподаватель — администратор, сотрудник аэропорта, официант. Кристина задаёт минимум 4 вопроса в каждой сцене. Ошибки не прерываем.</p>
+ <div class="role">
+  <div><b>🏨 Ресепшен отеля</b><ul><li>сказать про бронь</li><li>спросить про завтрак и время</li><li>check-out, оставить багаж</li><li>пароль от Wi-Fi</li></ul></div>
+  <div><b>✈️ Аэропорт</b><ul><li>какой выход (gate)</li><li>рейс задерживается?</li><li>где выдача багажа</li><li>место у прохода / окна</li></ul></div>
+  <div><b>☕ Кафе</b><ul><li>меню на английском</li><li>что вы посоветуете</li><li>оплата картой</li><li>можно чек</li></ul></div>
+  <div><b>🗺️ На улице</b><ul><li>как дойти до…</li><li>далеко ли пешком</li><li>где ближайшее метро / аптека</li><li>попросить повторить медленнее</li></ul></div>
+ </div>
+ <h3>Рассказ о поездке (Past Simple, 1–2 минуты)</h3>
+ <p>«Расскажите о последней поездке» — Стамбул или любая другая. Опора:</p>
+ <ol class="tasks">
+  <li>Where did you go and who did you go with?</li>
+  <li>How did you get there? Was the flight on time?</li>
+  <li>What was the weather like?</li>
+  <li>What did you see and what did you like most?</li>
+  <li>Did anything go wrong?</li>
+ </ol>
+ <div class="teach"><b>Потом наоборот:</b> преподаватель рассказывает 30 секунд о своей поездке — Кристина задаёт 5 вопросов. Обсуждение, если остаётся время: <i>Is it better to plan every hour of a trip or go with the flow?</i></div>
+</section>
+
+<!-- 6 -->
+<section class="block" id="b6">
+ <div class="bhead"><h2>6. Итог: что забылось</h2><span class="time">85–90 мин</span></div>
+ <p class="why">Отмечайте по ходу урока — галочки сохраняются в этом браузере. Это база для следующих уроков и ДЗ.</p>
+ <div class="check" id="check"></div>
+ <p style="margin-top:12px"><button class="btn" id="clear">Сбросить отметки</button></p>
+ <div class="teach"><b>ДЗ после урока (7–10 мин):</b> тренажёр «Соберите вопрос по ситуации» с вопросами в Past Simple и going to + 10 слов из списка «не вспомнила».</div>
+</section>
+
+<!-- plan -->
+<section class="block" id="plan">
+ <div class="bhead"><h2>План на 3 недели: A2 → B1</h2><span class="time">6 уроков</span></div>
+ <p class="why">2 урока в неделю. В каждом уроке: 10 мин новых слов, 15+ мин говорения, Кристина задаёт не меньше 10 вопросов. ДЗ 7–10 минут после каждого урока.</p>
+ <div class="weeks">
+  <div class="week"><h3>Неделя 1 · закрепляем базу</h3>
+   <ul>
+    <li><span class="pill">Урок 1</span>сегодня — повторение всего, список пробелов</li>
+    <li><span class="pill">Урок 2</span>вопросы в прошлом: Did / Was / Were + неправильные глаголы (20–25 самых нужных); рассказ о поездке с вопросами слушателя</li>
+    <li>ДЗ: собрать вопросы по ситуации, найти правильный вопрос, глаголы V2</li>
+   </ul></div>
+  <div class="week"><h3>Неделя 2 · Present Perfect — опыт путешествий</h3>
+   <ul>
+    <li><span class="pill">Урок 3</span>have / has + V3: Have you ever been to…? · been vs gone · ever / never</li>
+    <li><span class="pill">Урок 4</span>already / yet / just; Present Perfect или Past Simple (Have you been to Rome? — Yes, I went there in May)</li>
+    <li>Говорение: «Travel bucket list» — где была, где ещё нет, вопросы друг другу</li>
+   </ul></div>
+  <div class="week"><h3>Неделя 3 · планы, условия, вежливые просьбы</h3>
+   <ul>
+    <li><span class="pill">Урок 5</span>будущее: will / going to / Present Continuous для договорённостей (I'm flying to Dubai on Friday); First Conditional: If it rains, we will…</li>
+    <li><span class="pill">Урок 6</span>модальные для поездок: can / could / should / must / have to; мини-тест A2 → B1 по всем темам</li>
+    <li>Говорение: спланировать поездку вслух — маршрут, бюджет, «что если»</li>
+   </ul></div>
+ </div>
+ <div class="teach"><b>Дальше (B1):</b> Present Perfect Continuous, Past Perfect для историй, сравнения (as … as, too / enough), фразовые глаголы для поездок (check in, set off, get on / off, look around), описание мест и впечатлений 2–3 минуты без опоры.</div>
+</section>
+</div>
+
+<footer class="foot"><div class="wrap"><span>Создатель: Батырхан</span><span>EnglishRoute</span></div></footer>
+
+<script>
+{
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const IRR = [['go','went'],['see','saw'],['take','took'],['fly','flew'],['buy','bought'],['eat','ate'],['swim','swam'],['ride','rode'],['sleep','slept'],['leave','left'],['send','sent'],['lose','lost'],['catch','caught'],['drive','drove'],['write','wrote'],['break','broke'],['spend','spent'],['meet','met'],['bring','brought'],['forget','forgot']];
+const VOC = [['boarding pass','посадочный талон'],['layover','пересадка'],['delayed','задержан'],['aisle seat','место у прохода'],['destination','пункт назначения'],['baggage claim','выдача багажа'],['landmark','достопримечательность'],['waterfront','набережная'],['alleyway','переулок'],['cobblestone','булыжник'],['quaint','колоритный, старинный'],['bustling','оживлённый'],['vibrant','яркий, полный жизни'],['winding','извилистый'],['crowd','толпа'],['hidden gem','потайной уголок'],['rooftop','на крыше'],['sunset','закат'],['panoramic view','панорамный вид'],['unwind','расслабиться'],['exquisite','изысканный'],['tranquil','спокойный, безмятежный'],['unforgettable','незабываемый'],['far away','далеко'],['behind','сзади'],['prefer','предпочитать'],['completely','полностью'],['heading to','направляться в'],['luggage','багаж'],['receipt','чек']];
+const CHECK = ['Путает is / do в вопросах','Забыла did + V1 (Did you go, не went)','Was / were в прошлом','Present Simple и Continuous путаются','Неправильные глаголы (V2)','going to и will','used to','Past Continuous (was doing)','a / an / the','some / any, much / many','Предлоги in / on / at','Сравнения (more, -er, the best)','Слова для поездок — больше половины не вспомнила','Боится начать вопрос, долгие паузы'];
+const flip = (box, list) => {
+  $(box).innerHTML = list.map(([a, b]) => `<button class="card" type="button"><b>${esc(a)}</b><span>${esc(b)}</span></button>`).join('');
+  $(box).addEventListener('click', e => { const c = e.target.closest('.card'); if (c) c.classList.toggle('open'); });
+};
+flip('irr', IRR); flip('vocab', VOC);
+let saved = {}; try { saved = JSON.parse(localStorage.getItem('kr-lesson-90') || '{}'); } catch (e) {}
+$('check').innerHTML = CHECK.map((t, i) => `<label><input type="checkbox" data-i="${i}" ${saved[i] ? 'checked' : ''}><span>${esc(t)}</span></label>`).join('');
+$('check').addEventListener('change', e => { const i = e.target.dataset.i; if (i == null) return; saved[i] = e.target.checked; try { localStorage.setItem('kr-lesson-90', JSON.stringify(saved)); } catch (err) {} });
+$('clear').addEventListener('click', () => { saved = {}; try { localStorage.removeItem('kr-lesson-90'); } catch (e) {} document.querySelectorAll('#check input').forEach(x => x.checked = false); });
+}
+</script>
+</body>
+</html>
